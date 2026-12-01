@@ -19,23 +19,31 @@
             --yellow: #c8a84b;
             --orange: #cc6633;
             --blue: #4a90d9;
+            --blue-dim: #1a3a5a;
             --text: #c8c8b8;
             --text-dim: #6b6b5a;
             --text-bright: #e8e8d8;
             --panel-bg:     rgba(10,10,8,0.45);
-            --panel-bg-mid: rgba(10,10,8,0.55);
-            --panel-bg-top: rgba(8,8,6,0.75);
+            --panel-bg-top: rgba(8,8,6,0.78);
             --panel-blur:   blur(12px);
+
+            /* Кольори підрозділів */
+            --hornet-color:  #c8a84b;
+            --hornet-bg:     rgba(200,168,75,0.08);
+            --hornet-border: rgba(200,168,75,0.35);
+            --strila-color:  #4a90d9;
+            --strila-bg:     rgba(74,144,217,0.08);
+            --strila-border: rgba(74,144,217,0.35);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
         html, body { height: 100%; overflow: hidden; }
 
         body {
             background-color: #0a0a08;
             background-image:
-                linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                linear-gradient(rgba(0,0,0,0.52),
+                    rgba(0,0,0,0.52)),
                 url('https://texsell.com.ua/image/cache/catalog/prod/Tkani/Dlya%20Odyagu/NGU%20Greta/greta%20tkan%20tkanina%20ngu%20nacionalna%20gvrdiya%20ukraini%20gost%20standart%20greta%20texsell%20kupit%20opt%20kyiv%20odesa%20lviv%20viiskovy%20tkaninu%20(7)-700x700.jpg');
             background-size: cover;
             background-position: center;
@@ -64,7 +72,8 @@
             position: fixed;
             inset: 0;
             background-image:
-                linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
+                linear-gradient(rgba(0,0,0,0.78),
+                    rgba(0,0,0,0.78)),
                 url('https://texsell.com.ua/image/cache/catalog/prod/Tkani/Dlya%20Odyagu/NGU%20Greta/greta%20tkan%20tkanina%20ngu%20nacionalna%20gvrdiya%20ukraini%20gost%20standart%20greta%20texsell%20kupit%20opt%20kyiv%20odesa%20lviv%20viiskovy%20tkaninu%20(7)-700x700.jpg');
             background-size: cover;
             display: flex;
@@ -85,7 +94,7 @@
         }
 
         .emblem-symbol-sm {
-            font-size: 30px;
+            font-size: 28px;
             color: var(--accent);
             text-shadow: 0 0 12px rgba(200,168,75,0.6);
             display: block;
@@ -93,14 +102,14 @@
         }
 
         @keyframes emblemGlow {
-            0%, 100% { text-shadow: 0 0 10px rgba(200,168,75,0.5); }
-            50%       { text-shadow: 0 0 28px rgba(200,168,75,1); }
+            0%,100% { text-shadow: 0 0 10px rgba(200,168,75,0.5); }
+            50%      { text-shadow: 0 0 28px rgba(200,168,75,1); }
         }
 
         .login-box {
-            background: rgba(8,8,6,0.82);
+            background: rgba(8,8,6,0.85);
             border: 1px solid var(--accent-dim);
-            padding: 32px;
+            padding: 30px;
             width: 360px;
             position: relative;
             backdrop-filter: blur(16px);
@@ -111,7 +120,7 @@
             content: '';
             position: absolute;
             top: -1px; left: -1px;
-            width: 20px; height: 20px;
+            width: 18px; height: 18px;
             border-top: 2px solid var(--accent);
             border-left: 2px solid var(--accent);
         }
@@ -120,7 +129,7 @@
             content: '';
             position: absolute;
             bottom: -1px; right: -1px;
-            width: 20px; height: 20px;
+            width: 18px; height: 18px;
             border-bottom: 2px solid var(--accent);
             border-right: 2px solid var(--accent);
         }
@@ -132,7 +141,6 @@
             color: var(--accent);
             text-align: center;
             margin-bottom: 4px;
-            text-shadow: 0 0 20px rgba(200,168,75,0.5);
         }
 
         .login-sub {
@@ -140,17 +148,17 @@
             color: var(--text-dim);
             letter-spacing: 3px;
             text-align: center;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
         }
 
-        .login-field { margin-bottom: 12px; }
+        .login-field { margin-bottom: 11px; }
 
         .login-field label {
             display: block;
             font-size: 9px;
             letter-spacing: 3px;
             color: var(--text-dim);
-            margin-bottom: 5px;
+            margin-bottom: 4px;
         }
 
         .login-field input {
@@ -160,7 +168,7 @@
             color: var(--text);
             font-family: 'Share Tech Mono', monospace;
             font-size: 13px;
-            padding: 9px 12px;
+            padding: 8px 12px;
             outline: none;
             transition: border-color 0.2s;
             letter-spacing: 2px;
@@ -168,7 +176,6 @@
 
         .login-field input:focus {
             border-color: var(--accent);
-            box-shadow: 0 0 10px rgba(200,168,75,0.15);
         }
 
         .login-btn {
@@ -210,7 +217,7 @@
         .loading-screen {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.92);
+            background: rgba(0,0,0,0.94);
             display: none;
             flex-direction: column;
             align-items: center;
@@ -221,16 +228,16 @@
         .loading-screen.show { display: flex; }
 
         .loading-emblem {
-            font-size: 60px;
+            font-size: 58px;
             color: var(--accent);
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             animation: loadPulse 1s infinite;
             text-shadow: 0 0 24px rgba(200,168,75,0.9);
         }
 
         @keyframes loadPulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50%       { opacity: 0.5; transform: scale(0.92); }
+            0%,100% { opacity:1; transform:scale(1); }
+            50%      { opacity:0.5; transform:scale(0.92); }
         }
 
         .loading-text {
@@ -269,11 +276,11 @@
 
         /* ===== CLASSIF BAR ===== */
         .classif-bar {
-            background: rgba(180,0,0,0.75);
+            background: rgba(180,0,0,0.72);
             backdrop-filter: var(--panel-blur);
             color: #fff;
             text-align: center;
-            padding: 4px;
+            padding: 3px;
             font-size: 10px;
             font-weight: bold;
             letter-spacing: 5px;
@@ -285,9 +292,9 @@
             background: var(--panel-bg-top);
             backdrop-filter: var(--panel-blur);
             border-bottom: 2px solid var(--accent);
-            padding: 6px 20px;
+            padding: 5px 16px;
             display: grid;
-            grid-template-columns: 60px 1fr 200px;
+            grid-template-columns: 50px 1fr 190px;
             align-items: center;
             position: relative;
             flex-shrink: 0;
@@ -307,12 +314,12 @@
             pointer-events: none;
         }
 
-        .header-emblem { z-index: 2; text-align: center; }
-        .header-center { text-align: center; z-index: 1; }
+        .header-emblem { z-index:2; text-align:center; }
+        .header-center { text-align:center; z-index:1; }
 
         .header-center h1 {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 20px;
+            font-size: 19px;
             font-weight: 700;
             letter-spacing: 5px;
             color: var(--accent);
@@ -324,18 +331,17 @@
             font-size: 9px;
             color: var(--text-dim);
             letter-spacing: 4px;
-            margin-top: 2px;
+            margin-top: 1px;
         }
 
         .war-day-header {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(139,0,0,0.35);
+            background: rgba(139,0,0,0.32);
             border: 1px solid rgba(255,68,68,0.4);
-            padding: 3px 12px;
-            margin-top: 4px;
-            backdrop-filter: blur(4px);
+            padding: 2px 10px;
+            margin-top: 3px;
         }
 
         .war-day-label {
@@ -346,7 +352,7 @@
 
         .war-day-value {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 18px;
+            font-size: 17px;
             font-weight: 700;
             color: #ff4444;
             text-shadow: 0 0 10px rgba(255,68,68,0.6);
@@ -356,7 +362,6 @@
         .war-day-sub {
             font-size: 8px;
             color: #ff8888;
-            letter-spacing: 1px;
         }
 
         .header-right {
@@ -365,15 +370,15 @@
             display: flex;
             flex-direction: column;
             align-items: flex-end;
-            gap: 3px;
+            gap: 2px;
         }
 
         .status-badge {
             display: inline-block;
-            background: rgba(74,140,63,0.25);
+            background: rgba(74,140,63,0.22);
             border: 1px solid var(--green-bright);
             color: var(--green-bright);
-            padding: 3px 10px;
+            padding: 2px 8px;
             font-size: 9px;
             letter-spacing: 2px;
         }
@@ -398,7 +403,7 @@
 
         .logout-btn:hover {
             border-color: var(--red);
-            background: rgba(204,51,51,0.25);
+            background: rgba(204,51,51,0.22);
         }
 
         /* ===== DASHBOARD ===== */
@@ -407,24 +412,24 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            padding: 6px 12px;
-            gap: 5px;
+            padding: 5px 10px;
+            gap: 4px;
             min-height: 0;
         }
 
         /* ===== TOP BARS ===== */
         .top-bars {
             display: flex;
-            gap: 6px;
+            gap: 5px;
             flex-shrink: 0;
         }
 
         .sync-bar {
             background: var(--panel-bg);
             backdrop-filter: var(--panel-blur);
-            border: 1px solid rgba(58,58,53,0.6);
+            border: 1px solid rgba(58,58,53,0.55);
             border-left: 3px solid var(--accent);
-            padding: 5px 12px;
+            padding: 4px 10px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -441,19 +446,19 @@
             animation: blink 1.2s infinite;
         }
 
-        .sync-dot.red    { background: var(--red); animation: none; }
-        .sync-dot.yellow { background: var(--yellow); }
+        .sync-dot.red    { background:var(--red); animation:none; }
+        .sync-dot.yellow { background:var(--yellow); }
 
         @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50%       { opacity: 0.3; }
+            0%,100% { opacity:1; }
+            50%      { opacity:0.3; }
         }
 
         .sync-btn {
             background: rgba(200,168,75,0.1);
             border: 1px solid var(--accent);
             color: var(--accent);
-            padding: 3px 12px;
+            padding: 2px 10px;
             font-family: 'Share Tech Mono', monospace;
             font-size: 10px;
             letter-spacing: 2px;
@@ -461,13 +466,13 @@
             transition: all 0.2s;
         }
 
-        .sync-btn:hover { background: var(--accent); color: #000; }
+        .sync-btn:hover { background:var(--accent); color:#000; }
 
         .refresh-bar {
             background: var(--panel-bg);
             backdrop-filter: var(--panel-blur);
-            border: 1px solid rgba(58,58,53,0.6);
-            padding: 5px 12px;
+            border: 1px solid rgba(58,58,53,0.55);
+            padding: 4px 10px;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -476,7 +481,7 @@
         }
 
         .refresh-progress {
-            width: 100px;
+            width: 90px;
             height: 2px;
             background: rgba(42,42,40,0.6);
             overflow: hidden;
@@ -492,10 +497,10 @@
         .filter-bar {
             background: var(--panel-bg);
             backdrop-filter: var(--panel-blur);
-            border: 1px solid rgba(58,58,53,0.6);
-            padding: 5px 12px;
+            border: 1px solid rgba(58,58,53,0.55);
+            padding: 4px 10px;
             display: flex;
-            gap: 16px;
+            gap: 12px;
             align-items: center;
             flex-wrap: wrap;
             flex-shrink: 0;
@@ -504,7 +509,7 @@
         .filter-row {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             flex-wrap: wrap;
         }
 
@@ -515,11 +520,18 @@
             white-space: nowrap;
         }
 
+        .filter-divider {
+            width: 1px;
+            height: 16px;
+            background: rgba(58,58,53,0.8);
+            margin: 0 4px;
+        }
+
         .filter-btn {
             background: rgba(0,0,0,0.3);
             border: 1px solid rgba(58,58,53,0.7);
             color: var(--text-dim);
-            padding: 3px 10px;
+            padding: 2px 9px;
             font-family: 'Share Tech Mono', monospace;
             font-size: 10px;
             cursor: pointer;
@@ -530,179 +542,234 @@
         .filter-btn:hover {
             border-color: var(--accent);
             color: var(--accent);
-            background: rgba(200,168,75,0.1);
+            background: rgba(200,168,75,0.08);
         }
 
+        /* Загальний активний */
         .filter-btn.active {
-            background: rgba(200,168,75,0.15);
+            background: rgba(200,168,75,0.14);
             border-color: var(--accent);
             color: var(--accent);
         }
 
+        /* HORNET — золотий */
+        .filter-btn.f-hornet:hover,
+        .filter-btn.f-hornet.active {
+            background: rgba(200,168,75,0.14);
+            border-color: var(--hornet-color);
+            color: var(--hornet-color);
+        }
+
+        /* STRILA — синій */
+        .filter-btn.f-strila:hover,
+        .filter-btn.f-strila.active {
+            background: rgba(74,144,217,0.14);
+            border-color: var(--strila-color);
+            color: var(--strila-color);
+        }
+
+        /* Екіпажі */
         .filter-btn.crew-kesh.active {
-            background: rgba(100,150,200,0.15);
-            border-color: #6496c8;
-            color: #6496c8;
+            background: rgba(200,168,75,0.12);
+            border-color: #d4a84b;
+            color: #d4a84b;
         }
 
         .filter-btn.crew-rakfor.active {
-            background: rgba(106,176,76,0.15);
+            background: rgba(106,176,76,0.12);
             border-color: var(--green-bright);
             color: var(--green-bright);
         }
 
-        /* ППО фільтр — синій */
         .filter-btn.crew-sokil.active {
-            background: rgba(74,144,217,0.15);
+            background: rgba(74,144,217,0.12);
             border-color: var(--blue);
             color: var(--blue);
         }
 
-        /* ===== CARDS SECTION ===== */
-        .cards-section {
-            display: flex;
-            flex-direction: column;
+        /* ===== STATS BLOCK ===== */
+        .stats-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
             gap: 4px;
             flex-shrink: 0;
         }
 
-        /* FPV картки */
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 5px;
+        /* Секція HORNET */
+        .section-hornet {
+            background: var(--hornet-bg);
+            backdrop-filter: var(--panel-blur);
+            border: 1px solid var(--hornet-border);
+            border-left: 3px solid var(--hornet-color);
+            padding: 4px 8px;
         }
 
-        /* ППО картки */
-        .ppo-grid {
-            display: grid;
-            grid-template-columns: auto repeat(3, 1fr);
-            gap: 5px;
+        /* Секція STRILA */
+        .section-strila {
+            background: var(--strila-bg);
+            backdrop-filter: var(--panel-blur);
+            border: 1px solid var(--strila-border);
+            border-left: 3px solid var(--strila-color);
+            padding: 4px 8px;
         }
 
-        /* Заголовок секції */
-        .section-label {
-            font-size: 8px;
-            letter-spacing: 3px;
-            color: var(--text-dim);
-            padding: 0 4px;
+        .section-header {
             display: flex;
             align-items: center;
             gap: 8px;
+            margin-bottom: 4px;
+            padding-bottom: 3px;
         }
 
-        .section-label::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg,
-                var(--border), transparent);
+        .section-header.hornet {
+            border-bottom: 1px solid var(--hornet-border);
         }
 
-        .section-label.fpv  { color: var(--accent); }
-        .section-label.ppo  { color: var(--blue); }
+        .section-header.strila {
+            border-bottom: 1px solid var(--strila-border);
+        }
 
-        .stat-card {
-            background: var(--panel-bg);
-            backdrop-filter: var(--panel-blur);
-            border: 1px solid rgba(58,58,53,0.5);
-            border-top: 2px solid var(--accent);
-            padding: 7px 10px;
+        .section-icon {
+            font-size: 14px;
+        }
+
+        .section-name {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 4px;
+        }
+
+        .section-name.hornet { color: var(--hornet-color); }
+        .section-name.strila { color: var(--strila-color); }
+
+        .section-sub {
+            font-size: 8px;
+            color: var(--text-dim);
+            letter-spacing: 2px;
+            margin-left: auto;
+        }
+
+        /* Картки всередині секції */
+        .mini-cards {
+            display: grid;
+            gap: 4px;
+        }
+
+        .mini-cards.hornet-cards {
+            grid-template-columns: repeat(5, 1fr);
+        }
+
+        .mini-cards.strila-cards {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .mini-card {
+            background: rgba(0,0,0,0.25);
+            border: 1px solid rgba(58,58,53,0.4);
+            padding: 5px 8px;
             position: relative;
             overflow: hidden;
             transition: all 0.2s;
-            cursor: default;
         }
 
-        .stat-card:hover {
-            background: rgba(10,10,8,0.6);
-            border-color: var(--accent);
-            box-shadow: 0 2px 16px rgba(200,168,75,0.2);
+        .mini-card:hover {
             transform: translateY(-1px);
         }
 
-        /* ППО картка стиль */
-        .stat-card.ppo {
-            border-top-color: var(--blue);
+        /* HORNET картки */
+        .mini-card.h {
+            border-top: 2px solid var(--hornet-color);
         }
 
-        .stat-card.ppo:hover {
-            border-color: var(--blue);
-            box-shadow: 0 2px 16px rgba(74,144,217,0.2);
+        .mini-card.h:hover {
+            border-color: var(--hornet-color);
+            box-shadow: 0 2px 10px rgba(200,168,75,0.15);
         }
 
-        /* Лейбл секції в картці */
-        .ppo-section-card {
-            background: rgba(74,144,217,0.08);
-            backdrop-filter: var(--panel-blur);
-            border: 1px solid rgba(74,144,217,0.3);
-            border-left: 3px solid var(--blue);
-            padding: 7px 12px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            white-space: nowrap;
+        .mini-card.h .mc-value {
+            color: var(--hornet-color);
+            text-shadow: 0 0 10px rgba(200,168,75,0.3);
         }
 
-        .ppo-section-title {
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 11px;
-            letter-spacing: 3px;
-            color: var(--blue);
-            writing-mode: horizontal-tb;
+        /* STRILA картки */
+        .mini-card.s {
+            border-top: 2px solid var(--strila-color);
         }
 
-        .card-label {
-            font-size: 8px;
-            letter-spacing: 2px;
+        .mini-card.s:hover {
+            border-color: var(--strila-color);
+            box-shadow: 0 2px 10px rgba(74,144,217,0.15);
+        }
+
+        .mini-card.s .mc-value {
+            color: var(--strila-color);
+            text-shadow: 0 0 10px rgba(74,144,217,0.3);
+        }
+
+        /* Варіанти кольорів */
+        .mini-card.h.green { border-top-color: var(--green-bright); }
+        .mini-card.h.green .mc-value {
+            color: var(--green-bright);
+            text-shadow: 0 0 10px rgba(106,176,76,0.3);
+        }
+
+        .mini-card.h.red { border-top-color: var(--red); }
+        .mini-card.h.red .mc-value {
+            color: var(--red);
+            text-shadow: 0 0 10px rgba(204,51,51,0.3);
+        }
+
+        .mini-card.h.orange { border-top-color: var(--orange); }
+        .mini-card.h.orange .mc-value {
+            color: var(--orange);
+            text-shadow: 0 0 10px rgba(204,102,51,0.3);
+        }
+
+        .mini-card.s.green { border-top-color: var(--green-bright); }
+        .mini-card.s.green .mc-value {
+            color: var(--green-bright);
+            text-shadow: 0 0 10px rgba(106,176,76,0.3);
+        }
+
+        .mini-card.s.red { border-top-color: var(--red); }
+        .mini-card.s.red .mc-value {
+            color: var(--red);
+            text-shadow: 0 0 10px rgba(204,51,51,0.3);
+        }
+
+        .mini-card.s.orange { border-top-color: var(--orange); }
+        .mini-card.s.orange .mc-value {
+            color: var(--orange);
+            text-shadow: 0 0 10px rgba(204,102,51,0.3);
+        }
+
+        .mc-label {
+            font-size: 7px;
+            letter-spacing: 1px;
             color: var(--text-dim);
-            margin-bottom: 3px;
+            margin-bottom: 2px;
+            text-transform: uppercase;
         }
 
-        .card-value {
+        .mc-value {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 28px;
+            font-size: 24px;
             font-weight: 700;
             line-height: 1;
-            color: var(--accent);
-            text-shadow: 0 0 16px rgba(200,168,75,0.4);
         }
 
-        .card-value.ppo-val {
-            color: var(--blue);
-            text-shadow: 0 0 16px rgba(74,144,217,0.4);
-        }
-
-        .card-sub {
-            font-size: 8px;
+        .mc-sub {
+            font-size: 7px;
             color: var(--text-dim);
-            margin-top: 3px;
-            letter-spacing: 1px;
-        }
-
-        .card-red { border-top-color: var(--red); }
-        .card-red .card-value {
-            color: var(--red);
-            text-shadow: 0 0 16px rgba(204,51,51,0.4);
-        }
-
-        .card-green { border-top-color: var(--green-bright); }
-        .card-green .card-value {
-            color: var(--green-bright);
-            text-shadow: 0 0 16px rgba(106,176,76,0.4);
-        }
-
-        .card-orange { border-top-color: var(--orange); }
-        .card-orange .card-value {
-            color: var(--orange);
-            text-shadow: 0 0 16px rgba(204,102,51,0.4);
+            margin-top: 2px;
         }
 
         /* ===== MAIN CONTENT ===== */
         .main-content {
             display: grid;
             grid-template-columns: 1fr 2fr;
-            gap: 5px;
+            gap: 4px;
             flex: 1;
             min-height: 0;
         }
@@ -710,7 +777,7 @@
         .charts-col {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 4px;
             min-height: 0;
         }
 
@@ -718,7 +785,7 @@
             background: var(--panel-bg);
             backdrop-filter: var(--panel-blur);
             border: 1px solid rgba(58,58,53,0.5);
-            padding: 8px;
+            padding: 7px;
             position: relative;
             overflow: hidden;
             flex: 1;
@@ -729,15 +796,15 @@
         }
 
         .panel:hover {
-            background: rgba(10,10,8,0.58);
-            border-color: rgba(200,168,75,0.35);
+            background: rgba(10,10,8,0.56);
+            border-color: rgba(200,168,75,0.3);
         }
 
         .panel::before {
             content: '';
             position: absolute;
             top: -1px; left: -1px;
-            width: 10px; height: 10px;
+            width: 8px; height: 8px;
             border-top: 2px solid var(--accent);
             border-left: 2px solid var(--accent);
         }
@@ -746,28 +813,28 @@
             content: '';
             position: absolute;
             bottom: -1px; right: -1px;
-            width: 10px; height: 10px;
+            width: 8px; height: 8px;
             border-bottom: 2px solid var(--accent);
             border-right: 2px solid var(--accent);
         }
 
         .panel-title {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 10px;
+            font-size: 9px;
             letter-spacing: 3px;
             color: var(--accent);
-            margin-bottom: 5px;
-            padding-bottom: 4px;
-            border-bottom: 1px solid rgba(58,58,53,0.6);
+            margin-bottom: 4px;
+            padding-bottom: 3px;
+            border-bottom: 1px solid rgba(58,58,53,0.5);
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 4px;
             flex-shrink: 0;
         }
 
         .panel-title::before {
             content: '▮';
-            font-size: 7px;
+            font-size: 6px;
             color: var(--accent-dim);
         }
 
@@ -781,23 +848,18 @@
             background: var(--panel-bg);
             backdrop-filter: var(--panel-blur);
             border: 1px solid rgba(58,58,53,0.5);
-            padding: 8px;
+            padding: 7px;
             position: relative;
             display: flex;
             flex-direction: column;
             min-height: 0;
-            transition: all 0.2s;
-        }
-
-        .table-panel:hover {
-            background: rgba(10,10,8,0.58);
         }
 
         .table-panel::before {
             content: '';
             position: absolute;
             top: -1px; left: -1px;
-            width: 10px; height: 10px;
+            width: 8px; height: 8px;
             border-top: 2px solid var(--accent);
             border-left: 2px solid var(--accent);
         }
@@ -806,7 +868,7 @@
             content: '';
             position: absolute;
             bottom: -1px; right: -1px;
-            width: 10px; height: 10px;
+            width: 8px; height: 8px;
             border-bottom: 2px solid var(--accent);
             border-right: 2px solid var(--accent);
         }
@@ -815,9 +877,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 5px;
-            padding-bottom: 5px;
-            border-bottom: 1px solid rgba(58,58,53,0.6);
+            margin-bottom: 4px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid rgba(58,58,53,0.5);
             flex-shrink: 0;
         }
 
@@ -840,7 +902,6 @@
         .table-count {
             font-size: 9px;
             color: var(--text-dim);
-            letter-spacing: 2px;
         }
 
         .table-scroll {
@@ -875,97 +936,96 @@
         }
 
         .mil-table th {
-            padding: 5px 8px;
+            padding: 4px 7px;
             text-align: left;
             letter-spacing: 2px;
             font-size: 8px;
             color: var(--accent);
             font-weight: normal;
-            background: rgba(8,8,6,0.9);
+            background: rgba(8,8,6,0.92);
             backdrop-filter: blur(8px);
         }
 
         .mil-table td {
-            padding: 5px 8px;
-            border-bottom: 1px solid rgba(58,58,53,0.2);
+            padding: 4px 7px;
+            border-bottom: 1px solid rgba(58,58,53,0.18);
             color: var(--text);
             font-size: 11px;
             transition: all 0.1s;
             white-space: nowrap;
         }
 
-        /* ППО рядки — синє підсвічування */
-        .mil-table tbody tr.row-ppo td {
-            background: rgba(74,144,217,0.05);
-            border-bottom-color: rgba(74,144,217,0.15);
-        }
-
-        .mil-table tbody tr.row-ppo:hover td {
-            background: rgba(74,144,217,0.12);
-            color: var(--text-bright);
-        }
-
-        .mil-table tbody tr.row-ppo {
-            box-shadow: inset 3px 0 0 var(--blue);
-        }
-
-        .mil-table tbody tr:not(.row-ppo):hover td {
+        /* HORNET рядки — золота смуга */
+        .mil-table tbody tr.row-hornet:hover td {
             background: rgba(200,168,75,0.07);
             color: var(--text-bright);
         }
 
-        .mil-table tbody tr:not(.row-ppo):hover {
-            box-shadow: inset 3px 0 0 var(--accent);
+        .mil-table tbody tr.row-hornet:hover {
+            box-shadow: inset 3px 0 0 var(--hornet-color);
+        }
+
+        /* STRILA рядки — синя смуга */
+        .mil-table tbody tr.row-strila td {
+            background: rgba(74,144,217,0.04);
+        }
+
+        .mil-table tbody tr.row-strila:hover td {
+            background: rgba(74,144,217,0.1);
+            color: var(--text-bright);
+        }
+
+        .mil-table tbody tr.row-strila {
+            box-shadow: inset 3px 0 0 var(--strila-color);
         }
 
         .status-pill {
             display: inline-block;
-            padding: 1px 7px;
+            padding: 1px 6px;
             font-size: 9px;
             letter-spacing: 1px;
             border-radius: 2px;
         }
 
         .status-destroyed {
-            background: rgba(204,51,51,0.2);
-            border: 1px solid rgba(204,51,51,0.5);
+            background: rgba(204,51,51,0.18);
+            border: 1px solid rgba(204,51,51,0.45);
             color: #e05555;
         }
 
         .status-partial {
-            background: rgba(204,102,51,0.2);
-            border: 1px solid rgba(204,102,51,0.5);
+            background: rgba(204,102,51,0.18);
+            border: 1px solid rgba(204,102,51,0.45);
             color: var(--orange);
         }
 
         .status-loss {
-            background: rgba(100,100,100,0.2);
+            background: rgba(100,100,100,0.18);
             border: 1px solid rgba(100,100,100,0.4);
             color: #aaa;
         }
 
         .status-unknown {
-            background: rgba(171,71,188,0.2);
+            background: rgba(171,71,188,0.18);
             border: 1px solid rgba(171,71,188,0.4);
             color: #ce93d8;
         }
 
         .type-badge {
             display: inline-block;
-            padding: 1px 6px;
+            padding: 1px 5px;
             font-size: 9px;
-            background: rgba(200,168,75,0.08);
-            border: 1px solid rgba(58,58,53,0.6);
+            background: rgba(200,168,75,0.07);
+            border: 1px solid rgba(58,58,53,0.5);
             color: var(--text-dim);
         }
 
         /* ===== ERROR ===== */
         .error-msg {
-            background: rgba(204,51,51,0.15);
-            backdrop-filter: blur(8px);
+            background: rgba(204,51,51,0.14);
             border: 1px solid var(--red);
             color: #e05555;
-            padding: 5px 12px;
+            padding: 4px 10px;
             font-size: 10px;
             display: none;
             flex-shrink: 0;
@@ -973,10 +1033,10 @@
 
         /* ===== FOOTER ===== */
         .footer {
-            background: rgba(6,6,4,0.82);
+            background: rgba(6,6,4,0.8);
             backdrop-filter: var(--panel-blur);
-            border-top: 2px solid rgba(139,0,0,0.7);
-            padding: 5px;
+            border-top: 2px solid rgba(139,0,0,0.65);
+            padding: 4px;
             text-align: center;
             flex-shrink: 0;
         }
@@ -994,7 +1054,7 @@
         }
 
         @keyframes warPulse {
-            0%, 100% {
+            0%,100% {
                 text-shadow:
                     0 0 16px rgba(255,68,68,0.6),
                     0 0 32px rgba(255,68,68,0.3);
@@ -1080,7 +1140,7 @@
     <!-- SYNC + REFRESH -->
     <div class="top-bars">
         <div class="sync-bar">
-            <div style="display:flex;align-items:center;gap:12px;">
+            <div style="display:flex;align-items:center;gap:10px;">
                 <span>
                     <span class="sync-dot" id="syncDot"></span>
                     <span id="syncStatus">ЧИТАННЯ...</span>
@@ -1095,7 +1155,7 @@
             </button>
         </div>
         <div class="refresh-bar">
-            <span>🔄 ЧЕРЕЗ:
+            <span>🔄
                 <b style="color:var(--accent)"
                    id="nextRefresh">30</b>с
             </span>
@@ -1108,16 +1168,42 @@
 
     <!-- FILTER -->
     <div class="filter-bar">
+        <!-- Дата -->
         <div class="filter-row">
-            <span class="filter-label">📅 ДАТА:</span>
+            <span class="filter-label">📅</span>
             <button class="filter-btn active"
                 onclick="setDateFilter('all')"
                 id="filter-date-all">ВСІ
             </button>
             <div id="dateFilters"
-                style="display:flex;gap:5px;flex-wrap:wrap;">
+                style="display:flex;gap:4px;flex-wrap:wrap;">
             </div>
         </div>
+
+        <div class="filter-divider"></div>
+
+        <!-- Підрозділ -->
+        <div class="filter-row">
+            <span class="filter-label">🎯 ПІДРОЗДІЛ:</span>
+            <button class="filter-btn active"
+                onclick="setUnitFilter('all')"
+                id="filter-unit-all">ВСІ
+            </button>
+            <button class="filter-btn f-hornet"
+                onclick="setUnitFilter('hornet')"
+                id="filter-unit-hornet">
+                🚁 HORNET УДАРНІ
+            </button>
+            <button class="filter-btn f-strila"
+                onclick="setUnitFilter('strila')"
+                id="filter-unit-strila">
+                🛡 STRILA ППО
+            </button>
+        </div>
+
+        <div class="filter-divider"></div>
+
+        <!-- Екіпаж -->
         <div class="filter-row">
             <span class="filter-label">👤 ЕКІПАЖ:</span>
             <button class="filter-btn active"
@@ -1132,82 +1218,105 @@
                 onclick="setCrewFilter('РАКФОР')"
                 id="filter-crew-РАКФОР">РАКФОР
             </button>
-            <!-- НОВИЙ ФІЛЬТР ППО -->
             <button class="filter-btn crew-sokil"
                 onclick="setCrewFilter('СОКІЛ')"
-                id="filter-crew-СОКІЛ">🛡 СОКІЛ ППО
+                id="filter-crew-СОКІЛ">СОКІЛ
             </button>
         </div>
     </div>
 
     <div class="error-msg" id="errorMsg"></div>
 
-    <!-- КАРТКИ -->
-    <div class="cards-section">
+    <!-- СТАТИСТИКА — 2 блоки поруч -->
+    <div class="stats-block">
 
-        <!-- FPV HORNET картки -->
-        <div class="section-label fpv">
-            🚁 FPV HORNET
-        </div>
-        <div class="cards-grid">
-            <div class="stat-card">
-                <div class="card-label">БОЙОВИХ ВИЛЬОТІВ</div>
-                <div class="card-value" id="statVyloty">—</div>
-                <div class="card-sub" id="statVylotyKesh">
-                    КЕШ: — · РАКФОР: —
+        <!-- HORNET УДАРНІ — золотий -->
+        <div class="section-hornet">
+            <div class="section-header hornet">
+                <span class="section-icon">🚁</span>
+                <span class="section-name hornet">
+                    HORNET · УДАРНІ БПЛА
+                </span>
+                <span class="section-sub">
+                    КЕШ · РАКФОР
+                </span>
+            </div>
+            <div class="mini-cards hornet-cards">
+                <div class="mini-card h">
+                    <div class="mc-label">ВИЛЬОТИ</div>
+                    <div class="mc-value"
+                         id="hVyloty">—</div>
+                    <div class="mc-sub"
+                         id="hVylotyKesh">КЕШ:— РАК:—</div>
+                </div>
+                <div class="mini-card h green">
+                    <div class="mc-label">УРАЖЕНО</div>
+                    <div class="mc-value"
+                         id="hUrazhennya">—</div>
+                    <div class="mc-sub">ПІДТВЕРДЖЕНО</div>
+                </div>
+                <div class="mini-card h red">
+                    <div class="mc-label">ВТРАТИ</div>
+                    <div class="mc-value"
+                         id="hVtraty">—</div>
+                    <div class="mc-sub">БОРТІВ</div>
+                </div>
+                <div class="mini-card h">
+                    <div class="mc-label">ПОЗИЦІЇ</div>
+                    <div class="mc-value"
+                         id="hPozytsiyi">—</div>
+                    <div class="mc-sub"
+                         id="hPozNames">—</div>
+                </div>
+                <div class="mini-card h orange">
+                    <div class="mc-label">ЕФЕКТ</div>
+                    <div class="mc-value"
+                         id="hEfekt">—</div>
+                    <div class="mc-sub">УРАЖ/ВИЛЬ</div>
                 </div>
             </div>
-            <div class="stat-card card-green">
-                <div class="card-label">УРАЖЕНО ЦІЛЕЙ</div>
-                <div class="card-value" id="statUrazhennya">—</div>
-                <div class="card-sub">ПІДТВЕРДЖЕНО / ЙМОВІРНО</div>
+        </div>
+
+        <!-- STRILA ППО — синій -->
+        <div class="section-strila">
+            <div class="section-header strila">
+                <span class="section-icon">🛡</span>
+                <span class="section-name strila">
+                    STRILA · ППО ПЕРЕХОПЛЕННЯ
+                </span>
+                <span class="section-sub">
+                    СОКІЛ · ППО СТРІЛА
+                </span>
             </div>
-            <div class="stat-card card-red">
-                <div class="card-label">ВТРАТИ БОРТІВ</div>
-                <div class="card-value" id="statVtraty">—</div>
-                <div class="card-sub">ЗБИТО / РЕБ / ТЕХН.</div>
-            </div>
-            <div class="stat-card">
-                <div class="card-label">АКТИВНИХ ПОЗИЦІЙ</div>
-                <div class="card-value" id="statPozytsiyi">—</div>
-                <div class="card-sub" id="statPozNames"></div>
-            </div>
-            <div class="stat-card card-orange">
-                <div class="card-label">ЕФЕКТИВНІСТЬ FPV</div>
-                <div class="card-value" id="statEfekt">—</div>
-                <div class="card-sub">УРАЖЕННЯ / ВИЛЬОТИ</div>
+            <div class="mini-cards strila-cards">
+                <div class="mini-card s">
+                    <div class="mc-label">ЗАПУСКИ</div>
+                    <div class="mc-value"
+                         id="sVyloty">—</div>
+                    <div class="mc-sub">БОРТІВ</div>
+                </div>
+                <div class="mini-card s green">
+                    <div class="mc-label">ЗБИТО</div>
+                    <div class="mc-value"
+                         id="sZbyto">—</div>
+                    <div class="mc-sub">ВОРОЖИХ БПЛА</div>
+                </div>
+                <div class="mini-card s red">
+                    <div class="mc-label">ВТРАТИ</div>
+                    <div class="mc-value"
+                         id="sVtraty">—</div>
+                    <div class="mc-sub">БОРТІВ</div>
+                </div>
+                <div class="mini-card s orange">
+                    <div class="mc-label">ЕФЕКТ</div>
+                    <div class="mc-value"
+                         id="sEfekt">—</div>
+                    <div class="mc-sub">ЗБИТО/ЗАПУСКИ</div>
+                </div>
             </div>
         </div>
 
-        <!-- ППО СОКІЛ картки -->
-        <div class="section-label ppo">
-            🛡 СОКІЛ ППО · ППО СТРІЛА
-        </div>
-        <div class="ppo-grid">
-            <div class="ppo-section-card">
-                <div class="ppo-section-title">ППО</div>
-            </div>
-            <div class="stat-card ppo">
-                <div class="card-label">ЗАПУСКІВ БОРТІВ</div>
-                <div class="card-value ppo-val"
-                     id="ppоVyloty">—</div>
-                <div class="card-sub">СОКІЛ ППО</div>
-            </div>
-            <div class="stat-card ppo">
-                <div class="card-label">ЗБИТО ЦІЛЕЙ</div>
-                <div class="card-value ppo-val"
-                     id="ppoZbyto">—</div>
-                <div class="card-sub">ПІДТВЕРДЖЕНО</div>
-            </div>
-            <div class="stat-card ppo">
-                <div class="card-label">ЕФЕКТИВНІСТЬ ППО</div>
-                <div class="card-value ppo-val"
-                     id="ppoEfekt">—</div>
-                <div class="card-sub">ЗБИТО / ЗАПУСКІВ</div>
-            </div>
-        </div>
-
-    </div><!-- /cards-section -->
+    </div><!-- /stats-block -->
 
     <!-- MAIN: графіки + таблиця -->
     <div class="main-content">
@@ -1228,8 +1337,22 @@
 
         <div class="table-panel">
             <div class="table-header-row">
-                <div class="table-title">ОПЕРАТИВНИЙ ЖУРНАЛ</div>
-                <div class="table-count" id="tableCount"></div>
+                <div class="table-title">
+                    ОПЕРАТИВНИЙ ЖУРНАЛ
+                </div>
+                <div style="display:flex;gap:10px;
+                    align-items:center;">
+                    <span style="font-size:9px;
+                        color:var(--hornet-color);">
+                        ▌ HORNET
+                    </span>
+                    <span style="font-size:9px;
+                        color:var(--strila-color);">
+                        ▌ STRILA
+                    </span>
+                    <span class="table-count"
+                          id="tableCount"></span>
+                </div>
             </div>
             <div class="table-scroll">
                 <table class="mil-table">
@@ -1268,6 +1391,9 @@
 </div>
 
 <script>
+/* ============================================================
+   КОНФІГ
+============================================================ */
 const CONFIG = {
     SHEET_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRNXBZhboQSasipw8xpKyhHj_n_GJm0i7jX-jlVnWngoi5wR2l58zh2y3O6RluTUwEW76n-sZVkL0p_/pub?gid=0&single=true&output=csv',
     REFRESH_INTERVAL: 30,
@@ -1282,15 +1408,19 @@ const CONFIG = {
     MAX_ATTEMPTS: 5,
     WAR_START: new Date('2022-02-24T00:00:00'),
 
-    /* Екіпажі FPV */
-    FPV_CREWS: ['КЕШ', 'РАКФОР'],
+    /* Екіпажі HORNET (ударні FPV) */
+    HORNET_CREWS: ['КЕШ', 'РАКФОР'],
 
-    /* Екіпажі ППО */
-    PPO_CREWS: ['СОКІЛ'],
+    /* Екіпажі STRILA (ППО перехоплення) */
+    STRILA_CREWS: ['СОКІЛ'],
 };
 
+/* ============================================================
+   СТАН
+============================================================ */
 let allData       = [];
 let currentDate   = 'all';
+let currentUnit   = 'all'; // all / hornet / strila
 let currentCrew   = 'all';
 let charts        = {};
 let refreshTimer  = null;
@@ -1307,7 +1437,8 @@ function updateWarDay() {
     const el   = document.getElementById('warDayHeader');
     if (el) el.textContent = days;
     const sub  = document.getElementById('warDayDate');
-    if (sub) sub.textContent = now.toLocaleDateString('uk-UA');
+    if (sub) sub.textContent =
+        now.toLocaleDateString('uk-UA');
 }
 
 /* ============================================================
@@ -1319,9 +1450,9 @@ function updateClock() {
     if (el) el.textContent =
         now.toLocaleDateString('uk-UA') + ' ' +
         now.toLocaleTimeString('uk-UA', {
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit'
+            hour:'2-digit',
+            minute:'2-digit',
+            second:'2-digit'
         });
     updateWarDay();
 }
@@ -1489,6 +1620,17 @@ function parseCSVLine(line, sep) {
 }
 
 /* ============================================================
+   ХЕЛПЕРИ
+============================================================ */
+function isHornet(row) {
+    return CONFIG.HORNET_CREWS.includes(row.ekipazh);
+}
+
+function isStrila(row) {
+    return CONFIG.STRILA_CREWS.includes(row.ekipazh);
+}
+
+/* ============================================================
    ФІЛЬТРИ
 ============================================================ */
 function buildDateFilters(data) {
@@ -1519,25 +1661,67 @@ function setDateFilter(v) {
     applyFilters();
 }
 
+function setUnitFilter(v) {
+    currentUnit = v;
+    currentCrew = 'all'; // скидаємо екіпаж
+
+    // Скидаємо всі кнопки підрозділу
+    document.querySelectorAll('[id^="filter-unit-"]')
+        .forEach(b=>b.classList.remove('active'));
+    const b = document.getElementById(`filter-unit-${v}`);
+    if (b) b.classList.add('active');
+
+    // Скидаємо кнопки екіпажу
+    document.querySelectorAll('[id^="filter-crew-"]')
+        .forEach(b=>b.classList.remove('active'));
+    const all = document.getElementById('filter-crew-all');
+    if (all) all.classList.add('active');
+
+    applyFilters();
+}
+
 function setCrewFilter(v) {
     currentCrew = v;
+    currentUnit = 'all'; // скидаємо підрозділ
+
+    // Скидаємо кнопки екіпажу
     document.querySelectorAll('[id^="filter-crew-"]')
         .forEach(b=>b.classList.remove('active'));
     const b = document.getElementById(`filter-crew-${v}`);
     if (b) b.classList.add('active');
+
+    // Скидаємо кнопки підрозділу
+    document.querySelectorAll('[id^="filter-unit-"]')
+        .forEach(b=>b.classList.remove('active'));
+    const all = document.getElementById('filter-unit-all');
+    if (all) all.classList.add('active');
+
     applyFilters();
 }
 
 function applyFilters() {
     let f = allData;
+
+    // Фільтр по даті
     if (currentDate !== 'all')
         f = f.filter(r => r.date === currentDate);
+
+    // Фільтр по підрозділу
+    if (currentUnit === 'hornet')
+        f = f.filter(r => isHornet(r));
+    else if (currentUnit === 'strila')
+        f = f.filter(r => isStrila(r));
+
+    // Фільтр по екіпажу
     if (currentCrew !== 'all')
         f = f.filter(r => r.ekipazh === currentCrew);
 
+    // Інфо рядок
     const parts = [];
     if (currentDate !== 'all') parts.push(currentDate);
-    if (currentCrew !== 'all') parts.push(currentCrew);
+    if (currentUnit === 'hornet') parts.push('🚁 HORNET');
+    if (currentUnit === 'strila') parts.push('🛡 STRILA');
+    if (currentCrew !== 'all')   parts.push(currentCrew);
 
     const fi = document.getElementById('filterInfo');
     if (fi) fi.textContent = parts.length > 0
@@ -1554,6 +1738,7 @@ function setSyncStatus(state, count) {
     const status = document.getElementById('syncStatus');
     const rowCnt = document.getElementById('rowCount');
     const last   = document.getElementById('lastSync');
+
     if (state === 'loading') {
         if (dot) dot.className = 'sync-dot yellow';
         if (status) status.textContent = 'ЗАВАНТАЖЕННЯ...';
@@ -1563,7 +1748,9 @@ function setSyncStatus(state, count) {
             'СИНХРОНІЗОВАНО · Google Sheets';
         if (rowCnt) rowCnt.textContent = `ЗАПИСІВ: ${count}`;
         const t = new Date().toLocaleTimeString('uk-UA', {
-            hour:'2-digit', minute:'2-digit', second:'2-digit'
+            hour:'2-digit',
+            minute:'2-digit',
+            second:'2-digit'
         });
         if (last) last.textContent = `СИНХ: ${t}`;
     } else {
@@ -1573,72 +1760,66 @@ function setSyncStatus(state, count) {
 }
 
 /* ============================================================
-   ДАШБОРД
+   ДАШБОРД — ОНОВЛЕННЯ
 ============================================================ */
 function updateDashboard(data) {
 
-    /* ---- FPV статистика ---- */
-    const fpvData = data.filter(r =>
-        CONFIG.FPV_CREWS.includes(r.ekipazh)
-    );
+    /* ---- HORNET статистика (завжди з allData по даті) ---- */
+    let hBase = allData;
+    if (currentDate !== 'all')
+        hBase = hBase.filter(r => r.date === currentDate);
+    const hData = hBase.filter(r => isHornet(r));
 
-    const fpvTotal = fpvData.length;
-    const fpvUr    = fpvData.filter(r =>
+    const hTotal = hData.length;
+    const hUr    = hData.filter(r =>
         (r.rezultat||'').toLowerCase().includes('уражено')
     ).length;
-    const fpvVt    = fpvData.filter(r =>
+    const hVt    = hData.filter(r =>
         (r.status||'').toLowerCase().includes('втрата')
     ).length;
-    const fpvEf    = fpvTotal > 0
-        ? Math.round((fpvUr/fpvTotal)*100) : 0;
-
-    const kesh   = fpvData.filter(r=>r.ekipazh==='КЕШ').length;
-    const rakfor = fpvData.filter(r=>r.ekipazh==='РАКФОР').length;
-
-    const poz = [...new Set(
-        data.map(r=>r.pozytsia).filter(Boolean)
+    const hEf    = hTotal > 0
+        ? Math.round((hUr/hTotal)*100) : 0;
+    const hKesh   = hData.filter(r=>r.ekipazh==='КЕШ').length;
+    const hRakfor = hData.filter(r=>r.ekipazh==='РАКФОР').length;
+    const hPoz    = [...new Set(
+        hData.map(r=>r.pozytsia).filter(Boolean)
     )];
 
-    animateNumber('statVyloty',     fpvTotal);
-    animateNumber('statUrazhennya', fpvUr);
-    animateNumber('statVtraty',     fpvVt);
-    animateNumber('statPozytsiyi',  poz.length);
+    animateNumber('hVyloty',     hTotal);
+    animateNumber('hUrazhennya', hUr);
+    animateNumber('hVtraty',     hVt);
+    animateNumber('hPozytsiyi',  hPoz.length);
 
-    const efEl = document.getElementById('statEfekt');
-    if (efEl) efEl.textContent = `${fpvEf}%`;
-    const pnEl = document.getElementById('statPozNames');
-    if (pnEl) pnEl.textContent = poz.join(' · ');
-    const kvEl = document.getElementById('statVylotyKesh');
-    if (kvEl) kvEl.textContent =
-        `КЕШ: ${kesh} · РАКФОР: ${rakfor}`;
+    const hEfEl = document.getElementById('hEfekt');
+    if (hEfEl) hEfEl.textContent = `${hEf}%`;
+    const hPnEl = document.getElementById('hPozNames');
+    if (hPnEl) hPnEl.textContent =
+        hPoz.slice(0,3).join(' ') || '—';
+    const hKvEl = document.getElementById('hVylotyKesh');
+    if (hKvEl) hKvEl.textContent =
+        `К:${hKesh} Р:${hRakfor}`;
 
-    /* ---- ППО статистика ---- */
-    const ppoData = data.filter(r =>
-        CONFIG.PPO_CREWS.includes(r.ekipazh)
-    );
+    /* ---- STRILA статистика (завжди з allData по даті) ---- */
+    const sData = hBase.filter(r => isStrila(r));
 
-    const ppoTotal = ppoData.length;
-
-    /*
-     * Логіка ППО:
-     * ЗНИЩЕНО ЦІЛЬ = борт повернувся, ціль збита ✅
-     * ВТРАТА БОРТУ = борт збитий ❌
-     * НЕВІДОМО     = невідомо ⚠️
-     */
-    const ppoZbyto = ppoData.filter(r =>
+    const sTotal = sData.length;
+    const sZbyto = sData.filter(r =>
         (r.status||'').toLowerCase().includes('знищено')
     ).length;
+    const sVt    = sData.filter(r =>
+        (r.status||'').toLowerCase().includes('втрата')
+    ).length;
+    const sEf    = sTotal > 0
+        ? Math.round((sZbyto/sTotal)*100) : 0;
 
-    const ppoEf = ppoTotal > 0
-        ? Math.round((ppoZbyto/ppoTotal)*100) : 0;
+    animateNumber('sVyloty', sTotal);
+    animateNumber('sZbyto',  sZbyto);
+    animateNumber('sVtraty', sVt);
 
-    animateNumber('ppоVyloty', ppoTotal);
-    animateNumber('ppoZbyto',  ppoZbyto);
+    const sEfEl = document.getElementById('sEfekt');
+    if (sEfEl) sEfEl.textContent = `${sEf}%`;
 
-    const ppoEfEl = document.getElementById('ppoEfekt');
-    if (ppoEfEl) ppoEfEl.textContent = `${ppoEf}%`;
-
-    /* ---- Графіки і таблиця ---- */
+    /* ---- Графіки і таблиця — по відфільтрованих даних ---- */
     renderTable(data);
     renderTargetsChart(data);
     renderResultsChart(data);
@@ -1681,13 +1862,19 @@ function renderTable(data) {
     });
 
     tbody.innerHTML = sorted.map((row,i) => {
-        const isPPO = CONFIG.PPO_CREWS.includes(row.ekipazh);
-        const rowClass = isPPO ? 'row-ppo' : '';
+        const strila = isStrila(row);
+        const rowClass = strila ? 'row-strila' : 'row-hornet';
+
+        /* Колір позиції */
+        const posColor = strila
+            ? 'var(--strila-color)'
+            : 'var(--hornet-color)';
 
         /* Колір екіпажу */
-        let crewColor = '#6ab04c'; // РАКФОР зелений
-        if (row.ekipazh === 'КЕШ')   crewColor = '#6496c8';
-        if (isPPO)                    crewColor = '#4a90d9';
+        let crewColor = '#6ab04c';
+        if (row.ekipazh === 'КЕШ')   crewColor = '#c8a84b';
+        if (row.ekipazh === 'РАКФОР') crewColor = '#6ab04c';
+        if (strila)                   crewColor = '#4a90d9';
 
         return `
         <tr class="${rowClass}">
@@ -1695,9 +1882,7 @@ function renderTable(data) {
                 ${String(i+1).padStart(2,'0')}
             </td>
             <td>${row.date||'—'}</td>
-            <td style="color:${isPPO
-                ? 'var(--blue)'
-                : 'var(--accent)'};font-weight:bold;">
+            <td style="color:${posColor};font-weight:bold;">
                 ${row.pozytsia||'—'}
             </td>
             <td>${row.tsil||'—'}</td>
@@ -1755,12 +1940,13 @@ const BASE_OPTS = {
     scales: {
         y: {
             beginAtZero: true,
-            ticks: { stepSize:1, font:{size:9}, color:'#6b6b5a' },
-            grid: { color:'rgba(58,58,53,0.3)' }
+            ticks: { stepSize:1, font:{size:9},
+                color:'#6b6b5a' },
+            grid: { color:'rgba(58,58,53,0.25)' }
         },
         x: {
             ticks: { font:{size:9}, color:'#6b6b5a' },
-            grid: { color:'rgba(58,58,53,0.2)' }
+            grid: { color:'rgba(58,58,53,0.15)' }
         }
     }
 };
@@ -1769,7 +1955,8 @@ function renderTargetsChart(data) {
     const counts = {};
     data.forEach(r => {
         if (r.typ_tsili && r.typ_tsili.trim())
-            counts[r.typ_tsili] = (counts[r.typ_tsili]||0)+1;
+            counts[r.typ_tsili] =
+                (counts[r.typ_tsili]||0)+1;
     });
     if (charts.targets) charts.targets.destroy();
     charts.targets = new Chart(
@@ -1815,9 +2002,9 @@ function renderResultsChart(data) {
                     position: 'bottom',
                     labels: {
                         color: '#6b6b5a',
-                        font: { size:9 },
-                        padding: 6,
-                        boxWidth: 10,
+                        font: { size:8 },
+                        padding: 5,
+                        boxWidth: 8,
                     }
                 }
             }
@@ -1826,20 +2013,28 @@ function renderResultsChart(data) {
 }
 
 function renderPositionsChart(data) {
-    const vyloty={}, ur={}, ppo={};
+    const hornet={}, strila={}, ur={};
 
     data.forEach(r => {
         if (!r.pozytsia) return;
-        vyloty[r.pozytsia] = (vyloty[r.pozytsia]||0)+1;
 
-        if ((r.rezultat||'').toLowerCase().includes('уражено'))
-            ur[r.pozytsia] = (ur[r.pozytsia]||0)+1;
+        if (isHornet(r)) {
+            hornet[r.pozytsia] = (hornet[r.pozytsia]||0)+1;
+            if ((r.rezultat||'').toLowerCase()
+                .includes('уражено'))
+                ur[r.pozytsia] = (ur[r.pozytsia]||0)+1;
+        }
 
-        if (CONFIG.PPO_CREWS.includes(r.ekipazh))
-            ppo[r.pozytsia] = (ppo[r.pozytsia]||0)+1;
+        if (isStrila(r)) {
+            strila[r.pozytsia] = (strila[r.pozytsia]||0)+1;
+        }
     });
 
-    const labels = Object.keys(vyloty);
+    const labels = [...new Set([
+        ...Object.keys(hornet),
+        ...Object.keys(strila)
+    ])];
+
     if (charts.positions) charts.positions.destroy();
     charts.positions = new Chart(
         document.getElementById('positionsChart'), {
@@ -1848,23 +2043,23 @@ function renderPositionsChart(data) {
             labels,
             datasets: [
                 {
-                    label: 'FPV ВИЛЬОТИ',
-                    data: labels.map(l=>vyloty[l]||0),
-                    backgroundColor: 'rgba(200,168,75,0.5)',
+                    label: '🚁 HORNET',
+                    data: labels.map(l=>hornet[l]||0),
+                    backgroundColor: 'rgba(200,168,75,0.55)',
                     borderColor: '#c8a84b',
                     borderWidth: 1,
                 },
                 {
-                    label: 'УРАЖЕННЯ',
+                    label: '✅ УРАЖЕННЯ',
                     data: labels.map(l=>ur[l]||0),
-                    backgroundColor: 'rgba(106,176,76,0.5)',
+                    backgroundColor: 'rgba(106,176,76,0.55)',
                     borderColor: '#6ab04c',
                     borderWidth: 1,
                 },
                 {
-                    label: 'ППО',
-                    data: labels.map(l=>ppo[l]||0),
-                    backgroundColor: 'rgba(74,144,217,0.5)',
+                    label: '🛡 STRILA',
+                    data: labels.map(l=>strila[l]||0),
+                    backgroundColor: 'rgba(74,144,217,0.55)',
                     borderColor: '#4a90d9',
                     borderWidth: 1,
                 }
@@ -1876,8 +2071,8 @@ function renderPositionsChart(data) {
                 legend: {
                     labels: {
                         color: '#6b6b5a',
-                        font: { size:9 },
-                        boxWidth: 10,
+                        font: { size:8 },
+                        boxWidth: 8,
                     }
                 }
             }
