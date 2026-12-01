@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>БОЙОВИЙ ДАШБОРД</title>
+    <title>FOXTROT · SECTOR-H</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap');
@@ -267,15 +267,15 @@
 
         /* ===== CLASSIF BAR ===== */
         .classif-bar {
-            background: rgba(180,0,0,0.72);
+            background: rgba(100,100,100,0.5);
             backdrop-filter: var(--panel-blur);
-            color: #fff;
+            color: rgba(200,200,200,0.8);
             text-align: center;
             padding: 3px;
-            font-size: 10px;
-            font-weight: bold;
-            letter-spacing: 5px;
+            font-size: 9px;
+            letter-spacing: 6px;
             flex-shrink: 0;
+            border-bottom: 1px solid rgba(100,100,100,0.3);
         }
 
         /* ===== HEADER ===== */
@@ -310,19 +310,21 @@
 
         .header-center h1 {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 19px;
+            font-size: 22px;
             font-weight: 700;
-            letter-spacing: 5px;
+            letter-spacing: 8px;
             color: var(--accent);
             text-shadow: 0 0 20px rgba(200,168,75,0.5);
             line-height: 1.2;
         }
 
-        .header-center p {
-            font-size: 9px;
+        /* SECTOR-H підпис */
+        .header-center .sector {
+            font-size: 10px;
             color: var(--text-dim);
-            letter-spacing: 4px;
+            letter-spacing: 6px;
             margin-top: 1px;
+            font-family: 'Share Tech Mono', monospace;
         }
 
         .war-day-header {
@@ -538,12 +540,10 @@
             position: absolute;
             top: 0; left: -100%;
             width: 60%; height: 100%;
-            background: linear-gradient(
-                90deg,
+            background: linear-gradient(90deg,
                 transparent,
                 rgba(255,255,255,0.08),
-                transparent
-            );
+                transparent);
             transition: left 0.4s ease;
         }
 
@@ -1194,7 +1194,9 @@
     <span class="emblem-symbol">⚔</span>
     <div class="login-box">
         <div class="login-title">FOXTROT</div>
-        <div class="login-sub">АВТОРИЗАЦІЯ · ОБМЕЖЕНИЙ ДОСТУП</div>
+        <div class="login-sub">
+            АВТОРИЗАЦІЯ · ОБМЕЖЕНИЙ ДОСТУП
+        </div>
         <div class="login-field">
             <label>ПОЗИВНИЙ / ЛОГІН</label>
             <input type="text" id="loginUser"
@@ -1206,7 +1208,8 @@
             <label>ПАРОЛЬ ДОСТУПУ</label>
             <input type="password" id="loginPass"
                 placeholder="••••••••"
-                onkeydown="if(event.key==='Enter') doLogin()">
+                onkeydown="if(event.key==='Enter')
+                    doLogin()">
         </div>
         <button class="login-btn" onclick="doLogin()">
             ▶ УВІЙТИ В СИСТЕМУ
@@ -1219,16 +1222,16 @@
 <!-- LOADING -->
 <div class="loading-screen" id="loadingScreen">
     <div class="loading-emblem">⚔</div>
-    <div class="loading-text">ЗАВАНТАЖЕННЯ ДАНИХ</div>
+    <div class="loading-text">ЗАВАНТАЖЕННЯ</div>
     <div class="loading-bar-wrap">
         <div class="loading-bar"></div>
     </div>
-    <div class="loading-sub">ПІДКЛЮЧЕННЯ ДО БАЗИ...</div>
+    <div class="loading-sub">ПІДКЛЮЧЕННЯ...</div>
 </div>
 
-<!-- CLASSIF BAR -->
+<!-- CLASSIF BAR — нейтральний -->
 <div class="classif-bar">
-    ⚠ БОЙОВИЙ ЗВІТ — ОБМЕЖЕНИЙ ДОСТУП ⚠
+    ОБМЕЖЕНИЙ ДОСТУП
 </div>
 
 <!-- HEADER -->
@@ -1236,9 +1239,11 @@
     <div class="header-emblem">
         <span class="emblem-symbol-sm">⚔</span>
     </div>
+
+    <!-- Центр — FOXTROT · SECTOR-H -->
     <div class="header-center">
-        <h1>БОЙОВИЙ ДАШБОРД · FOXTROT</h1>
-        <p>ХАРКІВСЬКИЙ НАПРЯМОК</p>
+        <h1>FOXTROT</h1>
+        <div class="sector">SECTOR-H</div>
         <div class="war-day-header">
             <span class="war-day-label">ДОБА ВІЙНИ</span>
             <span class="war-day-value"
@@ -1247,6 +1252,7 @@
                   id="warDayDate"></span>
         </div>
     </div>
+
     <div class="header-right">
         <div class="status-badge">● АКТИВНА</div>
         <div class="datetime" id="clock"></div>
@@ -1297,7 +1303,8 @@
                 onclick="setDateFilter('all')">ВСІ
             </button>
             <div id="dateFilters"
-                style="display:flex;gap:3px;flex-wrap:wrap;">
+                style="display:flex;gap:3px;
+                flex-wrap:wrap;">
             </div>
         </div>
 
@@ -1315,14 +1322,16 @@
             <button class="fbtn btn-strila"
                 id="filter-unit-strila"
                 onclick="setUnitFilter('strila')">
-                🛡 STRILA ППО
+                🛡 STRILA
             </button>
         </div>
 
         <div class="filter-sep"></div>
 
         <div class="filter-group">
-            <span class="filter-group-label">👤 ЕКІПАЖ</span>
+            <span class="filter-group-label">
+                👤 ЕКІПАЖ
+            </span>
             <button class="fbtn btn-kesh"
                 id="filter-crew-КЕШ"
                 onclick="setCrewFilter('КЕШ')">КЕШ
@@ -1345,13 +1354,17 @@
 
     <!-- STATS -->
     <div class="stats-block">
+
+        <!-- HORNET -->
         <div class="section-hornet" id="sectionHornet">
             <div class="section-header hornet">
                 <span class="section-icon">🚁</span>
                 <span class="section-name hornet">
                     HORNET · УДАРНІ БПЛА
                 </span>
-                <span class="section-sub">КЕШ · РАКФОР</span>
+                <span class="section-sub">
+                    КЕШ · РАКФОР
+                </span>
             </div>
             <div class="mini-cards hornet-cards">
                 <div class="mini-card h">
@@ -1389,6 +1402,7 @@
             </div>
         </div>
 
+        <!-- STRILA -->
         <div class="section-strila" id="sectionStrila">
             <div class="section-header strila">
                 <span class="section-icon">🛡</span>
@@ -1404,7 +1418,8 @@
                     <div class="mc-label">ЗАПУСКИ</div>
                     <div class="mc-value"
                          id="sVyloty">—</div>
-                    <div class="mc-sub">БОРТІВ</div>
+                    <div class="mc-sub"
+                         id="sPozNames">—</div>
                 </div>
                 <div class="mini-card s green">
                     <div class="mc-label">ЗБИТО</div>
@@ -1426,6 +1441,7 @@
                 </div>
             </div>
         </div>
+
     </div>
 
     <!-- MAIN -->
@@ -1502,7 +1518,7 @@
 
 <script>
 /* ============================================================
-   SHA-256 — вбудована функція браузера
+   SHA-256
 ============================================================ */
 async function sha256(message) {
     const msgBuffer = new TextEncoder().encode(message);
@@ -1516,15 +1532,13 @@ async function sha256(message) {
 }
 
 /* ============================================================
-   КОНФІГ — паролі захешовані SHA-256
-   Реальні паролі зберігаються тільки у тебе!
+   КОНФІГ
 ============================================================ */
 const CONFIG = {
     SHEET_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRNXBZhboQSasipw8xpKyhHj_n_GJm0i7jX-jlVnWngoi5wR2l58zh2y3O6RluTUwEW76n-sZVkL0p_/pub?gid=0&single=true&output=csv',
-
     REFRESH_INTERVAL: 30,
 
-    /* ✅ ХЕШОВАНІ ПАРОЛІ SHA-256 */
+    /* Хешовані паролі SHA-256 */
     USERS: {
         'FOXTROT':  '0ce255cbb727d0e06ff6eb3e6c5716cb05f77fa44224d5400a149a85eb0aac93',
         'КЕШ':      'eae74e9da1e7024093cd15846ce227b5a556088d992aa11b523e814085368a1f',
@@ -1603,22 +1617,17 @@ async function doLogin() {
     }
 
     try {
-        /* Хешуємо введений пароль */
         const hashPass = await sha256(pass);
 
         if (CONFIG.USERS[user] &&
             CONFIG.USERS[user] === hashPass) {
-
-            /* ✅ УСПІХ */
             loginAttempts = 0;
             errEl.textContent = '';
             attEl.textContent = '';
-
             document.getElementById('loginScreen')
                 .style.display = 'none';
             document.getElementById('loadingScreen')
                 .classList.add('show');
-
             setTimeout(() => {
                 document.getElementById('loadingScreen')
                     .classList.remove('show');
@@ -1627,32 +1636,23 @@ async function doLogin() {
                 loadData();
                 startAutoRefresh();
             }, 2000);
-
         } else {
-            /* ❌ ПОМИЛКА */
             loginAttempts++;
             const left = CONFIG.MAX_ATTEMPTS - loginAttempts;
-
             errEl.textContent =
                 '⚠ НЕВІРНИЙ ЛОГІН АБО ПАРОЛЬ';
-
             if (loginAttempts >= CONFIG.MAX_ATTEMPTS) {
-                errEl.textContent =
-                    '⛔ ДОСТУП ЗАБЛОКОВАНО — ' +
-                    'ЗВЕРНІТЬСЯ ДО АДМІНА';
+                errEl.textContent = '⛔ ДОСТУП ЗАБЛОКОВАНО';
                 attEl.textContent = '';
             } else {
                 attEl.textContent =
                     `ЗАЛИШИЛОСЬ СПРОБ: ${left}`;
             }
-
             document.getElementById('loginPass').value = '';
             document.getElementById('loginPass').focus();
         }
-
     } catch (err) {
         errEl.textContent = '⚠ ПОМИЛКА СИСТЕМИ';
-        console.error('Login error:', err);
     }
 }
 
@@ -1699,7 +1699,7 @@ function stopAutoRefresh() {
 }
 
 /* ============================================================
-   ЗАВАНТАЖЕННЯ ДАНИХ
+   ЗАВАНТАЖЕННЯ
 ============================================================ */
 async function loadData() {
     try {
@@ -1816,7 +1816,6 @@ function setDateFilter(v) {
         .forEach(b => b.classList.remove('active'));
     const allBtn =
         document.getElementById('filter-date-all');
-
     if (v === 'all') {
         if (allBtn) allBtn.classList.add('active-all');
     } else {
@@ -1825,7 +1824,6 @@ function setDateFilter(v) {
             `filter-date-${v}`);
         if (b) b.classList.add('active');
     }
-
     updateFilterTags();
     applyFilters();
 }
@@ -1839,12 +1837,10 @@ function setUnitFilter(v) {
         document.querySelectorAll('[id^="filter-crew-"]')
             .forEach(b => b.classList.remove('active'));
     }
-
     document.getElementById('filter-unit-hornet')
         .classList.toggle('active', currentUnit==='hornet');
     document.getElementById('filter-unit-strila')
         .classList.toggle('active', currentUnit==='strila');
-
     updateSectionHighlight();
     updateFilterTags();
     applyFilters();
@@ -1862,7 +1858,6 @@ function setCrewFilter(v) {
             .classList.remove('active');
         updateSectionHighlight();
     }
-
     document.querySelectorAll('[id^="filter-crew-"]')
         .forEach(b => b.classList.remove('active'));
     if (currentCrew !== 'all') {
@@ -1870,7 +1865,6 @@ function setCrewFilter(v) {
             `filter-crew-${currentCrew}`);
         if (b) b.classList.add('active');
     }
-
     updateFilterTags();
     applyFilters();
 }
@@ -1887,7 +1881,6 @@ function updateSectionHighlight() {
 function updateFilterTags() {
     const c = document.getElementById('filterActiveTags');
     if (!c) return;
-
     let html = '';
 
     if (currentDate !== 'all') {
@@ -1898,7 +1891,6 @@ function updateFilterTags() {
                     onclick="setDateFilter('all')">✕</span>
             </span>`;
     }
-
     if (currentUnit === 'hornet') {
         html += `
             <span class="filter-tag tag-hornet">
@@ -1907,7 +1899,6 @@ function updateFilterTags() {
                     onclick="setUnitFilter('hornet')">✕</span>
             </span>`;
     }
-
     if (currentUnit === 'strila') {
         html += `
             <span class="filter-tag tag-strila">
@@ -1916,7 +1907,6 @@ function updateFilterTags() {
                     onclick="setUnitFilter('strila')">✕</span>
             </span>`;
     }
-
     if (currentCrew !== 'all') {
         html += `
             <span class="filter-tag tag-crew">
@@ -1925,7 +1915,6 @@ function updateFilterTags() {
                     onclick="setCrewFilter('${currentCrew}')">✕</span>
             </span>`;
     }
-
     if (html) {
         html += `
             <button class="fbtn"
@@ -1935,7 +1924,6 @@ function updateFilterTags() {
                 ✕ СКИНУТИ
             </button>`;
     }
-
     c.innerHTML = html;
 }
 
@@ -1943,21 +1931,17 @@ function resetAllFilters() {
     currentDate = 'all';
     currentUnit = 'all';
     currentCrew = 'all';
-
     document.querySelectorAll('.date-btn')
         .forEach(b => b.classList.remove('active'));
     const allBtn =
         document.getElementById('filter-date-all');
     if (allBtn) allBtn.classList.add('active-all');
-
     document.getElementById('filter-unit-hornet')
         .classList.remove('active');
     document.getElementById('filter-unit-strila')
         .classList.remove('active');
-
     document.querySelectorAll('[id^="filter-crew-"]')
         .forEach(b => b.classList.remove('active'));
-
     updateSectionHighlight();
     updateFilterTags();
     applyFilters();
@@ -1965,7 +1949,6 @@ function resetAllFilters() {
 
 function applyFilters() {
     let f = allData;
-
     if (currentDate !== 'all')
         f = f.filter(r => r.date === currentDate);
     if (currentUnit === 'hornet')
@@ -1991,14 +1974,13 @@ function setSyncStatus(state, count) {
     const dot    = document.getElementById('syncDot');
     const status = document.getElementById('syncStatus');
     const last   = document.getElementById('lastSync');
-
     if (state === 'loading') {
         if (dot) dot.className = 'sync-dot yellow';
         if (status) status.textContent = 'ЗАВАНТАЖЕННЯ...';
     } else if (state === 'ok') {
         if (dot) dot.className = 'sync-dot';
         if (status) status.textContent =
-            'СИНХРОНІЗОВАНО · Google Sheets';
+            'СИНХРОНІЗОВАНО';
         const t = new Date().toLocaleTimeString('uk-UA', {
             hour:'2-digit',
             minute:'2-digit',
@@ -2019,7 +2001,7 @@ function updateDashboard(data) {
     if (currentDate !== 'all')
         base = base.filter(r => r.date === currentDate);
 
-    /* HORNET */
+    /* ---- HORNET ---- */
     const hData   = base.filter(r => isHornet(r));
     const hTotal  = hData.length;
     const hUr     = hData.filter(r =>
@@ -2034,8 +2016,10 @@ function updateDashboard(data) {
         r=>r.ekipazh==='КЕШ').length;
     const hRakfor = hData.filter(
         r=>r.ekipazh==='РАКФОР').length;
-    const hPoz    = [...new Set(
-        base.map(r=>r.pozytsia).filter(Boolean)
+
+    /* ✅ Позиції тільки HORNET */
+    const hPoz = [...new Set(
+        hData.map(r=>r.pozytsia).filter(Boolean)
     )];
 
     animateNumber('hVyloty',     hTotal);
@@ -2054,7 +2038,7 @@ function updateDashboard(data) {
     if (hKvEl) hKvEl.textContent =
         `К:${hKesh} Р:${hRakfor}`;
 
-    /* STRILA */
+    /* ---- STRILA ---- */
     const sData  = base.filter(r => isStrila(r));
     const sTotal = sData.length;
     const sZbyto = sData.filter(r =>
@@ -2066,12 +2050,21 @@ function updateDashboard(data) {
     const sEf    = sTotal > 0
         ? Math.round((sZbyto/sTotal)*100) : 0;
 
+    /* ✅ Позиції тільки STRILA */
+    const sPoz = [...new Set(
+        sData.map(r=>r.pozytsia).filter(Boolean)
+    )];
+
     animateNumber('sVyloty', sTotal);
     animateNumber('sZbyto',  sZbyto);
     animateNumber('sVtraty', sVt);
 
     const sEfEl = document.getElementById('sEfekt');
     if (sEfEl) sEfEl.textContent = `${sEf}%`;
+
+    const sPnEl = document.getElementById('sPozNames');
+    if (sPnEl) sPnEl.textContent =
+        sPoz.join(' · ') || '—';
 
     renderTable(data);
     renderTargetsChart(data);
@@ -2122,7 +2115,6 @@ function renderTable(data) {
         const posColor = strila
             ? 'var(--strila-color)'
             : 'var(--hornet-color)';
-
         let crewColor = '#6ab04c';
         if (row.ekipazh === 'КЕШ')   crewColor = '#c8a84b';
         if (row.ekipazh === 'РАКФОР') crewColor = '#6ab04c';
@@ -2273,7 +2265,6 @@ function renderResultsChart(data) {
 
 function renderPositionsChart(data) {
     const hornet={}, strila={}, ur={};
-
     data.forEach(r => {
         if (!r.pozytsia) return;
         if (isHornet(r)) {
@@ -2281,7 +2272,8 @@ function renderPositionsChart(data) {
                 (hornet[r.pozytsia]||0)+1;
             if ((r.rezultat||'').toLowerCase()
                 .includes('уражено'))
-                ur[r.pozytsia] = (ur[r.pozytsia]||0)+1;
+                ur[r.pozytsia] =
+                    (ur[r.pozytsia]||0)+1;
         }
         if (isStrila(r))
             strila[r.pozytsia] =
