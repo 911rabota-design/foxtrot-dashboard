@@ -1433,12 +1433,12 @@ async function sha256(message) {
 }
 
 /* ============================================================
-   КОНФІГ — НОВИЙ URL v4
+   КОНФІГ — Apps Script URL версія 5
 ============================================================ */
 const CONFIG = {
 
-    /* ✅ Apps Script URL версія 4 */
-    SHEET_CSV_URL: 'https://script.google.com/macros/s/AKfycbw0Jn7CcQWDHsZobtZ8OkUU8wNzWSZVmbzMHVBWni1dlUoAISbHXuotRvBnnk2D9ra7Ew/exec',
+    /* ✅ Apps Script URL версія 5 — виправлено дати */
+    SHEET_CSV_URL: 'https://script.google.com/macros/s/AKfycbzFt4DqXJ0v9qvAaPxSSLpVKqeViQ41s-L_4IjXKnpscLyyiZmfshq_J2op3uAFtf0bBw/exec',
 
     /* ✅ Секретний ключ */
     SECRET_KEY: 'Xk9mP2vL8nQ5rT3w',
@@ -1604,7 +1604,7 @@ function stopAutoRefresh() {
 }
 
 /* ============================================================
-   ЗАВАНТАЖЕННЯ — Apps Script + ключ + час
+   ЗАВАНТАЖЕННЯ
 ============================================================ */
 async function loadData() {
     try {
@@ -1632,19 +1632,14 @@ async function loadData() {
 
         if (text.trim() === 'UNAUTHORIZED')
             throw new Error('НЕВІРНИЙ КЛЮЧ');
-
         if (text.trim() === 'EXPIRED')
             throw new Error('ЗАПИТ ЗАСТАРІВ');
-
         if (text.trim() === 'NO_DATA')
             throw new Error('ТАБЛИЦЯ ПОРОЖНЯ');
-
         if (text.startsWith('ERROR:'))
-            throw new Error(
-                text.replace('ERROR: ',''));
+            throw new Error(text.replace('ERROR: ',''));
 
         const data = parseCSV(text);
-
         if (data.length === 0)
             throw new Error('НЕМАЄ ДАНИХ');
 
@@ -1689,12 +1684,6 @@ function parseCSV(text) {
             obj[h] = vals[i]
                 ? vals[i].trim().replace(/"/g,'') : '';
         });
-        if (obj.date) {
-            obj.date = obj.date.replace(
-                /^(\d{2})\.(\d{2})\.(\d{2})$/,
-                (_,d,m,y) => `${d}.${m}.20${y}`
-            );
-        }
         return obj;
     }).filter(r => r && Object.values(r).some(v=>v));
 }
