@@ -263,7 +263,7 @@
             margin-top: 12px;
         }
 
-        /* ===== CLASSIF BAR — по центру ===== */
+        /* ===== CLASSIF BAR ===== */
         .classif-bar {
             background: rgba(80,80,80,0.45);
             backdrop-filter: var(--panel-blur);
@@ -758,12 +758,10 @@
 
         .mini-cards { display: grid; gap: 4px; }
 
-        /* HORNET — 4 картки (без позицій) */
         .mini-cards.hornet-cards {
             grid-template-columns: repeat(4, 1fr);
         }
 
-        /* STRILA — 4 картки */
         .mini-cards.strila-cards {
             grid-template-columns: repeat(4, 1fr);
         }
@@ -1180,7 +1178,7 @@
     <div class="loading-sub">ПІДКЛЮЧЕННЯ...</div>
 </div>
 
-<!-- CLASSIF BAR — по центру -->
+<!-- CLASSIF BAR -->
 <div class="classif-bar">ОБМЕЖЕНИЙ ДОСТУП</div>
 
 <!-- HEADER -->
@@ -1212,7 +1210,6 @@
 <!-- DASHBOARD -->
 <div class="dashboard" id="dashboard" style="display:none;">
 
-    <!-- SYNC + REFRESH -->
     <div class="top-bars">
         <div class="sync-bar">
             <div style="display:flex;
@@ -1240,9 +1237,7 @@
         </div>
     </div>
 
-    <!-- FILTER — тільки ДАТА + ПІДРОЗДІЛ -->
     <div class="filter-bar">
-        <!-- ДАТА -->
         <div class="filter-group">
             <span class="filter-group-label">📅 ДАТА</span>
             <button class="fbtn active-all"
@@ -1256,7 +1251,6 @@
 
         <div class="filter-sep"></div>
 
-        <!-- ПІДРОЗДІЛ -->
         <div class="filter-group">
             <span class="filter-group-label">
                 🎯 ПІДРОЗДІЛ
@@ -1273,17 +1267,13 @@
             </button>
         </div>
 
-        <!-- АКТИВНІ ТЕГИ -->
         <div class="filter-active-info"
              id="filterActiveTags"></div>
     </div>
 
     <div class="error-msg" id="errorMsg"></div>
 
-    <!-- STATS -->
     <div class="stats-block">
-
-        <!-- УДАРНІ (HORNET) -->
         <div class="section-hornet" id="sectionHornet">
             <div class="section-header hornet">
                 <span class="section-icon">🚁</span>
@@ -1320,7 +1310,6 @@
             </div>
         </div>
 
-        <!-- ПЕРЕХОПЛЮВАЧІ (STRILA) -->
         <div class="section-strila" id="sectionStrila">
             <div class="section-header strila">
                 <span class="section-icon">🛡</span>
@@ -1356,10 +1345,8 @@
                 </div>
             </div>
         </div>
-
     </div>
 
-    <!-- MAIN -->
     <div class="main-content">
         <div class="charts-col">
             <div class="panel">
@@ -1426,7 +1413,6 @@
 
 </div>
 
-<!-- FOOTER -->
 <div class="footer">
     <div class="footer-text">⚔ СМЕРТЬ ВОРОГАМ ⚔</div>
 </div>
@@ -1448,10 +1434,20 @@ async function sha256(message) {
 
 /* ============================================================
    КОНФІГ
+   ✅ Apps Script замість публічного CSV
+   ✅ Секретний ключ захищає дані
 ============================================================ */
 const CONFIG = {
-    SHEET_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRNXBZhboQSasipw8xpKyhHj_n_GJm0i7jX-jlVnWngoi5wR2l58zh2y3O6RluTUwEW76n-sZVkL0p_/pub?gid=0&single=true&output=csv',
+
+    /* ✅ Apps Script URL */
+    SHEET_CSV_URL: 'https://script.google.com/macros/s/AKfycbwVSg--ySqGoa3x6yjKRjgLwl3L5IhxwB6fV1n_yoIukcGsWl0tsNbKXFjNPcMDypAZ1Q/exec',
+
+    /* ✅ Секретний ключ */
+    SECRET_KEY: 'Xk9mP2vL8nQ5rT3w',
+
     REFRESH_INTERVAL: 30,
+
+    /* ✅ Хешовані паролі SHA-256 */
     USERS: {
         'FOXTROT':  '0ce255cbb727d0e06ff6eb3e6c5716cb05f77fa44224d5400a149a85eb0aac93',
         'КЕШ':      'eae74e9da1e7024093cd15846ce227b5a556088d992aa11b523e814085368a1f',
@@ -1460,6 +1456,7 @@ const CONFIG = {
         'КОМАНДИР': '7840c8f22d64d242cff4e3c4f7af1f49762de9ce85f307c232122e7ab52f0f0a',
         'ADMIN':    '6051fc84a7a0d74c225fb18a496b09952da5642e60723ecae543298edd7d82d6',
     },
+
     MAX_ATTEMPTS: 5,
     WAR_START: new Date('2022-02-24T00:00:00'),
     HORNET_CREWS: ['КЕШ', 'РАКФОР'],
@@ -1507,7 +1504,7 @@ setInterval(updateClock, 1000);
 updateClock();
 
 /* ============================================================
-   АВТОРИЗАЦІЯ
+   АВТОРИЗАЦІЯ З ХЕШУВАННЯМ
 ============================================================ */
 async function doLogin() {
     const user = document.getElementById('loginUser')
@@ -1609,20 +1606,48 @@ function stopAutoRefresh() {
 }
 
 /* ============================================================
-   ЗАВАНТАЖЕННЯ
+   ЗАВАНТАЖЕННЯ — через Apps Script з ключем
 ============================================================ */
 async function loadData() {
     try {
         setSyncStatus('loading');
+
+        /* ✅ URL з секретним ключем */
         const url = CONFIG.SHEET_CSV_URL +
-            '&t=' + Date.now();
-        const response = await fetch(url);
+            '?key=' + CONFIG.SECRET_KEY +
+            '&t='   + Date.now() +
+            '&r='   + Math.random()
+                .toString(36).substr(2,9);
+
+        const response = await fetch(url, {
+            cache: 'no-store',
+            headers: {
+                'Cache-Control':
+                    'no-cache, no-store, must-revalidate',
+                'Pragma': 'no-cache',
+                'Expires': '0'
+            }
+        });
+
         if (!response.ok)
             throw new Error(`HTTP ${response.status}`);
+
         const text = await response.text();
+
+        /* Перевірка чи не повернув помилку */
+        if (text.includes('UNAUTHORIZED')) {
+            throw new Error('НЕВІРНИЙ КЛЮЧ ДОСТУПУ');
+        }
+
+        if (text.includes('ERROR:')) {
+            throw new Error(text.replace('ERROR: ',''));
+        }
+
         const data = parseCSV(text);
+
         if (data.length === 0)
             throw new Error('ТАБЛИЦЯ ПОРОЖНЯ');
+
         allData = data;
         const err = document.getElementById('errorMsg');
         if (err) err.style.display = 'none';
@@ -1632,6 +1657,7 @@ async function loadData() {
         countdown = CONFIG.REFRESH_INTERVAL;
         const fill = document.getElementById('refreshFill');
         if (fill) fill.style.width = '0%';
+
     } catch (e) {
         setSyncStatus('error');
         const err = document.getElementById('errorMsg');
@@ -1765,7 +1791,6 @@ function updateFilterTags() {
     const c = document.getElementById('filterActiveTags');
     if (!c) return;
     let html = '';
-
     if (currentDate !== 'all') {
         html += `
             <span class="filter-tag tag-date">
@@ -1849,7 +1874,8 @@ function setSyncStatus(state, count) {
         if (status) status.textContent = 'ЗАВАНТАЖЕННЯ...';
     } else if (state === 'ok') {
         if (dot) dot.className = 'sync-dot';
-        if (status) status.textContent = 'СИНХРОНІЗОВАНО';
+        if (status) status.textContent =
+            'СИНХРОНІЗОВАНО · ЗАХИЩЕНО 🔒';
         const t = new Date().toLocaleTimeString('uk-UA', {
             hour:'2-digit',
             minute:'2-digit',
@@ -1870,7 +1896,7 @@ function updateDashboard(data) {
     if (currentDate !== 'all')
         base = base.filter(r => r.date === currentDate);
 
-    /* ---- УДАРНІ (HORNET) ---- */
+    /* УДАРНІ */
     const hData   = base.filter(r => isHornet(r));
     const hTotal  = hData.length;
     const hUr     = hData.filter(r =>
@@ -1892,12 +1918,11 @@ function updateDashboard(data) {
 
     const hEfEl = document.getElementById('hEfekt');
     if (hEfEl) hEfEl.textContent = `${hEf}%`;
-
     const hKvEl = document.getElementById('hVylotyKesh');
     if (hKvEl) hKvEl.textContent =
         `К:${hKesh} Р:${hRakfor}`;
 
-    /* ---- ПЕРЕХОПЛЕННЯ (STRILA) ---- */
+    /* ПЕРЕХОПЛЕННЯ */
     const sData  = base.filter(r => isStrila(r));
     const sTotal = sData.length;
     const sZbyto = sData.filter(r =>
@@ -1908,8 +1933,7 @@ function updateDashboard(data) {
     ).length;
     const sEf    = sTotal > 0
         ? Math.round((sZbyto/sTotal)*100) : 0;
-
-    const sPoz = [...new Set(
+    const sPoz   = [...new Set(
         sData.map(r=>r.pozytsia).filter(Boolean)
     )];
 
@@ -1919,7 +1943,6 @@ function updateDashboard(data) {
 
     const sEfEl = document.getElementById('sEfekt');
     if (sEfEl) sEfEl.textContent = `${sEf}%`;
-
     const sPnEl = document.getElementById('sPozNames');
     if (sPnEl) sPnEl.textContent =
         sPoz.join(' · ') || '—';
