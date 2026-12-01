@@ -21,6 +21,12 @@
             --text: #c8c8b8;
             --text-dim: #6b6b5a;
             --text-bright: #e8e8d8;
+
+            /* ПРОЗОРІСТЬ ПАНЕЛЕЙ */
+            --panel-bg:     rgba(10,10,8,0.45);
+            --panel-bg-mid: rgba(10,10,8,0.55);
+            --panel-bg-top: rgba(8,8,6,0.75);
+            --panel-blur:   blur(12px);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -33,7 +39,7 @@
         body {
             background-color: #0a0a08;
             background-image:
-                linear-gradient(rgba(0,0,0,0.82), rgba(0,0,0,0.82)),
+                linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
                 url('https://texsell.com.ua/image/cache/catalog/prod/Tkani/Dlya%20Odyagu/NGU%20Greta/greta%20tkan%20tkanina%20ngu%20nacionalna%20gvrdiya%20ukraini%20gost%20standart%20greta%20texsell%20kupit%20opt%20kyiv%20odesa%20lviv%20viiskovy%20tkaninu%20(7)-700x700.jpg');
             background-size: cover;
             background-position: center;
@@ -51,7 +57,7 @@
             width: 100%; height: 100%;
             background: repeating-linear-gradient(
                 0deg, transparent, transparent 3px,
-                rgba(0,0,0,0.06) 3px, rgba(0,0,0,0.06) 4px
+                rgba(0,0,0,0.04) 3px, rgba(0,0,0,0.04) 4px
             );
             pointer-events: none;
             z-index: 9998;
@@ -62,7 +68,7 @@
             position: fixed;
             inset: 0;
             background-image:
-                linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.88)),
+                linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)),
                 url('https://texsell.com.ua/image/cache/catalog/prod/Tkani/Dlya%20Odyagu/NGU%20Greta/greta%20tkan%20tkanina%20ngu%20nacionalna%20gvrdiya%20ukraini%20gost%20standart%20greta%20texsell%20kupit%20opt%20kyiv%20odesa%20lviv%20viiskovy%20tkaninu%20(7)-700x700.jpg');
             background-size: cover;
             display: flex;
@@ -72,61 +78,36 @@
             z-index: 10000;
         }
 
-        /* Емблема — чистий CSS тризуб */
-        .tryzub {
-            width: 50px;
-            height: 60px;
-            position: relative;
-            margin: 0 auto;
-        }
-
-        .tryzub::before {
-            content: '𝕿';
-            font-size: 52px;
-            color: var(--accent);
-            text-shadow: 0 0 16px rgba(200,168,75,0.8);
-            display: block;
-            text-align: center;
-            line-height: 1;
-        }
-
-        /* Використовуємо Unicode тризуб ᛉ або просто символ */
         .emblem-symbol {
             font-size: 52px;
             color: var(--accent);
             text-shadow: 0 0 20px rgba(200,168,75,0.8);
             text-align: center;
-            line-height: 1;
             display: block;
             animation: emblemGlow 3s ease-in-out infinite;
             user-select: none;
         }
 
         .emblem-symbol-sm {
-            font-size: 32px;
+            font-size: 30px;
             color: var(--accent);
             text-shadow: 0 0 12px rgba(200,168,75,0.6);
-            line-height: 1;
             display: block;
             user-select: none;
         }
 
         @keyframes emblemGlow {
-            0%, 100% {
-                text-shadow: 0 0 10px rgba(200,168,75,0.5);
-            }
-            50% {
-                text-shadow: 0 0 28px rgba(200,168,75,1);
-            }
+            0%, 100% { text-shadow: 0 0 10px rgba(200,168,75,0.5); }
+            50%       { text-shadow: 0 0 28px rgba(200,168,75,1); }
         }
 
         .login-box {
-            background: rgba(14,14,10,0.95);
+            background: rgba(8,8,6,0.82);
             border: 1px solid var(--accent-dim);
             padding: 32px;
             width: 360px;
             position: relative;
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(16px);
             margin-top: 12px;
         }
 
@@ -178,7 +159,7 @@
 
         .login-field input {
             width: 100%;
-            background: rgba(8,8,6,0.9);
+            background: rgba(0,0,0,0.5);
             border: 1px solid var(--border);
             color: var(--text);
             font-family: 'Share Tech Mono', monospace;
@@ -196,7 +177,7 @@
 
         .login-btn {
             width: 100%;
-            background: transparent;
+            background: rgba(200,168,75,0.1);
             border: 1px solid var(--accent);
             color: var(--accent);
             font-family: 'Share Tech Mono', monospace;
@@ -233,7 +214,7 @@
         .loading-screen {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.96);
+            background: rgba(0,0,0,0.92);
             display: none;
             flex-direction: column;
             align-items: center;
@@ -253,7 +234,7 @@
 
         @keyframes loadPulse {
             0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(0.92); }
+            50%       { opacity: 0.5; transform: scale(0.92); }
         }
 
         .loading-text {
@@ -280,7 +261,7 @@
 
         @keyframes load {
             from { width: 0; }
-            to { width: 100%; }
+            to   { width: 100%; }
         }
 
         .loading-sub {
@@ -292,7 +273,8 @@
 
         /* ===== CLASSIF BAR ===== */
         .classif-bar {
-            background: var(--red);
+            background: rgba(180,0,0,0.75);
+            backdrop-filter: var(--panel-blur);
             color: #fff;
             text-align: center;
             padding: 4px;
@@ -300,20 +282,19 @@
             font-weight: bold;
             letter-spacing: 5px;
             flex-shrink: 0;
+            border-bottom: 1px solid rgba(255,68,68,0.3);
         }
 
         /* ===== HEADER ===== */
         .header {
-            background: linear-gradient(180deg,
-                rgba(8,8,6,0.97) 0%,
-                rgba(12,12,10,0.95) 100%);
+            background: var(--panel-bg-top);
+            backdrop-filter: var(--panel-blur);
             border-bottom: 2px solid var(--accent);
             padding: 6px 20px;
             display: grid;
             grid-template-columns: 60px 1fr 200px;
             align-items: center;
             position: relative;
-            backdrop-filter: blur(8px);
             flex-shrink: 0;
         }
 
@@ -323,24 +304,17 @@
             top: 0; left: 0;
             width: 100%; height: 100%;
             background-image:
-                linear-gradient(rgba(200,168,75,0.03) 1px,
+                linear-gradient(rgba(200,168,75,0.04) 1px,
                     transparent 1px),
                 linear-gradient(90deg,
-                    rgba(200,168,75,0.03) 1px, transparent 1px);
+                    rgba(200,168,75,0.04) 1px, transparent 1px);
             background-size: 20px 20px;
             pointer-events: none;
         }
 
-        .header-emblem {
-            z-index: 2;
-            text-align: center;
-        }
+        .header-emblem { z-index: 2; text-align: center; }
 
-        /* Центр хедера з добою війни */
-        .header-center {
-            text-align: center;
-            z-index: 1;
-        }
+        .header-center { text-align: center; z-index: 1; }
 
         .header-center h1 {
             font-family: 'Rajdhani', sans-serif;
@@ -359,16 +333,15 @@
             margin-top: 2px;
         }
 
-        /* ДОБА ВІЙНИ в хедері */
         .war-day-header {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(139,0,0,0.2);
+            background: rgba(139,0,0,0.35);
             border: 1px solid rgba(255,68,68,0.4);
             padding: 3px 12px;
             margin-top: 4px;
-            border-radius: 2px;
+            backdrop-filter: blur(4px);
         }
 
         .war-day-label {
@@ -403,12 +376,13 @@
 
         .status-badge {
             display: inline-block;
-            background: rgba(74,140,63,0.2);
+            background: rgba(74,140,63,0.25);
             border: 1px solid var(--green-bright);
             color: var(--green-bright);
             padding: 3px 10px;
             font-size: 9px;
             letter-spacing: 2px;
+            backdrop-filter: blur(4px);
         }
 
         .datetime {
@@ -418,7 +392,7 @@
         }
 
         .logout-btn {
-            background: transparent;
+            background: rgba(204,51,51,0.1);
             border: 1px solid #cc333355;
             color: #cc5555;
             font-family: 'Share Tech Mono', monospace;
@@ -431,37 +405,37 @@
 
         .logout-btn:hover {
             border-color: var(--red);
-            background: rgba(204,51,51,0.1);
+            background: rgba(204,51,51,0.25);
         }
 
-        /* ===== DASHBOARD — ГОЛОВНИЙ КОНТЕЙНЕР ===== */
+        /* ===== DASHBOARD ===== */
         .dashboard {
             flex: 1;
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            padding: 8px 16px;
-            gap: 6px;
+            padding: 6px 12px;
+            gap: 5px;
             min-height: 0;
         }
 
-        /* ===== SYNC + REFRESH ROW ===== */
+        /* ===== TOP BARS ===== */
         .top-bars {
             display: flex;
-            gap: 8px;
+            gap: 6px;
             flex-shrink: 0;
         }
 
         .sync-bar {
-            background: rgba(14,14,10,0.9);
-            border: 1px solid var(--border);
+            background: var(--panel-bg);
+            backdrop-filter: var(--panel-blur);
+            border: 1px solid rgba(58,58,53,0.6);
             border-left: 3px solid var(--accent);
             padding: 5px 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             font-size: 10px;
-            backdrop-filter: blur(6px);
             flex: 1;
         }
 
@@ -479,11 +453,11 @@
 
         @keyframes blink {
             0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
+            50%       { opacity: 0.3; }
         }
 
         .sync-btn {
-            background: transparent;
+            background: rgba(200,168,75,0.1);
             border: 1px solid var(--accent);
             color: var(--accent);
             padding: 3px 12px;
@@ -497,22 +471,22 @@
         .sync-btn:hover { background: var(--accent); color: #000; }
 
         .refresh-bar {
-            background: rgba(14,14,10,0.85);
-            border: 1px solid var(--border);
+            background: var(--panel-bg);
+            backdrop-filter: var(--panel-blur);
+            border: 1px solid rgba(58,58,53,0.6);
             padding: 5px 12px;
             display: flex;
             align-items: center;
             gap: 8px;
             font-size: 10px;
             color: var(--text-dim);
-            backdrop-filter: blur(6px);
             flex-shrink: 0;
         }
 
         .refresh-progress {
-            width: 120px;
+            width: 100px;
             height: 2px;
-            background: #2a2a28;
+            background: rgba(42,42,40,0.6);
             overflow: hidden;
         }
 
@@ -524,14 +498,14 @@
 
         /* ===== FILTER ===== */
         .filter-bar {
-            background: rgba(14,14,10,0.88);
-            border: 1px solid var(--border);
-            padding: 6px 12px;
+            background: var(--panel-bg);
+            backdrop-filter: var(--panel-blur);
+            border: 1px solid rgba(58,58,53,0.6);
+            padding: 5px 12px;
             display: flex;
             gap: 16px;
             align-items: center;
             flex-wrap: wrap;
-            backdrop-filter: blur(6px);
             flex-shrink: 0;
         }
 
@@ -550,8 +524,8 @@
         }
 
         .filter-btn {
-            background: transparent;
-            border: 1px solid var(--border);
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(58,58,53,0.7);
             color: var(--text-dim);
             padding: 3px 10px;
             font-family: 'Share Tech Mono', monospace;
@@ -559,15 +533,17 @@
             cursor: pointer;
             transition: all 0.2s;
             white-space: nowrap;
+            backdrop-filter: blur(4px);
         }
 
         .filter-btn:hover {
             border-color: var(--accent);
             color: var(--accent);
+            background: rgba(200,168,75,0.1);
         }
 
         .filter-btn.active {
-            background: var(--accent-glow);
+            background: rgba(200,168,75,0.15);
             border-color: var(--accent);
             color: var(--accent);
         }
@@ -588,25 +564,26 @@
         .cards-grid {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 6px;
+            gap: 5px;
             flex-shrink: 0;
         }
 
         .stat-card {
-            background: rgba(18,18,14,0.88);
-            border: 1px solid var(--border);
+            background: var(--panel-bg);
+            backdrop-filter: var(--panel-blur);
+            border: 1px solid rgba(58,58,53,0.5);
             border-top: 2px solid var(--accent);
             padding: 8px 10px;
             position: relative;
             overflow: hidden;
             transition: all 0.2s;
             cursor: default;
-            backdrop-filter: blur(6px);
         }
 
         .stat-card:hover {
+            background: rgba(10,10,8,0.6);
             border-color: var(--accent);
-            box-shadow: 0 2px 12px rgba(200,168,75,0.2);
+            box-shadow: 0 2px 16px rgba(200,168,75,0.2);
             transform: translateY(-1px);
         }
 
@@ -617,7 +594,7 @@
             width: 0; height: 0;
             border-style: solid;
             border-width: 0 14px 14px 0;
-            border-color: transparent var(--border)
+            border-color: transparent rgba(58,58,53,0.5)
                           transparent transparent;
         }
 
@@ -662,11 +639,11 @@
             text-shadow: 0 0 16px rgba(204,102,51,0.4);
         }
 
-        /* ===== MAIN CONTENT — CHARTS + TABLE ===== */
+        /* ===== MAIN CONTENT ===== */
         .main-content {
             display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 6px;
+            grid-template-columns: 1fr 2fr;
+            gap: 5px;
             flex: 1;
             min-height: 0;
         }
@@ -675,21 +652,27 @@
         .charts-col {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 5px;
             min-height: 0;
         }
 
         .panel {
-            background: rgba(18,18,14,0.88);
-            border: 1px solid var(--border);
-            padding: 10px;
+            background: var(--panel-bg);
+            backdrop-filter: var(--panel-blur);
+            border: 1px solid rgba(58,58,53,0.5);
+            padding: 8px;
             position: relative;
             overflow: hidden;
-            backdrop-filter: blur(6px);
             flex: 1;
             min-height: 0;
             display: flex;
             flex-direction: column;
+            transition: all 0.2s;
+        }
+
+        .panel:hover {
+            background: rgba(10,10,8,0.58);
+            border-color: rgba(200,168,75,0.35);
         }
 
         .panel::before {
@@ -715,12 +698,12 @@
             font-size: 10px;
             letter-spacing: 3px;
             color: var(--accent);
-            margin-bottom: 6px;
-            padding-bottom: 5px;
-            border-bottom: 1px solid var(--border);
+            margin-bottom: 5px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid rgba(58,58,53,0.6);
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             flex-shrink: 0;
         }
 
@@ -737,15 +720,20 @@
 
         /* ===== TABLE PANEL ===== */
         .table-panel {
-            background: rgba(18,18,14,0.88);
-            border: 1px solid var(--border);
-            padding: 10px;
+            background: var(--panel-bg);
+            backdrop-filter: var(--panel-blur);
+            border: 1px solid rgba(58,58,53,0.5);
+            padding: 8px;
             position: relative;
-            backdrop-filter: blur(6px);
             display: flex;
             flex-direction: column;
             min-height: 0;
-            grid-column: span 2;
+            transition: all 0.2s;
+        }
+
+        .table-panel:hover {
+            background: rgba(10,10,8,0.58);
+            border-color: rgba(200,168,75,0.3);
         }
 
         .table-panel::before {
@@ -770,9 +758,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 6px;
-            padding-bottom: 6px;
-            border-bottom: 1px solid var(--border);
+            margin-bottom: 5px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid rgba(58,58,53,0.6);
             flex-shrink: 0;
         }
 
@@ -783,7 +771,7 @@
             color: var(--accent);
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
         }
 
         .table-title::before {
@@ -798,7 +786,7 @@
             letter-spacing: 2px;
         }
 
-        /* Скрол всередині таблиці */
+        /* Скрол таблиці */
         .table-scroll {
             flex: 1;
             overflow-y: auto;
@@ -806,11 +794,11 @@
         }
 
         .table-scroll::-webkit-scrollbar {
-            width: 4px;
+            width: 3px;
         }
 
         .table-scroll::-webkit-scrollbar-track {
-            background: #1a1a14;
+            background: rgba(0,0,0,0.2);
         }
 
         .table-scroll::-webkit-scrollbar-thumb {
@@ -829,7 +817,6 @@
         }
 
         .mil-table thead tr {
-            background: rgba(200,168,75,0.08);
             border-bottom: 1px solid var(--accent-dim);
             position: sticky;
             top: 0;
@@ -837,18 +824,19 @@
         }
 
         .mil-table th {
-            padding: 6px 10px;
+            padding: 5px 8px;
             text-align: left;
             letter-spacing: 2px;
             font-size: 8px;
             color: var(--accent);
             font-weight: normal;
-            background: rgba(14,14,10,0.95);
+            background: rgba(8,8,6,0.85);
+            backdrop-filter: blur(8px);
         }
 
         .mil-table td {
-            padding: 5px 10px;
-            border-bottom: 1px solid rgba(58,58,53,0.4);
+            padding: 5px 8px;
+            border-bottom: 1px solid rgba(58,58,53,0.25);
             color: var(--text);
             font-size: 11px;
             transition: all 0.1s;
@@ -856,12 +844,17 @@
         }
 
         .mil-table tbody tr:hover td {
-            background: rgba(200,168,75,0.07);
+            background: rgba(200,168,75,0.08);
             color: var(--text-bright);
         }
 
         .mil-table tbody tr:hover {
             box-shadow: inset 3px 0 0 var(--accent);
+        }
+
+        /* Парні рядки — ледь помітно */
+        .mil-table tbody tr:nth-child(even) td {
+            background: rgba(255,255,255,0.02);
         }
 
         .status-pill {
@@ -873,25 +866,25 @@
         }
 
         .status-destroyed {
-            background: rgba(204,51,51,0.15);
-            border: 1px solid rgba(204,51,51,0.4);
+            background: rgba(204,51,51,0.2);
+            border: 1px solid rgba(204,51,51,0.5);
             color: #e05555;
         }
 
         .status-partial {
-            background: rgba(204,102,51,0.15);
-            border: 1px solid rgba(204,102,51,0.4);
+            background: rgba(204,102,51,0.2);
+            border: 1px solid rgba(204,102,51,0.5);
             color: var(--orange);
         }
 
         .status-loss {
-            background: rgba(100,100,100,0.15);
+            background: rgba(100,100,100,0.2);
             border: 1px solid rgba(100,100,100,0.4);
             color: #aaa;
         }
 
         .status-unknown {
-            background: rgba(171,71,188,0.15);
+            background: rgba(171,71,188,0.2);
             border: 1px solid rgba(171,71,188,0.4);
             color: #ce93d8;
         }
@@ -900,17 +893,18 @@
             display: inline-block;
             padding: 1px 6px;
             font-size: 9px;
-            background: rgba(200,168,75,0.08);
-            border: 1px solid var(--border);
+            background: rgba(200,168,75,0.1);
+            border: 1px solid rgba(58,58,53,0.6);
             color: var(--text-dim);
         }
 
-        /* ===== MESSAGES ===== */
+        /* ===== ERROR ===== */
         .error-msg {
-            background: rgba(204,51,51,0.1);
+            background: rgba(204,51,51,0.15);
+            backdrop-filter: blur(8px);
             border: 1px solid var(--red);
             color: #e05555;
-            padding: 6px 12px;
+            padding: 5px 12px;
             font-size: 10px;
             display: none;
             flex-shrink: 0;
@@ -918,18 +912,17 @@
 
         /* ===== FOOTER ===== */
         .footer {
-            background: linear-gradient(180deg,
-                rgba(8,8,6,0.97) 0%,
-                rgba(6,6,4,0.99) 100%);
-            border-top: 2px solid #8b0000;
-            padding: 6px;
+            background: rgba(6,6,4,0.82);
+            backdrop-filter: var(--panel-blur);
+            border-top: 2px solid rgba(139,0,0,0.7);
+            padding: 5px;
             text-align: center;
             flex-shrink: 0;
         }
 
         .footer-text {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
             letter-spacing: 10px;
             color: #ff4444;
@@ -998,23 +991,18 @@
 
 <!-- HEADER -->
 <div class="header">
-    <!-- Емблема -->
     <div class="header-emblem">
         <span class="emblem-symbol-sm">⚔</span>
     </div>
-
-    <!-- Центр з добою війни -->
     <div class="header-center">
         <h1>БОЙОВИЙ ДАШБОРД · FOXTROT</h1>
         <p>ХАРКІВСЬКИЙ НАПРЯМОК</p>
         <div class="war-day-header">
             <span class="war-day-label">ДОБА ВІЙНИ</span>
             <span class="war-day-value" id="warDayHeader">—</span>
-            <span class="war-day-sub" id="warDayDate"></span>
+            <span class="war-day-sub"   id="warDayDate"></span>
         </div>
     </div>
-
-    <!-- Права частина -->
     <div class="header-right">
         <div class="status-badge">● АКТИВНА</div>
         <div class="datetime" id="clock"></div>
@@ -1028,7 +1016,6 @@
 <!-- DASHBOARD -->
 <div class="dashboard" id="dashboard" style="display:none;">
 
-    <!-- SYNC + REFRESH -->
     <div class="top-bars">
         <div class="sync-bar">
             <div style="display:flex;align-items:center;gap:12px;">
@@ -1057,7 +1044,6 @@
         </div>
     </div>
 
-    <!-- FILTER -->
     <div class="filter-bar">
         <div class="filter-row">
             <span class="filter-label">📅 ДАТА:</span>
@@ -1066,7 +1052,7 @@
                 id="filter-date-all">ВСІ
             </button>
             <div id="dateFilters"
-                style="display:flex;gap:6px;flex-wrap:wrap;">
+                style="display:flex;gap:5px;flex-wrap:wrap;">
             </div>
         </div>
         <div class="filter-row">
@@ -1086,10 +1072,8 @@
         </div>
     </div>
 
-    <!-- ERROR -->
     <div class="error-msg" id="errorMsg"></div>
 
-    <!-- CARDS — 5 карток без доби -->
     <div class="cards-grid">
         <div class="stat-card">
             <div class="card-label">БОЙОВИХ ВИЛЬОТІВ</div>
@@ -1120,10 +1104,7 @@
         </div>
     </div>
 
-    <!-- MAIN: 1 колонка графіків + 2 колонки таблиці -->
     <div class="main-content">
-
-        <!-- Графіки — 1 колонка -->
         <div class="charts-col">
             <div class="panel">
                 <div class="panel-title">ТИПИ ЦІЛЕЙ</div>
@@ -1139,13 +1120,11 @@
             </div>
         </div>
 
-        <!-- Таблиця — 2 колонки -->
         <div class="table-panel">
             <div class="table-header-row">
                 <div class="table-title">ОПЕРАТИВНИЙ ЖУРНАЛ</div>
                 <div class="table-count" id="tableCount"></div>
             </div>
-            <!-- СКРОЛ ВСЕРЕДИНІ -->
             <div class="table-scroll">
                 <table class="mil-table">
                     <thead>
@@ -1173,10 +1152,9 @@
                 </table>
             </div>
         </div>
+    </div>
 
-    </div><!-- /main-content -->
-
-</div><!-- /dashboard -->
+</div>
 
 <!-- FOOTER -->
 <div class="footer">
@@ -1206,21 +1184,17 @@ let refreshTimer  = null;
 let countdown     = CONFIG.REFRESH_INTERVAL;
 let loginAttempts = 0;
 
-/* ДОБА ВІЙНИ */
 function updateWarDay() {
     const now  = new Date();
     const diff = now - CONFIG.WAR_START;
-    const days = Math.floor(diff / (1000*60*60*24)) + 1;
-
-    const el = document.getElementById('warDayHeader');
+    const days = Math.floor(diff/(1000*60*60*24)) + 1;
+    const el   = document.getElementById('warDayHeader');
     if (el) el.textContent = days;
-
-    const sub = document.getElementById('warDayDate');
+    const sub  = document.getElementById('warDayDate');
     if (sub) sub.textContent =
         now.toLocaleDateString('uk-UA');
 }
 
-/* ГОДИННИК */
 function updateClock() {
     const now = new Date();
     const el  = document.getElementById('clock');
@@ -1236,7 +1210,6 @@ function updateClock() {
 setInterval(updateClock, 1000);
 updateClock();
 
-/* АВТОРИЗАЦІЯ */
 function doLogin() {
     const user = document.getElementById('loginUser')
                      .value.trim().toUpperCase();
@@ -1273,8 +1246,7 @@ function doLogin() {
         document.getElementById('loginPass').value = '';
         document.getElementById('loginPass').focus();
         if (loginAttempts >= CONFIG.MAX_ATTEMPTS) {
-            errEl.textContent =
-                '⛔ ДОСТУП ЗАБЛОКОВАНО';
+            errEl.textContent = '⛔ ДОСТУП ЗАБЛОКОВАНО';
             attEl.textContent = '';
         }
     }
@@ -1291,7 +1263,6 @@ function doLogout() {
     loginAttempts = 0;
 }
 
-/* АВТООНОВЛЕННЯ */
 function startAutoRefresh() {
     countdown = CONFIG.REFRESH_INTERVAL;
     stopAutoRefresh();
@@ -1317,7 +1288,6 @@ function stopAutoRefresh() {
     }
 }
 
-/* ЗАВАНТАЖЕННЯ */
 async function loadData() {
     try {
         setSyncStatus('loading');
@@ -1330,24 +1300,24 @@ async function loadData() {
         if (data.length === 0)
             throw new Error('ТАБЛИЦЯ ПОРОЖНЯ');
         allData = data;
-        document.getElementById('errorMsg').style.display = 'none';
+        const err = document.getElementById('errorMsg');
+        if (err) err.style.display = 'none';
         buildDateFilters(data);
         applyFilters();
         setSyncStatus('ok', data.length);
         countdown = CONFIG.REFRESH_INTERVAL;
         const fill = document.getElementById('refreshFill');
         if (fill) fill.style.width = '0%';
-    } catch (err) {
+    } catch (e) {
         setSyncStatus('error');
-        const el = document.getElementById('errorMsg');
-        if (el) {
-            el.textContent = `⚠ ПОМИЛКА: ${err.message}`;
-            el.style.display = 'block';
+        const err = document.getElementById('errorMsg');
+        if (err) {
+            err.textContent = `⚠ ПОМИЛКА: ${e.message}`;
+            err.style.display = 'block';
         }
     }
 }
 
-/* ПАРСИНГ CSV */
 function parseCSV(text) {
     text = text.replace(/^\uFEFF/, '');
     const lines = text.split('\n').filter(l => l.trim());
@@ -1355,154 +1325,141 @@ function parseCSV(text) {
     const sep = lines[0].includes(';') ? ';' : ',';
     const headers = lines[0].split(sep)
         .map(h => h.trim().toLowerCase()
-            .replace(/"/g, '').replace(/\r/g, ''));
+            .replace(/"/g,'').replace(/\r/g,''));
     return lines.slice(1).map(line => {
-        line = line.replace(/\r/g, '').trim();
+        line = line.replace(/\r/g,'').trim();
         if (!line) return null;
-        const values = parseCSVLine(line, sep);
+        const vals = parseCSVLine(line, sep);
         let obj = {};
-        headers.forEach((h, i) => {
-            obj[h] = values[i]
-                ? values[i].trim().replace(/"/g, '') : '';
+        headers.forEach((h,i) => {
+            obj[h] = vals[i]
+                ? vals[i].trim().replace(/"/g,'') : '';
         });
         if (obj.date) {
             obj.date = obj.date.replace(
                 /^(\d{2})\.(\d{2})\.(\d{2})$/,
-                (_, d, m, y) => `${d}.${m}.20${y}`
+                (_,d,m,y) => `${d}.${m}.20${y}`
             );
         }
         return obj;
-    }).filter(row => row && Object.values(row).some(v => v));
+    }).filter(r => r && Object.values(r).some(v=>v));
 }
 
 function parseCSVLine(line, sep) {
-    const result = [];
-    let current = '';
-    let inQuotes = false;
+    const res = [];
+    let cur = '', inQ = false;
     for (let i = 0; i < line.length; i++) {
         const c = line[i];
-        if (c === '"') { inQuotes = !inQuotes; }
-        else if (c === sep && !inQuotes) {
-            result.push(current); current = '';
-        } else { current += c; }
+        if (c==='"') { inQ=!inQ; }
+        else if (c===sep && !inQ) { res.push(cur); cur=''; }
+        else { cur+=c; }
     }
-    result.push(current);
-    return result;
+    res.push(cur);
+    return res;
 }
 
-/* ФІЛЬТРИ */
 function buildDateFilters(data) {
     const dates = [...new Set(
-        data.map(r => r.date).filter(Boolean)
-    )].sort((a, b) => {
+        data.map(r=>r.date).filter(Boolean)
+    )].sort((a,b) => {
         const pa = a.split('.').reverse().join('');
         const pb = b.split('.').reverse().join('');
         return pb.localeCompare(pa);
     });
-    const container = document.getElementById('dateFilters');
-    if (container) container.innerHTML =
-        dates.map(d => `
-            <button class="filter-btn
-                ${currentDate === d ? 'active' : ''}"
-                id="filter-date-${d}"
-                onclick="setDateFilter('${d}')">
-                ${d}
-            </button>
-        `).join('');
+    const c = document.getElementById('dateFilters');
+    if (c) c.innerHTML = dates.map(d => `
+        <button class="filter-btn
+            ${currentDate===d?'active':''}"
+            id="filter-date-${d}"
+            onclick="setDateFilter('${d}')">
+            ${d}
+        </button>
+    `).join('');
 }
 
-function setDateFilter(value) {
-    currentDate = value;
+function setDateFilter(v) {
+    currentDate = v;
     document.querySelectorAll('[id^="filter-date-"]')
-        .forEach(b => b.classList.remove('active'));
-    const btn = document.getElementById(`filter-date-${value}`);
-    if (btn) btn.classList.add('active');
+        .forEach(b=>b.classList.remove('active'));
+    const b = document.getElementById(`filter-date-${v}`);
+    if (b) b.classList.add('active');
     applyFilters();
 }
 
-function setCrewFilter(value) {
-    currentCrew = value;
+function setCrewFilter(v) {
+    currentCrew = v;
     document.querySelectorAll('[id^="filter-crew-"]')
-        .forEach(b => b.classList.remove('active'));
-    const btn = document.getElementById(`filter-crew-${value}`);
-    if (btn) btn.classList.add('active');
+        .forEach(b=>b.classList.remove('active'));
+    const b = document.getElementById(`filter-crew-${v}`);
+    if (b) b.classList.add('active');
     applyFilters();
 }
 
 function applyFilters() {
-    let filtered = allData;
-    if (currentDate !== 'all')
-        filtered = filtered.filter(r => r.date === currentDate);
-    if (currentCrew !== 'all')
-        filtered = filtered.filter(r => r.ekipazh === currentCrew);
+    let f = allData;
+    if (currentDate!=='all')
+        f = f.filter(r=>r.date===currentDate);
+    if (currentCrew!=='all')
+        f = f.filter(r=>r.ekipazh===currentCrew);
 
     const parts = [];
-    if (currentDate !== 'all') parts.push(currentDate);
-    if (currentCrew !== 'all') parts.push(currentCrew);
+    if (currentDate!=='all') parts.push(currentDate);
+    if (currentCrew!=='all') parts.push(currentCrew);
 
     const fi = document.getElementById('filterInfo');
-    if (fi) fi.textContent = parts.length > 0
-        ? `[ ${parts.join(' · ')} · ${filtered.length} ]` : '';
+    if (fi) fi.textContent = parts.length>0
+        ? `[ ${parts.join(' · ')} · ${f.length} ]` : '';
 
-    updateDashboard(filtered);
+    updateDashboard(f);
 }
 
-/* СТАТУС */
 function setSyncStatus(state, count) {
     const dot    = document.getElementById('syncDot');
     const status = document.getElementById('syncStatus');
     const rowCnt = document.getElementById('rowCount');
     const last   = document.getElementById('lastSync');
-
-    if (state === 'loading') {
-        if (dot) dot.className = 'sync-dot yellow';
-        if (status) status.textContent = 'ЗАВАНТАЖЕННЯ...';
-    } else if (state === 'ok') {
-        if (dot) dot.className = 'sync-dot';
-        if (status) status.textContent =
+    if (state==='loading') {
+        if (dot) dot.className='sync-dot yellow';
+        if (status) status.textContent='ЗАВАНТАЖЕННЯ...';
+    } else if (state==='ok') {
+        if (dot) dot.className='sync-dot';
+        if (status) status.textContent=
             'СИНХРОНІЗОВАНО · Google Sheets';
-        if (rowCnt) rowCnt.textContent =
-            `ЗАПИСІВ: ${count}`;
-        const t = new Date().toLocaleTimeString('uk-UA', {
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit'
+        if (rowCnt) rowCnt.textContent=`ЗАПИСІВ: ${count}`;
+        const t = new Date().toLocaleTimeString('uk-UA',{
+            hour:'2-digit',minute:'2-digit',second:'2-digit'
         });
-        if (last) last.textContent = `СИНХ: ${t}`;
-    } else if (state === 'error') {
-        if (dot) dot.className = 'sync-dot red';
-        if (status) status.textContent = 'ПОМИЛКА';
+        if (last) last.textContent=`СИНХ: ${t}`;
+    } else {
+        if (dot) dot.className='sync-dot red';
+        if (status) status.textContent='ПОМИЛКА';
     }
 }
 
-/* ДАШБОРД */
 function updateDashboard(data) {
     const total = data.length;
-    const urazhennya = data.filter(r =>
+    const ur = data.filter(r=>
         (r.rezultat||'').toLowerCase().includes('уражено')
     ).length;
-    const vtraty = data.filter(r =>
+    const vt = data.filter(r=>
         (r.status||'').toLowerCase().includes('втрата')
     ).length;
-    const pozytsiyi = [...new Set(
-        data.map(r => r.pozytsia).filter(Boolean)
+    const poz = [...new Set(
+        data.map(r=>r.pozytsia).filter(Boolean)
     )];
-    const kesh   = data.filter(r => r.ekipazh==='КЕШ').length;
-    const rakfor = data.filter(r => r.ekipazh==='РАКФОР').length;
-    const efekt  = total > 0
-        ? Math.round((urazhennya/total)*100) : 0;
+    const kesh   = data.filter(r=>r.ekipazh==='КЕШ').length;
+    const rakfor = data.filter(r=>r.ekipazh==='РАКФОР').length;
+    const ef = total>0 ? Math.round((ur/total)*100) : 0;
 
     animateNumber('statVyloty',     total);
-    animateNumber('statUrazhennya', urazhennya);
-    animateNumber('statVtraty',     vtraty);
-    animateNumber('statPozytsiyi',  pozytsiyi.length);
+    animateNumber('statUrazhennya', ur);
+    animateNumber('statVtraty',     vt);
+    animateNumber('statPozytsiyi',  poz.length);
 
     const efEl = document.getElementById('statEfekt');
-    if (efEl) efEl.textContent = `${efekt}%`;
-
+    if (efEl) efEl.textContent = `${ef}%`;
     const pnEl = document.getElementById('statPozNames');
-    if (pnEl) pnEl.textContent = pozytsiyi.join(' · ');
-
+    if (pnEl) pnEl.textContent = poz.join(' · ');
     const kvEl = document.getElementById('statVylotyKesh');
     if (kvEl) kvEl.textContent =
         `КЕШ: ${kesh} · РАКФОР: ${rakfor}`;
@@ -1516,38 +1473,36 @@ function updateDashboard(data) {
 function animateNumber(id, target) {
     const el = document.getElementById(id);
     if (!el) return;
-    let current = 0;
+    let cur = 0;
     const step = Math.max(1, Math.ceil(target/20));
-    const timer = setInterval(() => {
-        current = Math.min(current + step, target);
-        el.textContent = current;
-        if (current >= target) clearInterval(timer);
+    const t = setInterval(() => {
+        cur = Math.min(cur+step, target);
+        el.textContent = cur;
+        if (cur>=target) clearInterval(t);
     }, 40);
 }
 
-/* ТАБЛИЦЯ */
 function renderTable(data) {
     const tbody = document.getElementById('missionsTable');
     const count = document.getElementById('tableCount');
     if (count) count.textContent = `ЗАПИСІВ: ${data.length}`;
     if (!tbody) return;
 
-    if (data.length === 0) {
+    if (data.length===0) {
         tbody.innerHTML = `<tr><td colspan="8"
             style="text-align:center;
             color:var(--text-dim);padding:20px;">
-            ДАНИХ НЕМАЄ
-        </td></tr>`;
+            ДАНИХ НЕМАЄ</td></tr>`;
         return;
     }
 
-    const sorted = [...data].sort((a, b) => {
-        const pa = (a.date||'').split('.').reverse().join('');
-        const pb = (b.date||'').split('.').reverse().join('');
+    const sorted = [...data].sort((a,b) => {
+        const pa=(a.date||'').split('.').reverse().join('');
+        const pb=(b.date||'').split('.').reverse().join('');
         return pb.localeCompare(pa);
     });
 
-    tbody.innerHTML = sorted.map((row, i) => `
+    tbody.innerHTML = sorted.map((row,i) => `
         <tr>
             <td style="color:var(--text-dim);font-size:9px;">
                 ${String(i+1).padStart(2,'0')}
@@ -1589,33 +1544,33 @@ function getStatusClass(s) {
     return '';
 }
 
-/* ГРАФІКИ */
 Chart.defaults.color       = '#6b6b5a';
-Chart.defaults.borderColor = '#3a3a35';
+Chart.defaults.borderColor = 'rgba(58,58,53,0.4)';
 
 const COLORS = [
-    'rgba(200,168,75,0.75)',  'rgba(106,176,76,0.75)',
-    'rgba(204,102,51,0.75)',  'rgba(204,51,51,0.75)',
-    'rgba(100,150,200,0.75)', 'rgba(180,100,200,0.75)',
+    'rgba(200,168,75,0.7)',  'rgba(106,176,76,0.7)',
+    'rgba(204,102,51,0.7)',  'rgba(204,51,51,0.7)',
+    'rgba(100,150,200,0.7)', 'rgba(180,100,200,0.7)',
 ];
 const BORDERS = [
     '#c8a84b','#6ab04c','#cc6633',
     '#cc3333','#6496c8','#b464c8',
 ];
 
-const CHART_OPTS = {
+const BASE_OPTS = {
     responsive: true,
     maintainAspectRatio: false,
     plugins: { legend: { display: false } },
     scales: {
         y: {
             beginAtZero: true,
-            ticks: { stepSize:1, font:{size:9} },
-            grid: { color:'rgba(58,58,53,0.5)' }
+            ticks: { stepSize:1, font:{size:9},
+                color:'#6b6b5a' },
+            grid: { color:'rgba(58,58,53,0.3)' }
         },
         x: {
-            ticks: { font:{size:9} },
-            grid: { color:'rgba(58,58,53,0.3)' }
+            ticks: { font:{size:9}, color:'#6b6b5a' },
+            grid: { color:'rgba(58,58,53,0.2)' }
         }
     }
 };
@@ -1639,7 +1594,7 @@ function renderTargetsChart(data) {
                 borderWidth: 1,
             }]
         },
-        options: CHART_OPTS
+        options: BASE_OPTS
     });
 }
 
@@ -1658,7 +1613,7 @@ function renderResultsChart(data) {
             datasets: [{
                 data: Object.values(counts),
                 backgroundColor: COLORS,
-                borderColor: '#1e1e1c',
+                borderColor: 'rgba(10,10,8,0.5)',
                 borderWidth: 2,
             }]
         },
@@ -1681,13 +1636,12 @@ function renderResultsChart(data) {
 }
 
 function renderPositionsChart(data) {
-    const vyloty = {}, urazhennya = {};
+    const vyloty={}, ur={};
     data.forEach(r => {
         if (!r.pozytsia) return;
         vyloty[r.pozytsia] = (vyloty[r.pozytsia]||0)+1;
         if ((r.rezultat||'').toLowerCase().includes('уражено'))
-            urazhennya[r.pozytsia] =
-                (urazhennya[r.pozytsia]||0)+1;
+            ur[r.pozytsia] = (ur[r.pozytsia]||0)+1;
     });
     const labels = Object.keys(vyloty);
     if (charts.positions) charts.positions.destroy();
@@ -1699,14 +1653,14 @@ function renderPositionsChart(data) {
             datasets: [
                 {
                     label: 'ВИЛЬОТИ',
-                    data: labels.map(l => vyloty[l]||0),
+                    data: labels.map(l=>vyloty[l]||0),
                     backgroundColor: 'rgba(200,168,75,0.5)',
                     borderColor: '#c8a84b',
                     borderWidth: 1,
                 },
                 {
                     label: 'УРАЖЕННЯ',
-                    data: labels.map(l => urazhennya[l]||0),
+                    data: labels.map(l=>ur[l]||0),
                     backgroundColor: 'rgba(106,176,76,0.5)',
                     borderColor: '#6ab04c',
                     borderWidth: 1,
@@ -1714,7 +1668,7 @@ function renderPositionsChart(data) {
             ]
         },
         options: {
-            ...CHART_OPTS,
+            ...BASE_OPTS,
             plugins: {
                 legend: {
                     labels: {
