@@ -3,20 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>БОЙОВИЙ ЗВІТ | FOXTROT</title>
+    <title>БОЙОВИЙ ДАШБОРД · FOXTROT</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap');
 
         :root {
             --bg: #1a1a18;
-            --panel: #222220;
             --border: #3a3a35;
             --accent: #c8a84b;
             --accent-dim: #6b5a28;
             --accent-glow: rgba(200,168,75,0.15);
             --red: #cc3333;
-            --green: #4a8c3f;
             --green-bright: #6ab04c;
             --yellow: #c8a84b;
             --orange: #cc6633;
@@ -28,12 +26,13 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            background-color: var(--bg);
+            background-color: #0a0a08;
             background-image:
-                radial-gradient(ellipse 80px 60px at 10% 20%, #3d4a2e 0%, transparent 100%),
-                radial-gradient(ellipse 120px 80px at 30% 60%, #2e3d2e 0%, transparent 100%),
-                radial-gradient(ellipse 90px 70px at 60% 15%, #3d4a2e 0%, transparent 100%),
-                radial-gradient(ellipse 150px 100px at 80% 40%, #4a4535 0%, transparent 100%);
+                linear-gradient(rgba(0,0,0,0.82), rgba(0,0,0,0.82)),
+                url('https://texsell.com.ua/image/cache/catalog/prod/Tkani/Dlya%20Odyagu/NGU%20Greta/greta%20tkan%20tkanina%20ngu%20nacionalna%20gvrdiya%20ukraini%20gost%20standart%20greta%20texsell%20kupit%20opt%20kyiv%20odesa%20lviv%20viiskovy%20tkaninu%20(7)-700x700.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
             color: var(--text);
             font-family: 'Share Tech Mono', monospace;
             min-height: 100vh;
@@ -46,7 +45,7 @@
             width: 100%; height: 100%;
             background: repeating-linear-gradient(
                 0deg, transparent, transparent 3px,
-                rgba(0,0,0,0.08) 3px, rgba(0,0,0,0.08) 4px
+                rgba(0,0,0,0.06) 3px, rgba(0,0,0,0.06) 4px
             );
             pointer-events: none;
             z-index: 9998;
@@ -56,7 +55,12 @@
         .login-screen {
             position: fixed;
             inset: 0;
-            background: #0e0e0c;
+            background: rgba(0,0,0,0.92);
+            background-image:
+                linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                url('https://texsell.com.ua/image/cache/catalog/prod/Tkani/Dlya%20Odyagu/NGU%20Greta/greta%20tkan%20tkanina%20ngu%20nacionalna%20gvrdiya%20ukraini%20gost%20standart%20greta%20texsell%20kupit%20opt%20kyiv%20odesa%20lviv%20viiskovy%20tkaninu%20(7)-700x700.jpg');
+            background-size: cover;
+            background-position: center;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -64,19 +68,28 @@
             z-index: 10000;
         }
 
+        .login-emblem-img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 12px rgba(200,168,75,0.5));
+        }
+
         .login-box {
-            background: #1a1a18;
+            background: rgba(20,20,16,0.92);
             border: 1px solid var(--accent-dim);
             padding: 40px;
-            width: 360px;
+            width: 380px;
             position: relative;
+            backdrop-filter: blur(10px);
         }
 
         .login-box::before {
             content: '';
             position: absolute;
             top: -1px; left: -1px;
-            width: 16px; height: 16px;
+            width: 20px; height: 20px;
             border-top: 2px solid var(--accent);
             border-left: 2px solid var(--accent);
         }
@@ -85,24 +98,19 @@
             content: '';
             position: absolute;
             bottom: -1px; right: -1px;
-            width: 16px; height: 16px;
+            width: 20px; height: 20px;
             border-bottom: 2px solid var(--accent);
             border-right: 2px solid var(--accent);
         }
 
-        .login-emblem {
-            text-align: center;
-            font-size: 40px;
-            margin-bottom: 8px;
-        }
-
         .login-title {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 18px;
+            font-size: 20px;
             letter-spacing: 6px;
             color: var(--accent);
             text-align: center;
             margin-bottom: 4px;
+            text-shadow: 0 0 20px rgba(200,168,75,0.4);
         }
 
         .login-sub {
@@ -125,7 +133,7 @@
 
         .login-field input {
             width: 100%;
-            background: #111110;
+            background: rgba(10,10,8,0.8);
             border: 1px solid var(--border);
             color: var(--text);
             font-family: 'Share Tech Mono', monospace;
@@ -138,7 +146,7 @@
 
         .login-field input:focus {
             border-color: var(--accent);
-            box-shadow: 0 0 10px rgba(200,168,75,0.1);
+            box-shadow: 0 0 10px rgba(200,168,75,0.15);
         }
 
         .login-btn {
@@ -181,7 +189,7 @@
         .loading-screen {
             position: fixed;
             inset: 0;
-            background: #0e0e0c;
+            background: rgba(0,0,0,0.95);
             display: none;
             flex-direction: column;
             align-items: center;
@@ -192,9 +200,11 @@
         .loading-screen.show { display: flex; }
 
         .loading-emblem {
-            font-size: 48px;
+            width: 70px; height: 70px;
+            object-fit: contain;
             margin-bottom: 20px;
             animation: loadPulse 1s infinite;
+            filter: drop-shadow(0 0 16px rgba(200,168,75,0.6));
         }
 
         @keyframes loadPulse {
@@ -244,11 +254,15 @@
             font-size: 11px;
             font-weight: bold;
             letter-spacing: 5px;
+            position: relative;
+            z-index: 10;
         }
 
         /* ===== HEADER ===== */
         .header {
-            background: linear-gradient(180deg, #1e1e1c 0%, #181816 100%);
+            background: linear-gradient(180deg,
+                rgba(10,10,8,0.96) 0%,
+                rgba(15,15,12,0.94) 100%);
             border-bottom: 2px solid var(--accent);
             padding: 14px 30px;
             display: flex;
@@ -256,6 +270,7 @@
             align-items: center;
             position: relative;
             overflow: hidden;
+            backdrop-filter: blur(8px);
         }
 
         .header::after {
@@ -270,55 +285,46 @@
             pointer-events: none;
         }
 
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            z-index: 1;
-        }
-
-        .emblem {
-            width: 54px; height: 54px;
-            border: 2px solid var(--accent);
-            border-radius: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 26px;
-            background: var(--accent-glow);
-            position: relative;
-            flex-shrink: 0;
-        }
-
-        .emblem::before, .emblem::after {
-            content: '';
+        /* Емблема лівий кут */
+        .header-emblem {
             position: absolute;
-            width: 8px; height: 8px;
-            border-color: var(--accent);
-            border-style: solid;
-        }
-        .emblem::before {
-            top: -3px; left: -3px;
-            border-width: 2px 0 0 2px;
-        }
-        .emblem::after {
-            bottom: -3px; right: -3px;
-            border-width: 0 2px 2px 0;
+            top: 8px;
+            left: 16px;
+            z-index: 2;
         }
 
-        .header-title h1 {
+        .header-emblem img {
+            width: 52px;
+            height: 52px;
+            object-fit: contain;
+            opacity: 0.85;
+            filter: drop-shadow(0 0 8px rgba(200,168,75,0.3));
+            transition: opacity 0.2s;
+        }
+
+        .header-emblem img:hover { opacity: 1; }
+
+        /* Центр хедера */
+        .header-center {
+            flex: 1;
+            text-align: center;
+            z-index: 1;
+            padding: 0 80px;
+        }
+
+        .header-center h1 {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 20px;
+            font-size: 22px;
             font-weight: 700;
-            letter-spacing: 5px;
+            letter-spacing: 6px;
             color: var(--accent);
-            text-shadow: 0 0 20px rgba(200,168,75,0.4);
+            text-shadow: 0 0 20px rgba(200,168,75,0.5);
         }
 
-        .header-title p {
+        .header-center p {
             font-size: 10px;
             color: var(--text-dim);
-            letter-spacing: 3px;
+            letter-spacing: 4px;
             margin-top: 3px;
         }
 
@@ -329,6 +335,7 @@
             flex-direction: column;
             align-items: flex-end;
             gap: 4px;
+            min-width: 200px;
         }
 
         .status-badge {
@@ -371,17 +378,25 @@
             margin: 0 auto;
         }
 
+        /* ===== PANELS ===== */
+        .panel-bg {
+            background: rgba(18,18,14,0.88);
+            backdrop-filter: blur(6px);
+            border: 1px solid var(--border);
+        }
+
         /* ===== SYNC BAR ===== */
         .sync-bar {
-            background: rgba(20,20,18,0.9);
+            background: rgba(14,14,10,0.9);
             border: 1px solid var(--border);
             border-left: 3px solid var(--accent);
             padding: 8px 16px;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             font-size: 11px;
+            backdrop-filter: blur(6px);
         }
 
         .sync-dot {
@@ -420,10 +435,10 @@
 
         /* ===== AUTO REFRESH ===== */
         .auto-refresh-bar {
-            background: rgba(200,168,75,0.05);
+            background: rgba(14,14,10,0.85);
             border: 1px solid var(--border);
             padding: 6px 16px;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -431,6 +446,7 @@
             color: var(--text-dim);
             flex-wrap: wrap;
             gap: 8px;
+            backdrop-filter: blur(6px);
         }
 
         .refresh-progress {
@@ -448,21 +464,29 @@
 
         /* ===== FILTER ===== */
         .filter-bar {
-            background: rgba(20,20,18,0.9);
+            background: rgba(14,14,10,0.88);
             border: 1px solid var(--border);
-            padding: 12px 16px;
-            margin-bottom: 18px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
+            backdrop-filter: blur(6px);
+        }
+
+        .filter-row {
             display: flex;
             align-items: center;
             gap: 10px;
             flex-wrap: wrap;
+            margin-bottom: 10px;
         }
+
+        .filter-row:last-child { margin-bottom: 0; }
 
         .filter-label {
             font-size: 10px;
             letter-spacing: 3px;
-            color: var(--text-dim);
+            color: var(--accent);
             white-space: nowrap;
+            min-width: 80px;
         }
 
         .filter-btn {
@@ -486,6 +510,19 @@
             background: var(--accent-glow);
             border-color: var(--accent);
             color: var(--accent);
+            box-shadow: 0 0 8px rgba(200,168,75,0.15);
+        }
+
+        .filter-btn.crew-kesh.active {
+            background: rgba(100,150,200,0.15);
+            border-color: #6496c8;
+            color: #6496c8;
+        }
+
+        .filter-btn.crew-rakfor.active {
+            background: rgba(106,176,76,0.15);
+            border-color: var(--green-bright);
+            color: var(--green-bright);
         }
 
         /* ===== SECTION TITLE ===== */
@@ -502,21 +539,18 @@
             gap: 10px;
         }
 
-        .section-title span {
-            color: var(--accent);
-            font-size: 10px;
-        }
+        .section-title span { color: var(--accent); font-size: 10px; }
 
         /* ===== CARDS ===== */
         .cards-grid {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 10px;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
         .stat-card {
-            background: linear-gradient(135deg, #222220 0%, #1e1e1c 100%);
+            background: rgba(18,18,14,0.88);
             border: 1px solid var(--border);
             border-top: 2px solid var(--accent);
             padding: 16px 14px;
@@ -524,11 +558,12 @@
             overflow: hidden;
             transition: all 0.25s;
             cursor: default;
+            backdrop-filter: blur(6px);
         }
 
         .stat-card:hover {
             border-color: var(--accent);
-            box-shadow: 0 4px 20px rgba(200,168,75,0.15);
+            box-shadow: 0 4px 20px rgba(200,168,75,0.2);
             transform: translateY(-2px);
         }
 
@@ -555,7 +590,7 @@
             font-weight: 700;
             line-height: 1;
             color: var(--accent);
-            text-shadow: 0 0 20px rgba(200,168,75,0.3);
+            text-shadow: 0 0 20px rgba(200,168,75,0.4);
         }
 
         .card-sub {
@@ -568,19 +603,19 @@
         .card-red { border-top-color: var(--red); }
         .card-red .card-value {
             color: var(--red);
-            text-shadow: 0 0 20px rgba(204,51,51,0.3);
+            text-shadow: 0 0 20px rgba(204,51,51,0.4);
         }
 
         .card-green { border-top-color: var(--green-bright); }
         .card-green .card-value {
             color: var(--green-bright);
-            text-shadow: 0 0 20px rgba(106,176,76,0.3);
+            text-shadow: 0 0 20px rgba(106,176,76,0.4);
         }
 
         .card-orange { border-top-color: var(--orange); }
         .card-orange .card-value {
             color: var(--orange);
-            text-shadow: 0 0 20px rgba(204,102,51,0.3);
+            text-shadow: 0 0 20px rgba(204,102,51,0.4);
         }
 
         /* ===== CHARTS ===== */
@@ -588,21 +623,22 @@
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
             gap: 14px;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
 
         .panel {
-            background: linear-gradient(135deg, #222220 0%, #1e1e1c 100%);
+            background: rgba(18,18,14,0.88);
             border: 1px solid var(--border);
             padding: 18px;
             position: relative;
             overflow: hidden;
             transition: all 0.2s;
+            backdrop-filter: blur(6px);
         }
 
         .panel:hover {
             border-color: rgba(200,168,75,0.4);
-            box-shadow: 0 4px 20px rgba(200,168,75,0.08);
+            box-shadow: 0 4px 20px rgba(200,168,75,0.1);
         }
 
         .panel::before {
@@ -644,11 +680,12 @@
 
         /* ===== TABLE ===== */
         .table-panel {
-            background: linear-gradient(135deg, #222220 0%, #1e1e1c 100%);
+            background: rgba(18,18,14,0.88);
             border: 1px solid var(--border);
             padding: 18px;
             margin-bottom: 20px;
             position: relative;
+            backdrop-filter: blur(6px);
         }
 
         .table-panel::before {
@@ -790,7 +827,7 @@
             border: 1px solid var(--red);
             color: #e05555;
             padding: 10px 16px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             font-size: 11px;
             display: none;
         }
@@ -800,14 +837,16 @@
             border: 1px solid var(--accent-dim);
             color: var(--accent);
             padding: 10px 16px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             font-size: 11px;
             display: none;
         }
 
         /* ===== FOOTER ===== */
         .footer {
-            background: linear-gradient(180deg, #181816 0%, #141412 100%);
+            background: linear-gradient(180deg,
+                rgba(10,10,8,0.95) 0%,
+                rgba(8,8,6,0.97) 100%);
             border-top: 1px solid var(--border);
             padding: 10px 28px;
             display: flex;
@@ -817,6 +856,7 @@
             letter-spacing: 2px;
             flex-wrap: wrap;
             gap: 8px;
+            backdrop-filter: blur(8px);
         }
 
         /* ===== RESPONSIVE ===== */
@@ -831,6 +871,8 @@
             .dashboard  { padding: 14px; }
             .login-box  { width: 90%; padding: 28px 20px; }
             .header     { padding: 10px 14px; }
+            .header-center h1 { font-size: 16px; }
+            .header-center { padding: 0 60px; }
         }
     </style>
 </head>
@@ -838,8 +880,10 @@
 
 <!-- LOGIN -->
 <div class="login-screen" id="loginScreen">
+    <img class="login-emblem-img"
+        src="https://tse2.mm.bing.net/th/id/OIP.pa_EbflR4mGtLjXT8NCN1AHaGC?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+        alt="FOXTROT">
     <div class="login-box">
-        <div class="login-emblem">⚔</div>
         <div class="login-title">FOXTROT</div>
         <div class="login-sub">22 ОБР ОДПіКУ НГУ · АВТОРИЗАЦІЯ</div>
 
@@ -868,7 +912,9 @@
 
 <!-- LOADING -->
 <div class="loading-screen" id="loadingScreen">
-    <div class="loading-emblem">⚔</div>
+    <img class="loading-emblem"
+        src="https://tse2.mm.bing.net/th/id/OIP.pa_EbflR4mGtLjXT8NCN1AHaGC?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+        alt="FOXTROT">
     <div class="loading-text">ЗАВАНТАЖЕННЯ ДАНИХ</div>
     <div class="loading-bar-wrap">
         <div class="loading-bar"></div>
@@ -883,13 +929,19 @@
 
 <!-- HEADER -->
 <div class="header">
-    <div class="header-left">
-        <div class="emblem">⚔</div>
-        <div class="header-title">
-            <h1>БОЙОВИЙ ДАШБОРД · FOXTROT</h1>
-            <p>22 ОБР ОДПіКУ НГУ · FOXTROT · ХАРКІВСЬКИЙ НАПРЯМОК</p>
-        </div>
+    <!-- Емблема лівий кут -->
+    <div class="header-emblem">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.pa_EbflR4mGtLjXT8NCN1AHaGC?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+            alt="Емблема">
     </div>
+
+    <!-- Центр -->
+    <div class="header-center">
+        <h1>БОЙОВИЙ ДАШБОРД · FOXTROT</h1>
+        <p>ХАРКІВСЬКИЙ НАПРЯМОК · 22 ОБР ОДПіКУ НГУ</p>
+    </div>
+
+    <!-- Права частина -->
     <div class="header-right">
         <div class="status-badge">● СИСТЕМА АКТИВНА</div>
         <div class="datetime" id="clock"></div>
@@ -901,6 +953,7 @@
 <!-- DASHBOARD -->
 <div class="dashboard" id="dashboard" style="display:none;">
 
+    <!-- SYNC BAR -->
     <div class="sync-bar">
         <div style="display:flex;align-items:center;gap:16px;">
             <span>
@@ -913,6 +966,7 @@
         <button class="sync-btn" onclick="loadData()">⟳ ОНОВИТИ ЗАРАЗ</button>
     </div>
 
+    <!-- AUTO REFRESH -->
     <div class="auto-refresh-bar">
         <span>
             🔄 АВТООНОВЛЕННЯ КОЖНІ
@@ -928,18 +982,42 @@
         </div>
     </div>
 
+    <!-- MESSAGES -->
     <div class="error-msg" id="errorMsg"></div>
     <div class="info-msg"  id="infoMsg"></div>
 
+    <!-- ФІЛЬТРИ -->
     <div class="filter-bar">
-        <span class="filter-label">ФІЛЬТР ПО ДАТІ:</span>
-        <button class="filter-btn active"
-            onclick="setFilter('all')" id="filter-all">
-            ВСІ ДАНІ
-        </button>
-        <div id="dateFilters" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+        <!-- Рядок 1: Дата -->
+        <div class="filter-row">
+            <span class="filter-label">📅 ДАТА:</span>
+            <button class="filter-btn active"
+                onclick="setDateFilter('all')" id="filter-date-all">
+                ВСІ ДАТИ
+            </button>
+            <div id="dateFilters"
+                style="display:flex;gap:8px;flex-wrap:wrap;">
+            </div>
+        </div>
+        <!-- Рядок 2: Екіпаж -->
+        <div class="filter-row">
+            <span class="filter-label">👤 ЕКІПАЖ:</span>
+            <button class="filter-btn active"
+                onclick="setCrewFilter('all')" id="filter-crew-all">
+                ВСІ
+            </button>
+            <button class="filter-btn crew-kesh"
+                onclick="setCrewFilter('КЕШ')" id="filter-crew-КЕШ">
+                КЕШ
+            </button>
+            <button class="filter-btn crew-rakfor"
+                onclick="setCrewFilter('РАКФОР')" id="filter-crew-РАКФОР">
+                РАКФОР
+            </button>
+        </div>
     </div>
 
+    <!-- KPI -->
     <div class="section-title">
         // ЗАГАЛЬНІ ПОКАЗНИКИ
         <span id="periodLabel"></span>
@@ -949,7 +1027,9 @@
         <div class="stat-card">
             <div class="card-label">БОЙОВИХ ВИЛЬОТІВ</div>
             <div class="card-value" id="statVyloty">—</div>
-            <div class="card-sub">FPV HORNET · КРИЛО</div>
+            <div class="card-sub" id="statVylotyKesh">
+                КЕШ: — · РАКФОР: —
+            </div>
         </div>
         <div class="stat-card card-green">
             <div class="card-label">УРАЖЕНО ЦІЛЕЙ</div>
@@ -973,6 +1053,7 @@
         </div>
     </div>
 
+    <!-- CHARTS -->
     <div class="section-title">// АНАЛІТИКА</div>
     <div class="charts-row">
         <div class="panel">
@@ -989,6 +1070,7 @@
         </div>
     </div>
 
+    <!-- TABLE -->
     <div class="section-title">// ЖУРНАЛ БОЙОВИХ МІСІЙ</div>
     <div class="table-panel">
         <div class="table-header-row">
@@ -1027,24 +1109,19 @@
 <!-- FOOTER -->
 <div class="footer">
     <span>22 ОБР ОДПіКУ НГУ · РБПССП 2 ШБ 23 ШП / VL</span>
-    <span style="color:var(--accent-dim);">HORNET FPV · NEMESIS 4.0 · DNL ENGINEERING</span>
+    <span style="color:var(--accent-dim);">
+        HORNET FPV · NEMESIS 4.0 · DNL ENGINEERING
+    </span>
     <span>ХАРКІВСЬКИЙ НАПРЯМОК · 2026</span>
 </div>
 
 <script>
 /* ============================================================
-   ⚙️ КОНФІГ — ПАРОЛІ ЗМІНИТИ ПІД СЕБЕ!
+   КОНФІГ
 ============================================================ */
 const CONFIG = {
-
-    // ✅ ПОСИЛАННЯ НА GOOGLE SHEETS — ВЖЕ ВСТАВЛЕНО!
     SHEET_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRNXBZhboQSasipw8xpKyhHj_n_GJm0i7jX-jlVnWngoi5wR2l58zh2y3O6RluTUwEW76n-sZVkL0p_/pub?gid=0&single=true&output=csv',
-
-    // ⏱️ Автооновлення в секундах
     REFRESH_INTERVAL: 30,
-
-    // 🔐 ПАРОЛІ — ЗМІНИТИ!
-    // Формат: 'ЛОГІН': 'пароль'
     USERS: {
         'FOXTROT':  'foxtrot2026',
         'КЕШ':      'kesh2026',
@@ -1052,7 +1129,6 @@ const CONFIG = {
         'КОМАНДИР': 'cmd2026',
         'ADMIN':    'admin2026',
     },
-
     MAX_ATTEMPTS: 5,
 };
 
@@ -1060,7 +1136,8 @@ const CONFIG = {
    СТАН
 ============================================================ */
 let allData       = [];
-let currentFilter = 'all';
+let currentDate   = 'all';
+let currentCrew   = 'all';
 let charts        = {};
 let refreshTimer  = null;
 let countdown     = CONFIG.REFRESH_INTERVAL;
@@ -1086,10 +1163,9 @@ updateClock();
 function doLogin() {
     const user = document.getElementById('loginUser')
                      .value.trim().toUpperCase();
-    const pass = document.getElementById('loginPass')
-                     .value.trim();
-    const errEl  = document.getElementById('loginError');
-    const attEl  = document.getElementById('loginAttempts');
+    const pass = document.getElementById('loginPass').value.trim();
+    const errEl = document.getElementById('loginError');
+    const attEl = document.getElementById('loginAttempts');
 
     if (loginAttempts >= CONFIG.MAX_ATTEMPTS) {
         errEl.textContent = '⛔ ДОСТУП ЗАБЛОКОВАНО';
@@ -1097,21 +1173,19 @@ function doLogin() {
     }
 
     if (CONFIG.USERS[user] && CONFIG.USERS[user] === pass) {
-        // УСПІХ
         loginAttempts = 0;
         errEl.textContent = '';
         document.getElementById('loginScreen').style.display = 'none';
         document.getElementById('loadingScreen').classList.add('show');
 
         setTimeout(() => {
-            document.getElementById('loadingScreen').classList.remove('show');
+            document.getElementById('loadingScreen')
+                .classList.remove('show');
             document.getElementById('dashboard').style.display = 'block';
             loadData();
             startAutoRefresh();
         }, 2000);
-
     } else {
-        // ПОМИЛКА
         loginAttempts++;
         const left = CONFIG.MAX_ATTEMPTS - loginAttempts;
         errEl.textContent = '⚠ НЕВІРНИЙ ЛОГІН АБО ПАРОЛЬ';
@@ -1120,7 +1194,8 @@ function doLogin() {
         document.getElementById('loginPass').focus();
 
         if (loginAttempts >= CONFIG.MAX_ATTEMPTS) {
-            errEl.textContent = '⛔ ДОСТУП ЗАБЛОКОВАНО — ЗВЕРНІТЬСЯ ДО АДМІНА';
+            errEl.textContent =
+                '⛔ ДОСТУП ЗАБЛОКОВАНО — ЗВЕРНІТЬСЯ ДО АДМІНА';
             attEl.textContent = '';
         }
     }
@@ -1143,14 +1218,12 @@ function doLogout() {
 function startAutoRefresh() {
     countdown = CONFIG.REFRESH_INTERVAL;
     stopAutoRefresh();
-
     refreshTimer = setInterval(() => {
         countdown--;
         const pct = ((CONFIG.REFRESH_INTERVAL - countdown) /
                       CONFIG.REFRESH_INTERVAL) * 100;
         document.getElementById('refreshFill').style.width = pct + '%';
         document.getElementById('nextRefresh').textContent = countdown;
-
         if (countdown <= 0) {
             countdown = CONFIG.REFRESH_INTERVAL;
             loadData();
@@ -1163,35 +1236,27 @@ function stopAutoRefresh() {
 }
 
 /* ============================================================
-   ЗАВАНТАЖЕННЯ З GOOGLE SHEETS
+   ЗАВАНТАЖЕННЯ ДАНИХ
 ============================================================ */
 async function loadData() {
     try {
         setSyncStatus('loading');
-
         const url = CONFIG.SHEET_CSV_URL + '&t=' + Date.now();
         const response = await fetch(url);
-
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
         const text = await response.text();
         const data = parseCSV(text);
-
         if (data.length === 0) throw new Error('ТАБЛИЦЯ ПОРОЖНЯ');
-
         allData = data;
         hideMessages();
         buildDateFilters(data);
-        applyFilter(currentFilter);
+        applyFilters();
         setSyncStatus('ok', data.length);
-
         countdown = CONFIG.REFRESH_INTERVAL;
         document.getElementById('refreshFill').style.width = '0%';
-
     } catch (err) {
         setSyncStatus('error');
         showError('ПОМИЛКА: ' + err.message);
-        console.error(err);
     }
 }
 
@@ -1202,7 +1267,6 @@ function parseCSV(text) {
     text = text.replace(/^\uFEFF/, '');
     const lines = text.split('\n').filter(l => l.trim());
     if (lines.length < 2) return [];
-
     const sep = lines[0].includes(';') ? ';' : ',';
     const headers = lines[0].split(sep)
         .map(h => h.trim().toLowerCase()
@@ -1211,13 +1275,12 @@ function parseCSV(text) {
     return lines.slice(1).map(line => {
         line = line.replace(/\r/g, '').trim();
         if (!line) return null;
-
         const values = parseCSVLine(line, sep);
         let obj = {};
         headers.forEach((h, i) => {
-            obj[h] = values[i] ? values[i].trim().replace(/"/g, '') : '';
+            obj[h] = values[i]
+                ? values[i].trim().replace(/"/g, '') : '';
         });
-
         if (obj.date) {
             obj.date = obj.date.replace(
                 /^(\d{2})\.(\d{2})\.(\d{2})$/,
@@ -1235,8 +1298,9 @@ function parseCSVLine(line, sep) {
     for (let i = 0; i < line.length; i++) {
         const c = line[i];
         if (c === '"') { inQuotes = !inQuotes; }
-        else if (c === sep && !inQuotes) { result.push(current); current = ''; }
-        else { current += c; }
+        else if (c === sep && !inQuotes) {
+            result.push(current); current = '';
+        } else { current += c; }
     }
     result.push(current);
     return result;
@@ -1246,42 +1310,68 @@ function parseCSVLine(line, sep) {
    ФІЛЬТРИ
 ============================================================ */
 function buildDateFilters(data) {
-    const dates = [...new Set(data.map(r => r.date).filter(Boolean))]
-        .sort((a, b) => {
-            const pa = a.split('.').reverse().join('');
-            const pb = b.split('.').reverse().join('');
-            return pb.localeCompare(pa);
-        });
+    const dates = [...new Set(
+        data.map(r => r.date).filter(Boolean)
+    )].sort((a, b) => {
+        const pa = a.split('.').reverse().join('');
+        const pb = b.split('.').reverse().join('');
+        return pb.localeCompare(pa);
+    });
 
     document.getElementById('dateFilters').innerHTML =
         dates.map(d => `
-            <button class="filter-btn ${currentFilter === d ? 'active' : ''}"
-                id="filter-${d}" onclick="setFilter('${d}')">
+            <button
+                class="filter-btn ${currentDate === d ? 'active' : ''}"
+                id="filter-date-${d}"
+                onclick="setDateFilter('${d}')">
                 ${d}
             </button>
         `).join('');
 }
 
-function setFilter(value) {
-    currentFilter = value;
-    document.querySelectorAll('.filter-btn')
+function setDateFilter(value) {
+    currentDate = value;
+    document.querySelectorAll('[id^="filter-date-"]')
         .forEach(b => b.classList.remove('active'));
-    const btn = document.getElementById(`filter-${value}`);
+    const btn = document.getElementById(`filter-date-${value}`);
     if (btn) btn.classList.add('active');
-    applyFilter(value);
+    applyFilters();
 }
 
-function applyFilter(value) {
-    const filtered = value === 'all'
-        ? allData
-        : allData.filter(r => r.date === value);
+function setCrewFilter(value) {
+    currentCrew = value;
+    document.querySelectorAll('[id^="filter-crew-"]')
+        .forEach(b => b.classList.remove('active'));
+    const btn = document.getElementById(`filter-crew-${value}`);
+    if (btn) btn.classList.add('active');
+    applyFilters();
+}
+
+function applyFilters() {
+    let filtered = allData;
+
+    // Фільтр по даті
+    if (currentDate !== 'all') {
+        filtered = filtered.filter(r => r.date === currentDate);
+    }
+
+    // Фільтр по екіпажу
+    if (currentCrew !== 'all') {
+        filtered = filtered.filter(r => r.ekipazh === currentCrew);
+    }
+
+    // Інфо рядок
+    const parts = [];
+    if (currentDate !== 'all') parts.push(`ДАТА: ${currentDate}`);
+    if (currentCrew !== 'all') parts.push(`ЕКІПАЖ: ${currentCrew}`);
+
+    document.getElementById('filterInfo').textContent =
+        parts.length > 0
+            ? `[ ${parts.join(' · ')} · ${filtered.length} ЗАПИСІВ ]`
+            : '';
 
     document.getElementById('periodLabel').textContent =
-        value !== 'all' ? `· ${value}` : '';
-    document.getElementById('filterInfo').textContent =
-        value !== 'all'
-            ? `[ ФІЛЬТР: ${value} · ${filtered.length} ЗАПИСІВ ]`
-            : '';
+        parts.length > 0 ? `· ${parts.join(' · ')}` : '';
 
     updateDashboard(filtered);
 }
@@ -1347,6 +1437,9 @@ function updateDashboard(data) {
         data.map(r => r.pozytsia).filter(Boolean)
     )];
 
+    const kesh   = data.filter(r => r.ekipazh === 'КЕШ').length;
+    const rakfor = data.filter(r => r.ekipazh === 'РАКФОР').length;
+
     const efekt = total > 0
         ? Math.round((urazhennya / total) * 100) : 0;
 
@@ -1357,6 +1450,8 @@ function updateDashboard(data) {
 
     document.getElementById('statEfekt').textContent    = `${efekt}%`;
     document.getElementById('statPozNames').textContent = pozytsiyi.join(' · ');
+    document.getElementById('statVylotyKesh').textContent =
+        `КЕШ: ${kesh} · РАКФОР: ${rakfor}`;
 
     renderTable(data);
     renderTargetsChart(data);
@@ -1385,8 +1480,10 @@ function renderTable(data) {
 
     if (data.length === 0) {
         tbody.innerHTML = `<tr><td colspan="8"
-            style="text-align:center;color:var(--text-dim);padding:30px;">
-            ДАНИХ ЗА ОБРАНИЙ ПЕРІОД НЕМАЄ</td></tr>`;
+            style="text-align:center;
+            color:var(--text-dim);padding:30px;">
+            ДАНИХ ЗА ОБРАНИЙ ПЕРІОД НЕМАЄ
+        </td></tr>`;
         return;
     }
 
@@ -1410,14 +1507,18 @@ function renderTable(data) {
                 ${row.rezultat || '—'}
             </td>
             <td>
-                <span class="status-pill ${getStatusClass(row.status)}">
+                <span class="status-pill
+                    ${getStatusClass(row.status)}">
                     ${row.status || '—'}
                 </span>
             </td>
             <td>
-                <span class="type-badge">${row.typ_tsili || '—'}</span>
+                <span class="type-badge">
+                    ${row.typ_tsili || '—'}
+                </span>
             </td>
-            <td style="color:var(--accent-dim);">
+            <td style="color:${row.ekipazh === 'КЕШ'
+                ? '#6496c8' : '#6ab04c'};">
                 ${row.ekipazh || '—'}
             </td>
         </tr>
@@ -1440,10 +1541,13 @@ function getStatusClass(s) {
 Chart.defaults.color       = '#6b6b5a';
 Chart.defaults.borderColor = '#3a3a35';
 
-const COLORS  = [
-    'rgba(200,168,75,0.75)',  'rgba(106,176,76,0.75)',
-    'rgba(204,102,51,0.75)',  'rgba(204,51,51,0.75)',
-    'rgba(100,150,200,0.75)', 'rgba(180,100,200,0.75)',
+const COLORS = [
+    'rgba(200,168,75,0.75)',
+    'rgba(106,176,76,0.75)',
+    'rgba(204,102,51,0.75)',
+    'rgba(204,51,51,0.75)',
+    'rgba(100,150,200,0.75)',
+    'rgba(180,100,200,0.75)',
 ];
 const BORDERS = [
     '#c8a84b','#6ab04c','#cc6633',
@@ -1527,12 +1631,12 @@ function renderResultsChart(data) {
 
 function renderPositionsChart(data) {
     const vyloty = {}, urazhennya = {};
-
     data.forEach(r => {
         if (!r.pozytsia) return;
         vyloty[r.pozytsia] = (vyloty[r.pozytsia] || 0) + 1;
         if ((r.rezultat || '').toLowerCase().includes('уражено'))
-            urazhennya[r.pozytsia] = (urazhennya[r.pozytsia] || 0) + 1;
+            urazhennya[r.pozytsia] =
+                (urazhennya[r.pozytsia] || 0) + 1;
     });
 
     const labels = Object.keys(vyloty);
