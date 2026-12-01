@@ -25,6 +25,11 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+
         body {
             background-color: #0a0a08;
             background-image:
@@ -35,7 +40,8 @@
             background-attachment: fixed;
             color: var(--text);
             font-family: 'Share Tech Mono', monospace;
-            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
         body::after {
@@ -59,7 +65,6 @@
                 linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.88)),
                 url('https://texsell.com.ua/image/cache/catalog/prod/Tkani/Dlya%20Odyagu/NGU%20Greta/greta%20tkan%20tkanina%20ngu%20nacionalna%20gvrdiya%20ukraini%20gost%20standart%20greta%20texsell%20kupit%20opt%20kyiv%20odesa%20lviv%20viiskovy%20tkaninu%20(7)-700x700.jpg');
             background-size: cover;
-            background-position: center;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -67,30 +72,62 @@
             z-index: 10000;
         }
 
-        .login-emblem-svg {
-            width: 90px;
-            height: 108px;
-            margin-bottom: 16px;
-            filter: drop-shadow(0 0 16px rgba(200,168,75,0.7));
+        /* Емблема — чистий CSS тризуб */
+        .tryzub {
+            width: 50px;
+            height: 60px;
+            position: relative;
+            margin: 0 auto;
+        }
+
+        .tryzub::before {
+            content: '𝕿';
+            font-size: 52px;
+            color: var(--accent);
+            text-shadow: 0 0 16px rgba(200,168,75,0.8);
+            display: block;
+            text-align: center;
+            line-height: 1;
+        }
+
+        /* Використовуємо Unicode тризуб ᛉ або просто символ */
+        .emblem-symbol {
+            font-size: 52px;
+            color: var(--accent);
+            text-shadow: 0 0 20px rgba(200,168,75,0.8);
+            text-align: center;
+            line-height: 1;
+            display: block;
             animation: emblemGlow 3s ease-in-out infinite;
+            user-select: none;
+        }
+
+        .emblem-symbol-sm {
+            font-size: 32px;
+            color: var(--accent);
+            text-shadow: 0 0 12px rgba(200,168,75,0.6);
+            line-height: 1;
+            display: block;
+            user-select: none;
         }
 
         @keyframes emblemGlow {
             0%, 100% {
-                filter: drop-shadow(0 0 10px rgba(200,168,75,0.5));
+                text-shadow: 0 0 10px rgba(200,168,75,0.5);
             }
             50% {
-                filter: drop-shadow(0 0 24px rgba(200,168,75,0.9));
+                text-shadow: 0 0 28px rgba(200,168,75,1);
             }
         }
 
         .login-box {
             background: rgba(14,14,10,0.95);
             border: 1px solid var(--accent-dim);
-            padding: 40px;
-            width: 380px;
+            padding: 32px;
+            width: 360px;
             position: relative;
             backdrop-filter: blur(10px);
+            margin-top: 12px;
         }
 
         .login-box::before {
@@ -113,7 +150,7 @@
 
         .login-title {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 22px;
+            font-size: 20px;
             letter-spacing: 8px;
             color: var(--accent);
             text-align: center;
@@ -126,17 +163,17 @@
             color: var(--text-dim);
             letter-spacing: 3px;
             text-align: center;
-            margin-bottom: 28px;
+            margin-bottom: 22px;
         }
 
-        .login-field { margin-bottom: 14px; }
+        .login-field { margin-bottom: 12px; }
 
         .login-field label {
             display: block;
             font-size: 9px;
             letter-spacing: 3px;
             color: var(--text-dim);
-            margin-bottom: 6px;
+            margin-bottom: 5px;
         }
 
         .login-field input {
@@ -146,7 +183,7 @@
             color: var(--text);
             font-family: 'Share Tech Mono', monospace;
             font-size: 13px;
-            padding: 10px 14px;
+            padding: 9px 12px;
             outline: none;
             transition: border-color 0.2s;
             letter-spacing: 2px;
@@ -165,16 +202,15 @@
             font-family: 'Share Tech Mono', monospace;
             font-size: 12px;
             letter-spacing: 4px;
-            padding: 12px;
+            padding: 10px;
             cursor: pointer;
             transition: all 0.2s;
-            margin-top: 8px;
+            margin-top: 6px;
         }
 
         .login-btn:hover {
             background: var(--accent);
             color: #000;
-            box-shadow: 0 0 20px rgba(200,168,75,0.3);
         }
 
         .login-error {
@@ -182,15 +218,15 @@
             font-size: 10px;
             letter-spacing: 2px;
             text-align: center;
-            margin-top: 12px;
-            min-height: 16px;
+            margin-top: 10px;
+            min-height: 14px;
         }
 
         .login-attempts {
             font-size: 9px;
             color: var(--text-dim);
             text-align: center;
-            margin-top: 8px;
+            margin-top: 6px;
         }
 
         /* ===== LOADING ===== */
@@ -207,29 +243,29 @@
 
         .loading-screen.show { display: flex; }
 
-        .loading-emblem-svg {
-            width: 80px;
-            height: 96px;
+        .loading-emblem {
+            font-size: 60px;
+            color: var(--accent);
             margin-bottom: 20px;
             animation: loadPulse 1s infinite;
-            filter: drop-shadow(0 0 20px rgba(200,168,75,0.8));
+            text-shadow: 0 0 24px rgba(200,168,75,0.9);
         }
 
         @keyframes loadPulse {
             0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.6; transform: scale(0.95); }
+            50% { opacity: 0.5; transform: scale(0.92); }
         }
 
         .loading-text {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 22px;
+            font-size: 20px;
             letter-spacing: 8px;
             color: var(--accent);
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
 
         .loading-bar-wrap {
-            width: 280px;
+            width: 260px;
             height: 3px;
             background: #2a2a28;
         }
@@ -251,7 +287,7 @@
             font-size: 10px;
             color: var(--text-dim);
             letter-spacing: 4px;
-            margin-top: 14px;
+            margin-top: 12px;
         }
 
         /* ===== CLASSIF BAR ===== */
@@ -259,12 +295,11 @@
             background: var(--red);
             color: #fff;
             text-align: center;
-            padding: 5px;
-            font-size: 11px;
+            padding: 4px;
+            font-size: 10px;
             font-weight: bold;
             letter-spacing: 5px;
-            position: relative;
-            z-index: 10;
+            flex-shrink: 0;
         }
 
         /* ===== HEADER ===== */
@@ -273,14 +308,13 @@
                 rgba(8,8,6,0.97) 0%,
                 rgba(12,12,10,0.95) 100%);
             border-bottom: 2px solid var(--accent);
-            padding: 10px 30px 10px 84px;
-            display: flex;
-            justify-content: space-between;
+            padding: 6px 20px;
+            display: grid;
+            grid-template-columns: 60px 1fr 200px;
             align-items: center;
             position: relative;
-            overflow: hidden;
             backdrop-filter: blur(8px);
-            min-height: 70px;
+            flex-shrink: 0;
         }
 
         .header::after {
@@ -297,48 +331,65 @@
             pointer-events: none;
         }
 
-        /* Емблема SVG в хедері */
         .header-emblem {
-            position: absolute;
-            top: 50%;
-            left: 14px;
-            transform: translateY(-50%);
             z-index: 2;
-            width: 54px;
-            height: 65px;
+            text-align: center;
         }
 
-        .header-emblem svg {
-            width: 100%;
-            height: 100%;
-            filter: drop-shadow(0 0 6px rgba(200,168,75,0.4));
-            transition: filter 0.2s;
-        }
-
-        .header-emblem:hover svg {
-            filter: drop-shadow(0 0 14px rgba(200,168,75,0.8));
-        }
-
+        /* Центр хедера з добою війни */
         .header-center {
-            flex: 1;
             text-align: center;
             z-index: 1;
         }
 
         .header-center h1 {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 700;
-            letter-spacing: 6px;
+            letter-spacing: 5px;
             color: var(--accent);
             text-shadow: 0 0 20px rgba(200,168,75,0.5);
+            line-height: 1.2;
         }
 
         .header-center p {
-            font-size: 10px;
+            font-size: 9px;
             color: var(--text-dim);
             letter-spacing: 4px;
-            margin-top: 3px;
+            margin-top: 2px;
+        }
+
+        /* ДОБА ВІЙНИ в хедері */
+        .war-day-header {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(139,0,0,0.2);
+            border: 1px solid rgba(255,68,68,0.4);
+            padding: 3px 12px;
+            margin-top: 4px;
+            border-radius: 2px;
+        }
+
+        .war-day-label {
+            font-size: 8px;
+            color: #ff8888;
+            letter-spacing: 2px;
+        }
+
+        .war-day-value {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #ff4444;
+            text-shadow: 0 0 10px rgba(255,68,68,0.6);
+            line-height: 1;
+        }
+
+        .war-day-sub {
+            font-size: 8px;
+            color: #ff8888;
+            letter-spacing: 1px;
         }
 
         .header-right {
@@ -347,8 +398,7 @@
             display: flex;
             flex-direction: column;
             align-items: flex-end;
-            gap: 4px;
-            min-width: 200px;
+            gap: 3px;
         }
 
         .status-badge {
@@ -356,13 +406,13 @@
             background: rgba(74,140,63,0.2);
             border: 1px solid var(--green-bright);
             color: var(--green-bright);
-            padding: 4px 14px;
-            font-size: 10px;
-            letter-spacing: 3px;
+            padding: 3px 10px;
+            font-size: 9px;
+            letter-spacing: 2px;
         }
 
         .datetime {
-            font-size: 11px;
+            font-size: 10px;
             color: var(--text-dim);
             letter-spacing: 1px;
         }
@@ -374,7 +424,7 @@
             font-family: 'Share Tech Mono', monospace;
             font-size: 9px;
             letter-spacing: 2px;
-            padding: 3px 10px;
+            padding: 2px 8px;
             cursor: pointer;
             transition: all 0.2s;
         }
@@ -384,33 +434,43 @@
             background: rgba(204,51,51,0.1);
         }
 
-        /* ===== DASHBOARD ===== */
+        /* ===== DASHBOARD — ГОЛОВНИЙ КОНТЕЙНЕР ===== */
         .dashboard {
-            padding: 20px 28px;
-            max-width: 1440px;
-            margin: 0 auto;
+            flex: 1;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 8px 16px;
+            gap: 6px;
+            min-height: 0;
         }
 
-        /* ===== SYNC BAR ===== */
+        /* ===== SYNC + REFRESH ROW ===== */
+        .top-bars {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
         .sync-bar {
             background: rgba(14,14,10,0.9);
             border: 1px solid var(--border);
             border-left: 3px solid var(--accent);
-            padding: 8px 16px;
-            margin-bottom: 14px;
+            padding: 5px 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 11px;
+            font-size: 10px;
             backdrop-filter: blur(6px);
+            flex: 1;
         }
 
         .sync-dot {
             display: inline-block;
-            width: 7px; height: 7px;
+            width: 6px; height: 6px;
             background: var(--green-bright);
             border-radius: 50%;
-            margin-right: 8px;
+            margin-right: 6px;
             animation: blink 1.2s infinite;
         }
 
@@ -426,9 +486,9 @@
             background: transparent;
             border: 1px solid var(--accent);
             color: var(--accent);
-            padding: 5px 18px;
+            padding: 3px 12px;
             font-family: 'Share Tech Mono', monospace;
-            font-size: 11px;
+            font-size: 10px;
             letter-spacing: 2px;
             cursor: pointer;
             transition: all 0.2s;
@@ -436,24 +496,21 @@
 
         .sync-btn:hover { background: var(--accent); color: #000; }
 
-        /* ===== AUTO REFRESH ===== */
-        .auto-refresh-bar {
+        .refresh-bar {
             background: rgba(14,14,10,0.85);
             border: 1px solid var(--border);
-            padding: 6px 16px;
-            margin-bottom: 14px;
+            padding: 5px 12px;
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            gap: 8px;
             font-size: 10px;
             color: var(--text-dim);
-            flex-wrap: wrap;
-            gap: 8px;
             backdrop-filter: blur(6px);
+            flex-shrink: 0;
         }
 
         .refresh-progress {
-            width: 200px;
+            width: 120px;
             height: 2px;
             background: #2a2a28;
             overflow: hidden;
@@ -469,36 +526,36 @@
         .filter-bar {
             background: rgba(14,14,10,0.88);
             border: 1px solid var(--border);
-            padding: 14px 16px;
-            margin-bottom: 14px;
+            padding: 6px 12px;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
             backdrop-filter: blur(6px);
+            flex-shrink: 0;
         }
 
         .filter-row {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 6px;
             flex-wrap: wrap;
-            margin-bottom: 10px;
         }
 
-        .filter-row:last-child { margin-bottom: 0; }
-
         .filter-label {
-            font-size: 10px;
-            letter-spacing: 3px;
+            font-size: 9px;
+            letter-spacing: 2px;
             color: var(--accent);
             white-space: nowrap;
-            min-width: 80px;
         }
 
         .filter-btn {
             background: transparent;
             border: 1px solid var(--border);
             color: var(--text-dim);
-            padding: 5px 14px;
+            padding: 3px 10px;
             font-family: 'Share Tech Mono', monospace;
-            font-size: 11px;
+            font-size: 10px;
             cursor: pointer;
             transition: all 0.2s;
             white-space: nowrap;
@@ -513,7 +570,6 @@
             background: var(--accent-glow);
             border-color: var(--accent);
             color: var(--accent);
-            box-shadow: 0 0 8px rgba(200,168,75,0.15);
         }
 
         .filter-btn.crew-kesh.active {
@@ -528,44 +584,30 @@
             color: var(--green-bright);
         }
 
-        /* ===== SECTION TITLE ===== */
-        .section-title {
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 12px;
-            letter-spacing: 4px;
-            color: var(--text-dim);
-            margin-bottom: 12px;
-            padding-left: 10px;
-            border-left: 3px solid var(--accent);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
         /* ===== CARDS ===== */
         .cards-grid {
             display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 10px;
-            margin-bottom: 16px;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            flex-shrink: 0;
         }
 
         .stat-card {
             background: rgba(18,18,14,0.88);
             border: 1px solid var(--border);
             border-top: 2px solid var(--accent);
-            padding: 16px 14px;
+            padding: 8px 10px;
             position: relative;
             overflow: hidden;
-            transition: all 0.25s;
+            transition: all 0.2s;
             cursor: default;
             backdrop-filter: blur(6px);
         }
 
         .stat-card:hover {
             border-color: var(--accent);
-            box-shadow: 0 4px 20px rgba(200,168,75,0.2);
-            transform: translateY(-2px);
+            box-shadow: 0 2px 12px rgba(200,168,75,0.2);
+            transform: translateY(-1px);
         }
 
         .stat-card::before {
@@ -574,93 +616,87 @@
             top: 0; right: 0;
             width: 0; height: 0;
             border-style: solid;
-            border-width: 0 18px 18px 0;
+            border-width: 0 14px 14px 0;
             border-color: transparent var(--border)
                           transparent transparent;
         }
 
         .card-label {
-            font-size: 9px;
-            letter-spacing: 3px;
+            font-size: 8px;
+            letter-spacing: 2px;
             color: var(--text-dim);
-            margin-bottom: 10px;
+            margin-bottom: 4px;
         }
 
         .card-value {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 40px;
+            font-size: 32px;
             font-weight: 700;
             line-height: 1;
             color: var(--accent);
-            text-shadow: 0 0 20px rgba(200,168,75,0.4);
+            text-shadow: 0 0 16px rgba(200,168,75,0.4);
         }
 
         .card-sub {
-            font-size: 9px;
+            font-size: 8px;
             color: var(--text-dim);
-            margin-top: 8px;
+            margin-top: 4px;
             letter-spacing: 1px;
         }
-
-        .card-war {
-            border-top-color: #8b0000;
-            background: rgba(30,8,8,0.88) !important;
-        }
-
-        .card-war .card-value {
-            color: #ff4444;
-            text-shadow: 0 0 20px rgba(255,68,68,0.4);
-            font-size: 34px;
-        }
-
-        .card-war .card-label { color: #ff6666; }
 
         .card-red { border-top-color: var(--red); }
         .card-red .card-value {
             color: var(--red);
-            text-shadow: 0 0 20px rgba(204,51,51,0.4);
+            text-shadow: 0 0 16px rgba(204,51,51,0.4);
         }
 
         .card-green { border-top-color: var(--green-bright); }
         .card-green .card-value {
             color: var(--green-bright);
-            text-shadow: 0 0 20px rgba(106,176,76,0.4);
+            text-shadow: 0 0 16px rgba(106,176,76,0.4);
         }
 
         .card-orange { border-top-color: var(--orange); }
         .card-orange .card-value {
             color: var(--orange);
-            text-shadow: 0 0 20px rgba(204,102,51,0.4);
+            text-shadow: 0 0 16px rgba(204,102,51,0.4);
+        }
+
+        /* ===== MAIN CONTENT — CHARTS + TABLE ===== */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 6px;
+            flex: 1;
+            min-height: 0;
         }
 
         /* ===== CHARTS ===== */
-        .charts-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 14px;
-            margin-bottom: 16px;
+        .charts-col {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-height: 0;
         }
 
         .panel {
             background: rgba(18,18,14,0.88);
             border: 1px solid var(--border);
-            padding: 18px;
+            padding: 10px;
             position: relative;
             overflow: hidden;
-            transition: all 0.2s;
             backdrop-filter: blur(6px);
-        }
-
-        .panel:hover {
-            border-color: rgba(200,168,75,0.4);
-            box-shadow: 0 4px 20px rgba(200,168,75,0.1);
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
         }
 
         .panel::before {
             content: '';
             position: absolute;
             top: -1px; left: -1px;
-            width: 12px; height: 12px;
+            width: 10px; height: 10px;
             border-top: 2px solid var(--accent);
             border-left: 2px solid var(--accent);
         }
@@ -669,45 +705,54 @@
             content: '';
             position: absolute;
             bottom: -1px; right: -1px;
-            width: 12px; height: 12px;
+            width: 10px; height: 10px;
             border-bottom: 2px solid var(--accent);
             border-right: 2px solid var(--accent);
         }
 
         .panel-title {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 12px;
-            letter-spacing: 4px;
+            font-size: 10px;
+            letter-spacing: 3px;
             color: var(--accent);
-            margin-bottom: 14px;
-            padding-bottom: 8px;
+            margin-bottom: 6px;
+            padding-bottom: 5px;
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
+            flex-shrink: 0;
         }
 
         .panel-title::before {
             content: '▮';
-            font-size: 8px;
+            font-size: 7px;
             color: var(--accent-dim);
         }
 
-        /* ===== TABLE ===== */
+        .panel canvas {
+            flex: 1;
+            min-height: 0 !important;
+        }
+
+        /* ===== TABLE PANEL ===== */
         .table-panel {
             background: rgba(18,18,14,0.88);
             border: 1px solid var(--border);
-            padding: 18px;
-            margin-bottom: 20px;
+            padding: 10px;
             position: relative;
             backdrop-filter: blur(6px);
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            grid-column: span 2;
         }
 
         .table-panel::before {
             content: '';
             position: absolute;
             top: -1px; left: -1px;
-            width: 12px; height: 12px;
+            width: 10px; height: 10px;
             border-top: 2px solid var(--accent);
             border-left: 2px solid var(--accent);
         }
@@ -716,7 +761,7 @@
             content: '';
             position: absolute;
             bottom: -1px; right: -1px;
-            width: 12px; height: 12px;
+            width: 10px; height: 10px;
             border-bottom: 2px solid var(--accent);
             border-right: 2px solid var(--accent);
         }
@@ -725,64 +770,89 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 14px;
-            padding-bottom: 10px;
+            margin-bottom: 6px;
+            padding-bottom: 6px;
             border-bottom: 1px solid var(--border);
+            flex-shrink: 0;
         }
 
         .table-title {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 12px;
-            letter-spacing: 4px;
+            font-size: 10px;
+            letter-spacing: 3px;
             color: var(--accent);
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
 
         .table-title::before {
             content: '▮';
-            font-size: 8px;
+            font-size: 7px;
             color: var(--accent-dim);
         }
 
         .table-count {
-            font-size: 10px;
+            font-size: 9px;
             color: var(--text-dim);
             letter-spacing: 2px;
+        }
+
+        /* Скрол всередині таблиці */
+        .table-scroll {
+            flex: 1;
+            overflow-y: auto;
+            min-height: 0;
+        }
+
+        .table-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .table-scroll::-webkit-scrollbar-track {
+            background: #1a1a14;
+        }
+
+        .table-scroll::-webkit-scrollbar-thumb {
+            background: var(--accent-dim);
+            border-radius: 2px;
+        }
+
+        .table-scroll::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
         }
 
         .mil-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 12px;
+            font-size: 11px;
         }
 
         .mil-table thead tr {
             background: rgba(200,168,75,0.08);
             border-bottom: 1px solid var(--accent-dim);
+            position: sticky;
+            top: 0;
+            z-index: 1;
         }
 
         .mil-table th {
-            padding: 10px 14px;
+            padding: 6px 10px;
             text-align: left;
-            letter-spacing: 3px;
-            font-size: 9px;
+            letter-spacing: 2px;
+            font-size: 8px;
             color: var(--accent);
             font-weight: normal;
+            background: rgba(14,14,10,0.95);
         }
 
         .mil-table td {
-            padding: 9px 14px;
-            border-bottom: 1px solid rgba(58,58,53,0.5);
+            padding: 5px 10px;
+            border-bottom: 1px solid rgba(58,58,53,0.4);
             color: var(--text);
-            font-size: 12px;
-            transition: all 0.15s;
-        }
-
-        .mil-table tbody tr {
-            transition: all 0.15s;
-            cursor: default;
+            font-size: 11px;
+            transition: all 0.1s;
+            white-space: nowrap;
         }
 
         .mil-table tbody tr:hover td {
@@ -796,8 +866,8 @@
 
         .status-pill {
             display: inline-block;
-            padding: 2px 10px;
-            font-size: 10px;
+            padding: 1px 7px;
+            font-size: 9px;
             letter-spacing: 1px;
             border-radius: 2px;
         }
@@ -828,12 +898,11 @@
 
         .type-badge {
             display: inline-block;
-            padding: 2px 8px;
-            font-size: 10px;
+            padding: 1px 6px;
+            font-size: 9px;
             background: rgba(200,168,75,0.08);
             border: 1px solid var(--border);
             color: var(--text-dim);
-            letter-spacing: 1px;
         }
 
         /* ===== MESSAGES ===== */
@@ -841,20 +910,10 @@
             background: rgba(204,51,51,0.1);
             border: 1px solid var(--red);
             color: #e05555;
-            padding: 10px 16px;
-            margin-bottom: 14px;
-            font-size: 11px;
+            padding: 6px 12px;
+            font-size: 10px;
             display: none;
-        }
-
-        .info-msg {
-            background: rgba(200,168,75,0.08);
-            border: 1px solid var(--accent-dim);
-            color: var(--accent);
-            padding: 10px 16px;
-            margin-bottom: 14px;
-            font-size: 11px;
-            display: none;
+            flex-shrink: 0;
         }
 
         /* ===== FOOTER ===== */
@@ -863,91 +922,42 @@
                 rgba(8,8,6,0.97) 0%,
                 rgba(6,6,4,0.99) 100%);
             border-top: 2px solid #8b0000;
-            padding: 14px 28px;
+            padding: 6px;
             text-align: center;
-            backdrop-filter: blur(8px);
+            flex-shrink: 0;
         }
 
         .footer-text {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 18px;
+            font-size: 14px;
             font-weight: 700;
             letter-spacing: 10px;
             color: #ff4444;
             text-shadow:
-                0 0 20px rgba(255,68,68,0.6),
-                0 0 40px rgba(255,68,68,0.3);
+                0 0 16px rgba(255,68,68,0.6),
+                0 0 32px rgba(255,68,68,0.3);
             animation: warPulse 3s ease-in-out infinite;
         }
 
         @keyframes warPulse {
             0%, 100% {
                 text-shadow:
-                    0 0 20px rgba(255,68,68,0.6),
-                    0 0 40px rgba(255,68,68,0.3);
+                    0 0 16px rgba(255,68,68,0.6),
+                    0 0 32px rgba(255,68,68,0.3);
             }
             50% {
                 text-shadow:
-                    0 0 30px rgba(255,68,68,0.9),
-                    0 0 60px rgba(255,68,68,0.5);
+                    0 0 28px rgba(255,68,68,0.9),
+                    0 0 50px rgba(255,68,68,0.5);
             }
-        }
-
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 1200px) {
-            .cards-grid { grid-template-columns: repeat(3, 1fr); }
-            .charts-row { grid-template-columns: 1fr 1fr; }
-        }
-
-        @media (max-width: 768px) {
-            .cards-grid { grid-template-columns: repeat(2, 1fr); }
-            .charts-row { grid-template-columns: 1fr; }
-            .dashboard  { padding: 14px; }
-            .login-box  { width: 90%; padding: 28px 20px; }
-            .header     { padding: 10px 14px 10px 76px; }
-            .header-center h1 { font-size: 15px; }
         }
     </style>
 </head>
 <body>
 
-<!-- SVG ТРИЗУБ — шаблон -->
-<svg style="display:none">
-  <symbol id="tryzub" viewBox="0 0 100 130">
-    <path fill="#c8a84b" d="
-      M50,2
-      C50,2 38,10 36,22
-      C34,34 40,42 40,42
-      C40,42 30,46 26,56
-      C22,66 26,78 34,82
-      C34,82 28,88 27,100
-      L44,100 L44,128 L56,128 L56,100 L73,100
-      C72,88 66,82 66,82
-      C74,78 78,66 74,56
-      C70,46 60,42 60,42
-      C60,42 66,34 64,22
-      C62,10 50,2 50,2Z
-      M50,8
-      C50,8 42,14 41,24
-      C40,34 46,40 46,40
-      L54,40
-      C54,40 60,34 59,24
-      C58,14 50,8 50,8Z
-      M44,46 L56,46
-      C56,46 64,50 66,58
-      C68,66 64,74 58,76
-      L42,76
-      C36,74 32,66 34,58
-      C36,50 44,46 44,46Z
-    "/>
-  </symbol>
-</svg>
-
 <!-- LOGIN -->
 <div class="login-screen" id="loginScreen">
-    <svg class="login-emblem-svg" viewBox="0 0 100 130">
-        <use href="#tryzub"/>
-    </svg>
+    <span class="emblem-symbol">⚔</span>
     <div class="login-box">
         <div class="login-title">FOXTROT</div>
         <div class="login-sub">АВТОРИЗАЦІЯ · ОБМЕЖЕНИЙ ДОСТУП</div>
@@ -973,9 +983,7 @@
 
 <!-- LOADING -->
 <div class="loading-screen" id="loadingScreen">
-    <svg class="loading-emblem-svg" viewBox="0 0 100 130">
-        <use href="#tryzub"/>
-    </svg>
+    <div class="loading-emblem">⚔</div>
     <div class="loading-text">ЗАВАНТАЖЕННЯ ДАНИХ</div>
     <div class="loading-bar-wrap">
         <div class="loading-bar"></div>
@@ -990,19 +998,27 @@
 
 <!-- HEADER -->
 <div class="header">
+    <!-- Емблема -->
     <div class="header-emblem">
-        <svg viewBox="0 0 100 130">
-            <use href="#tryzub"/>
-        </svg>
+        <span class="emblem-symbol-sm">⚔</span>
     </div>
+
+    <!-- Центр з добою війни -->
     <div class="header-center">
         <h1>БОЙОВИЙ ДАШБОРД · FOXTROT</h1>
         <p>ХАРКІВСЬКИЙ НАПРЯМОК</p>
+        <div class="war-day-header">
+            <span class="war-day-label">ДОБА ВІЙНИ</span>
+            <span class="war-day-value" id="warDayHeader">—</span>
+            <span class="war-day-sub" id="warDayDate"></span>
+        </div>
     </div>
+
+    <!-- Права частина -->
     <div class="header-right">
-        <div class="status-badge">● СИСТЕМА АКТИВНА</div>
+        <div class="status-badge">● АКТИВНА</div>
         <div class="datetime" id="clock"></div>
-        <div class="datetime" id="lastSync">СИНХРОНІЗАЦІЯ: —</div>
+        <div class="datetime" id="lastSync">СИНХ: —</div>
         <button class="logout-btn" onclick="doLogout()">
             ✕ ВИЙТИ
         </button>
@@ -1012,30 +1028,28 @@
 <!-- DASHBOARD -->
 <div class="dashboard" id="dashboard" style="display:none;">
 
-    <div class="sync-bar">
-        <div style="display:flex;align-items:center;gap:16px;">
-            <span>
-                <span class="sync-dot" id="syncDot"></span>
-                <span id="syncStatus">ЧИТАННЯ ДАНИХ...</span>
-            </span>
-            <span style="color:var(--text-dim);" id="rowCount"></span>
-            <span style="color:var(--accent);"   id="filterInfo"></span>
+    <!-- SYNC + REFRESH -->
+    <div class="top-bars">
+        <div class="sync-bar">
+            <div style="display:flex;align-items:center;gap:12px;">
+                <span>
+                    <span class="sync-dot" id="syncDot"></span>
+                    <span id="syncStatus">ЧИТАННЯ...</span>
+                </span>
+                <span style="color:var(--text-dim);"
+                      id="rowCount"></span>
+                <span style="color:var(--accent);"
+                      id="filterInfo"></span>
+            </div>
+            <button class="sync-btn" onclick="loadData()">
+                ⟳ ОНОВИТИ
+            </button>
         </div>
-        <button class="sync-btn" onclick="loadData()">
-            ⟳ ОНОВИТИ ЗАРАЗ
-        </button>
-    </div>
-
-    <div class="auto-refresh-bar">
-        <span>
-            🔄 АВТООНОВЛЕННЯ КОЖНІ
-            <b style="color:var(--accent)">30 СЕК</b>
-            · НАСТУПНЕ ЧЕРЕЗ:
-            <b style="color:var(--accent)"
-               id="nextRefresh">30</b> СЕК
-        </span>
-        <div style="display:flex;align-items:center;gap:10px;">
-            <span>ПРОГРЕС:</span>
+        <div class="refresh-bar">
+            <span>🔄 ЧЕРЕЗ:
+                <b style="color:var(--accent)"
+                   id="nextRefresh">30</b>с
+            </span>
             <div class="refresh-progress">
                 <div class="refresh-fill" id="refreshFill"
                      style="width:0%"></div>
@@ -1043,18 +1057,16 @@
         </div>
     </div>
 
-    <div class="error-msg" id="errorMsg"></div>
-    <div class="info-msg"  id="infoMsg"></div>
-
+    <!-- FILTER -->
     <div class="filter-bar">
         <div class="filter-row">
             <span class="filter-label">📅 ДАТА:</span>
             <button class="filter-btn active"
                 onclick="setDateFilter('all')"
-                id="filter-date-all">ВСІ ДАТИ
+                id="filter-date-all">ВСІ
             </button>
             <div id="dateFilters"
-                style="display:flex;gap:8px;flex-wrap:wrap;">
+                style="display:flex;gap:6px;flex-wrap:wrap;">
             </div>
         </div>
         <div class="filter-row">
@@ -1074,19 +1086,11 @@
         </div>
     </div>
 
-    <div class="section-title">
-        // ЗАГАЛЬНІ ПОКАЗНИКИ
-        <span id="periodLabel"></span>
-    </div>
+    <!-- ERROR -->
+    <div class="error-msg" id="errorMsg"></div>
 
+    <!-- CARDS — 5 карток без доби -->
     <div class="cards-grid">
-        <div class="stat-card card-war">
-            <div class="card-label">ДОБА ВІЙНИ</div>
-            <div class="card-value" id="statWarDay">—</div>
-            <div class="card-sub" id="statWarDate">
-                З 24.02.2022
-            </div>
-        </div>
         <div class="stat-card">
             <div class="card-label">БОЙОВИХ ВИЛЬОТІВ</div>
             <div class="card-value" id="statVyloty">—</div>
@@ -1116,57 +1120,63 @@
         </div>
     </div>
 
-    <div class="section-title">// АНАЛІТИКА</div>
-    <div class="charts-row">
-        <div class="panel">
-            <div class="panel-title">ТИПИ УРАЖЕНИХ ЦІЛЕЙ</div>
-            <canvas id="targetsChart" height="200"></canvas>
-        </div>
-        <div class="panel">
-            <div class="panel-title">РЕЗУЛЬТАТИ МІСІЙ</div>
-            <canvas id="resultsChart" height="200"></canvas>
-        </div>
-        <div class="panel">
-            <div class="panel-title">АКТИВНІСТЬ ПО ПОЗИЦІЯХ</div>
-            <canvas id="positionsChart" height="200"></canvas>
-        </div>
-    </div>
+    <!-- MAIN: 1 колонка графіків + 2 колонки таблиці -->
+    <div class="main-content">
 
-    <div class="section-title">// ЖУРНАЛ БОЙОВИХ МІСІЙ</div>
-    <div class="table-panel">
-        <div class="table-header-row">
-            <div class="table-title">ОПЕРАТИВНИЙ ЖУРНАЛ</div>
-            <div class="table-count" id="tableCount"></div>
+        <!-- Графіки — 1 колонка -->
+        <div class="charts-col">
+            <div class="panel">
+                <div class="panel-title">ТИПИ ЦІЛЕЙ</div>
+                <canvas id="targetsChart"></canvas>
+            </div>
+            <div class="panel">
+                <div class="panel-title">РЕЗУЛЬТАТИ</div>
+                <canvas id="resultsChart"></canvas>
+            </div>
+            <div class="panel">
+                <div class="panel-title">ПОЗИЦІЇ</div>
+                <canvas id="positionsChart"></canvas>
+            </div>
         </div>
-        <div style="overflow-x:auto;">
-            <table class="mil-table">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>ДАТА</th>
-                        <th>ПОЗИЦІЯ</th>
-                        <th>ЦІЛЬ</th>
-                        <th>РЕЗУЛЬТАТ</th>
-                        <th>СТАТУС</th>
-                        <th>ТИП ЦІЛІ</th>
-                        <th>ЕКІПАЖ</th>
-                    </tr>
-                </thead>
-                <tbody id="missionsTable">
-                    <tr>
-                        <td colspan="8"
-                            style="text-align:center;
-                            color:var(--text-dim);
-                            padding:30px;">
-                            ЗАВАНТАЖЕННЯ...
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
 
-</div>
+        <!-- Таблиця — 2 колонки -->
+        <div class="table-panel">
+            <div class="table-header-row">
+                <div class="table-title">ОПЕРАТИВНИЙ ЖУРНАЛ</div>
+                <div class="table-count" id="tableCount"></div>
+            </div>
+            <!-- СКРОЛ ВСЕРЕДИНІ -->
+            <div class="table-scroll">
+                <table class="mil-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>ДАТА</th>
+                            <th>ПОЗИЦІЯ</th>
+                            <th>ЦІЛЬ</th>
+                            <th>РЕЗУЛЬТАТ</th>
+                            <th>СТАТУС</th>
+                            <th>ТИП</th>
+                            <th>ЕКІПАЖ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="missionsTable">
+                        <tr>
+                            <td colspan="8"
+                                style="text-align:center;
+                                color:var(--text-dim);
+                                padding:20px;">
+                                ЗАВАНТАЖЕННЯ...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div><!-- /main-content -->
+
+</div><!-- /dashboard -->
 
 <!-- FOOTER -->
 <div class="footer">
@@ -1196,21 +1206,26 @@ let refreshTimer  = null;
 let countdown     = CONFIG.REFRESH_INTERVAL;
 let loginAttempts = 0;
 
+/* ДОБА ВІЙНИ */
 function updateWarDay() {
     const now  = new Date();
     const diff = now - CONFIG.WAR_START;
     const days = Math.floor(diff / (1000*60*60*24)) + 1;
-    const el   = document.getElementById('statWarDay');
+
+    const el = document.getElementById('warDayHeader');
     if (el) el.textContent = days;
-    const sub  = document.getElementById('statWarDate');
+
+    const sub = document.getElementById('warDayDate');
     if (sub) sub.textContent =
-        `З 24.02.2022 · ${now.toLocaleDateString('uk-UA')}`;
+        now.toLocaleDateString('uk-UA');
 }
 
+/* ГОДИННИК */
 function updateClock() {
     const now = new Date();
-    document.getElementById('clock').textContent =
-        now.toLocaleDateString('uk-UA') + ' · ' +
+    const el  = document.getElementById('clock');
+    if (el) el.textContent =
+        now.toLocaleDateString('uk-UA') + ' ' +
         now.toLocaleTimeString('uk-UA', {
             hour: '2-digit',
             minute: '2-digit',
@@ -1221,6 +1236,7 @@ function updateClock() {
 setInterval(updateClock, 1000);
 updateClock();
 
+/* АВТОРИЗАЦІЯ */
 function doLogin() {
     const user = document.getElementById('loginUser')
                      .value.trim().toUpperCase();
@@ -1245,7 +1261,7 @@ function doLogin() {
             document.getElementById('loadingScreen')
                 .classList.remove('show');
             document.getElementById('dashboard')
-                .style.display = 'block';
+                .style.display = 'flex';
             loadData();
             startAutoRefresh();
         }, 2000);
@@ -1258,7 +1274,7 @@ function doLogin() {
         document.getElementById('loginPass').focus();
         if (loginAttempts >= CONFIG.MAX_ATTEMPTS) {
             errEl.textContent =
-                '⛔ ДОСТУП ЗАБЛОКОВАНО — ЗВЕРНІТЬСЯ ДО АДМІНА';
+                '⛔ ДОСТУП ЗАБЛОКОВАНО';
             attEl.textContent = '';
         }
     }
@@ -1275,6 +1291,7 @@ function doLogout() {
     loginAttempts = 0;
 }
 
+/* АВТООНОВЛЕННЯ */
 function startAutoRefresh() {
     countdown = CONFIG.REFRESH_INTERVAL;
     stopAutoRefresh();
@@ -1282,10 +1299,10 @@ function startAutoRefresh() {
         countdown--;
         const pct = ((CONFIG.REFRESH_INTERVAL - countdown) /
                       CONFIG.REFRESH_INTERVAL) * 100;
-        document.getElementById('refreshFill')
-            .style.width = pct + '%';
-        document.getElementById('nextRefresh')
-            .textContent = countdown;
+        const fill = document.getElementById('refreshFill');
+        const next = document.getElementById('nextRefresh');
+        if (fill) fill.style.width = pct + '%';
+        if (next) next.textContent = countdown;
         if (countdown <= 0) {
             countdown = CONFIG.REFRESH_INTERVAL;
             loadData();
@@ -1300,6 +1317,7 @@ function stopAutoRefresh() {
     }
 }
 
+/* ЗАВАНТАЖЕННЯ */
 async function loadData() {
     try {
         setSyncStatus('loading');
@@ -1312,19 +1330,24 @@ async function loadData() {
         if (data.length === 0)
             throw new Error('ТАБЛИЦЯ ПОРОЖНЯ');
         allData = data;
-        hideMessages();
+        document.getElementById('errorMsg').style.display = 'none';
         buildDateFilters(data);
         applyFilters();
         setSyncStatus('ok', data.length);
         countdown = CONFIG.REFRESH_INTERVAL;
-        document.getElementById('refreshFill')
-            .style.width = '0%';
+        const fill = document.getElementById('refreshFill');
+        if (fill) fill.style.width = '0%';
     } catch (err) {
         setSyncStatus('error');
-        showError('ПОМИЛКА: ' + err.message);
+        const el = document.getElementById('errorMsg');
+        if (el) {
+            el.textContent = `⚠ ПОМИЛКА: ${err.message}`;
+            el.style.display = 'block';
+        }
     }
 }
 
+/* ПАРСИНГ CSV */
 function parseCSV(text) {
     text = text.replace(/^\uFEFF/, '');
     const lines = text.split('\n').filter(l => l.trim());
@@ -1367,6 +1390,7 @@ function parseCSVLine(line, sep) {
     return result;
 }
 
+/* ФІЛЬТРИ */
 function buildDateFilters(data) {
     const dates = [...new Set(
         data.map(r => r.date).filter(Boolean)
@@ -1375,7 +1399,8 @@ function buildDateFilters(data) {
         const pb = b.split('.').reverse().join('');
         return pb.localeCompare(pa);
     });
-    document.getElementById('dateFilters').innerHTML =
+    const container = document.getElementById('dateFilters');
+    if (container) container.innerHTML =
         dates.map(d => `
             <button class="filter-btn
                 ${currentDate === d ? 'active' : ''}"
@@ -1390,8 +1415,7 @@ function setDateFilter(value) {
     currentDate = value;
     document.querySelectorAll('[id^="filter-date-"]')
         .forEach(b => b.classList.remove('active'));
-    const btn = document.getElementById(
-        `filter-date-${value}`);
+    const btn = document.getElementById(`filter-date-${value}`);
     if (btn) btn.classList.add('active');
     applyFilters();
 }
@@ -1400,8 +1424,7 @@ function setCrewFilter(value) {
     currentCrew = value;
     document.querySelectorAll('[id^="filter-crew-"]')
         .forEach(b => b.classList.remove('active'));
-    const btn = document.getElementById(
-        `filter-crew-${value}`);
+    const btn = document.getElementById(`filter-crew-${value}`);
     if (btn) btn.classList.add('active');
     applyFilters();
 }
@@ -1409,97 +1432,79 @@ function setCrewFilter(value) {
 function applyFilters() {
     let filtered = allData;
     if (currentDate !== 'all')
-        filtered = filtered.filter(
-            r => r.date === currentDate);
+        filtered = filtered.filter(r => r.date === currentDate);
     if (currentCrew !== 'all')
-        filtered = filtered.filter(
-            r => r.ekipazh === currentCrew);
+        filtered = filtered.filter(r => r.ekipazh === currentCrew);
 
     const parts = [];
-    if (currentDate !== 'all')
-        parts.push(`ДАТА: ${currentDate}`);
-    if (currentCrew !== 'all')
-        parts.push(`ЕКІПАЖ: ${currentCrew}`);
+    if (currentDate !== 'all') parts.push(currentDate);
+    if (currentCrew !== 'all') parts.push(currentCrew);
 
-    document.getElementById('filterInfo').textContent =
-        parts.length > 0
-            ? `[ ${parts.join(' · ')} · ${filtered.length} ЗАПИСІВ ]`
-            : '';
-    document.getElementById('periodLabel').textContent =
-        parts.length > 0 ? `· ${parts.join(' · ')}` : '';
+    const fi = document.getElementById('filterInfo');
+    if (fi) fi.textContent = parts.length > 0
+        ? `[ ${parts.join(' · ')} · ${filtered.length} ]` : '';
 
     updateDashboard(filtered);
 }
 
+/* СТАТУС */
 function setSyncStatus(state, count) {
     const dot    = document.getElementById('syncDot');
     const status = document.getElementById('syncStatus');
     const rowCnt = document.getElementById('rowCount');
     const last   = document.getElementById('lastSync');
+
     if (state === 'loading') {
-        dot.className = 'sync-dot yellow';
-        status.textContent = 'ЗАВАНТАЖЕННЯ...';
+        if (dot) dot.className = 'sync-dot yellow';
+        if (status) status.textContent = 'ЗАВАНТАЖЕННЯ...';
     } else if (state === 'ok') {
-        dot.className = 'sync-dot';
-        status.textContent = 'СИНХРОНІЗОВАНО · Google Sheets';
-        rowCnt.textContent = `ВСЬОГО ЗАПИСІВ: ${count}`;
+        if (dot) dot.className = 'sync-dot';
+        if (status) status.textContent =
+            'СИНХРОНІЗОВАНО · Google Sheets';
+        if (rowCnt) rowCnt.textContent =
+            `ЗАПИСІВ: ${count}`;
         const t = new Date().toLocaleTimeString('uk-UA', {
             hour: '2-digit',
             minute: '2-digit',
             second: '2-digit'
         });
-        last.textContent = `СИНХРОНІЗАЦІЯ: ${t}`;
+        if (last) last.textContent = `СИНХ: ${t}`;
     } else if (state === 'error') {
-        dot.className = 'sync-dot red';
-        status.textContent = 'ПОМИЛКА ПІДКЛЮЧЕННЯ';
+        if (dot) dot.className = 'sync-dot red';
+        if (status) status.textContent = 'ПОМИЛКА';
     }
 }
 
-function showError(msg) {
-    const el = document.getElementById('errorMsg');
-    el.textContent = `⚠ ${msg}`;
-    el.style.display = 'block';
-}
-
-function showInfo(msg) {
-    const el = document.getElementById('infoMsg');
-    el.textContent = msg;
-    el.style.display = 'block';
-}
-
-function hideMessages() {
-    document.getElementById('errorMsg').style.display = 'none';
-    document.getElementById('infoMsg').style.display  = 'none';
-}
-
+/* ДАШБОРД */
 function updateDashboard(data) {
     const total = data.length;
     const urazhennya = data.filter(r =>
-        (r.rezultat || '').toLowerCase().includes('уражено')
+        (r.rezultat||'').toLowerCase().includes('уражено')
     ).length;
     const vtraty = data.filter(r =>
-        (r.status || '').toLowerCase().includes('втрата')
+        (r.status||'').toLowerCase().includes('втрата')
     ).length;
     const pozytsiyi = [...new Set(
         data.map(r => r.pozytsia).filter(Boolean)
     )];
-    const kesh   = data.filter(
-        r => r.ekipazh === 'КЕШ').length;
-    const rakfor = data.filter(
-        r => r.ekipazh === 'РАКФОР').length;
+    const kesh   = data.filter(r => r.ekipazh==='КЕШ').length;
+    const rakfor = data.filter(r => r.ekipazh==='РАКФОР').length;
     const efekt  = total > 0
-        ? Math.round((urazhennya / total) * 100) : 0;
+        ? Math.round((urazhennya/total)*100) : 0;
 
     animateNumber('statVyloty',     total);
     animateNumber('statUrazhennya', urazhennya);
     animateNumber('statVtraty',     vtraty);
     animateNumber('statPozytsiyi',  pozytsiyi.length);
 
-    document.getElementById('statEfekt').textContent =
-        `${efekt}%`;
-    document.getElementById('statPozNames').textContent =
-        pozytsiyi.join(' · ');
-    document.getElementById('statVylotyKesh').textContent =
+    const efEl = document.getElementById('statEfekt');
+    if (efEl) efEl.textContent = `${efekt}%`;
+
+    const pnEl = document.getElementById('statPozNames');
+    if (pnEl) pnEl.textContent = pozytsiyi.join(' · ');
+
+    const kvEl = document.getElementById('statVylotyKesh');
+    if (kvEl) kvEl.textContent =
         `КЕШ: ${kesh} · РАКФОР: ${rakfor}`;
 
     renderTable(data);
@@ -1510,8 +1515,9 @@ function updateDashboard(data) {
 
 function animateNumber(id, target) {
     const el = document.getElementById(id);
+    if (!el) return;
     let current = 0;
-    const step = Math.max(1, Math.ceil(target / 20));
+    const step = Math.max(1, Math.ceil(target/20));
     const timer = setInterval(() => {
         current = Math.min(current + step, target);
         el.textContent = current;
@@ -1519,26 +1525,31 @@ function animateNumber(id, target) {
     }, 40);
 }
 
+/* ТАБЛИЦЯ */
 function renderTable(data) {
     const tbody = document.getElementById('missionsTable');
-    document.getElementById('tableCount').textContent =
-        `ЗАПИСІВ: ${data.length}`;
+    const count = document.getElementById('tableCount');
+    if (count) count.textContent = `ЗАПИСІВ: ${data.length}`;
+    if (!tbody) return;
+
     if (data.length === 0) {
         tbody.innerHTML = `<tr><td colspan="8"
             style="text-align:center;
-            color:var(--text-dim);padding:30px;">
-            ДАНИХ ЗА ОБРАНИЙ ПЕРІОД НЕМАЄ
+            color:var(--text-dim);padding:20px;">
+            ДАНИХ НЕМАЄ
         </td></tr>`;
         return;
     }
+
     const sorted = [...data].sort((a, b) => {
         const pa = (a.date||'').split('.').reverse().join('');
         const pb = (b.date||'').split('.').reverse().join('');
         return pb.localeCompare(pa);
     });
+
     tbody.innerHTML = sorted.map((row, i) => `
         <tr>
-            <td style="color:var(--text-dim);font-size:10px;">
+            <td style="color:var(--text-dim);font-size:9px;">
                 ${String(i+1).padStart(2,'0')}
             </td>
             <td>${row.date||'—'}</td>
@@ -1546,7 +1557,7 @@ function renderTable(data) {
                 ${row.pozytsia||'—'}
             </td>
             <td>${row.tsil||'—'}</td>
-            <td style="color:var(--text-dim);font-size:11px;">
+            <td style="color:var(--text-dim);font-size:10px;">
                 ${row.rezultat||'—'}
             </td>
             <td>
@@ -1578,6 +1589,7 @@ function getStatusClass(s) {
     return '';
 }
 
+/* ГРАФІКИ */
 Chart.defaults.color       = '#6b6b5a';
 Chart.defaults.borderColor = '#3a3a35';
 
@@ -1591,12 +1603,28 @@ const BORDERS = [
     '#cc3333','#6496c8','#b464c8',
 ];
 
+const CHART_OPTS = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+        y: {
+            beginAtZero: true,
+            ticks: { stepSize:1, font:{size:9} },
+            grid: { color:'rgba(58,58,53,0.5)' }
+        },
+        x: {
+            ticks: { font:{size:9} },
+            grid: { color:'rgba(58,58,53,0.3)' }
+        }
+    }
+};
+
 function renderTargetsChart(data) {
     const counts = {};
     data.forEach(r => {
         if (r.typ_tsili && r.typ_tsili.trim())
-            counts[r.typ_tsili] =
-                (counts[r.typ_tsili]||0) + 1;
+            counts[r.typ_tsili] = (counts[r.typ_tsili]||0)+1;
     });
     if (charts.targets) charts.targets.destroy();
     charts.targets = new Chart(
@@ -1611,21 +1639,7 @@ function renderTargetsChart(data) {
                 borderWidth: 1,
             }]
         },
-        options: {
-            responsive: true,
-            plugins: { legend: { display: false } },
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    ticks: { stepSize:1, font:{size:10} },
-                    grid: { color:'rgba(58,58,53,0.5)' }
-                },
-                x: {
-                    ticks: { font:{size:10} },
-                    grid: { color:'rgba(58,58,53,0.3)' }
-                }
-            }
-        }
+        options: CHART_OPTS
     });
 }
 
@@ -1633,7 +1647,7 @@ function renderResultsChart(data) {
     const counts = {};
     data.forEach(r => {
         if (r.status)
-            counts[r.status] = (counts[r.status]||0) + 1;
+            counts[r.status] = (counts[r.status]||0)+1;
     });
     if (charts.results) charts.results.destroy();
     charts.results = new Chart(
@@ -1650,14 +1664,15 @@ function renderResultsChart(data) {
         },
         options: {
             responsive: true,
+            maintainAspectRatio: false,
             plugins: {
                 legend: {
                     position: 'bottom',
                     labels: {
                         color: '#6b6b5a',
-                        font: { size:10 },
-                        padding: 10,
-                        boxWidth: 12,
+                        font: { size:9 },
+                        padding: 6,
+                        boxWidth: 10,
                     }
                 }
             }
@@ -1669,10 +1684,10 @@ function renderPositionsChart(data) {
     const vyloty = {}, urazhennya = {};
     data.forEach(r => {
         if (!r.pozytsia) return;
-        vyloty[r.pozytsia] = (vyloty[r.pozytsia]||0) + 1;
+        vyloty[r.pozytsia] = (vyloty[r.pozytsia]||0)+1;
         if ((r.rezultat||'').toLowerCase().includes('уражено'))
             urazhennya[r.pozytsia] =
-                (urazhennya[r.pozytsia]||0) + 1;
+                (urazhennya[r.pozytsia]||0)+1;
     });
     const labels = Object.keys(vyloty);
     if (charts.positions) charts.positions.destroy();
@@ -1699,25 +1714,14 @@ function renderPositionsChart(data) {
             ]
         },
         options: {
-            responsive: true,
+            ...CHART_OPTS,
             plugins: {
                 legend: {
                     labels: {
                         color: '#6b6b5a',
-                        font: { size:10 },
-                        boxWidth: 12,
+                        font: { size:9 },
+                        boxWidth: 10,
                     }
-                }
-            },
-            scales: {
-                y: {
-                    beginAtZero: true,
-                    ticks: { stepSize:1, font:{size:10} },
-                    grid: { color:'rgba(58,58,53,0.5)' }
-                },
-                x: {
-                    ticks: { font:{size:10} },
-                    grid: { color:'rgba(58,58,53,0.3)' }
                 }
             }
         }
