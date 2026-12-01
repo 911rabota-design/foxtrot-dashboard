@@ -1433,12 +1433,12 @@ async function sha256(message) {
 }
 
 /* ============================================================
-   КОНФІГ
+   КОНФІГ — НОВИЙ URL v4
 ============================================================ */
 const CONFIG = {
 
-    /* ✅ НОВИЙ Apps Script URL з захистом часу */
-    SHEET_CSV_URL: 'https://script.google.com/macros/s/AKfycbyZRiQXaV_ILbTID4wDiQufGrriP7JepVuhUUx6fKp7E5u5SJuWQI6i14fSDkliSUubWQ/exec',
+    /* ✅ Apps Script URL версія 4 */
+    SHEET_CSV_URL: 'https://script.google.com/macros/s/AKfycbw0Jn7CcQWDHsZobtZ8OkUU8wNzWSZVmbzMHVBWni1dlUoAISbHXuotRvBnnk2D9ra7Ew/exec',
 
     /* ✅ Секретний ключ */
     SECRET_KEY: 'Xk9mP2vL8nQ5rT3w',
@@ -1502,7 +1502,7 @@ setInterval(updateClock, 1000);
 updateClock();
 
 /* ============================================================
-   АВТОРИЗАЦІЯ З ХЕШУВАННЯМ
+   АВТОРИЗАЦІЯ
 ============================================================ */
 async function doLogin() {
     const user = document.getElementById('loginUser')
@@ -1610,7 +1610,6 @@ async function loadData() {
     try {
         setSyncStatus('loading');
 
-        /* ✅ Унікальний timestamp кожного разу */
         const ts  = Date.now();
         const rnd = Math.random()
             .toString(36).substr(2,9);
@@ -1621,13 +1620,9 @@ async function loadData() {
             '&r='   + rnd;
 
         const response = await fetch(url, {
+            method: 'GET',
+            mode: 'cors',
             cache: 'no-store',
-            headers: {
-                'Cache-Control':
-                    'no-cache, no-store, must-revalidate',
-                'Pragma': 'no-cache',
-                'Expires': '0'
-            }
         });
 
         if (!response.ok)
@@ -1635,9 +1630,8 @@ async function loadData() {
 
         const text = await response.text();
 
-        /* Перевірка відповіді */
         if (text.trim() === 'UNAUTHORIZED')
-            throw new Error('НЕВІРНИЙ КЛЮЧ ДОСТУПУ');
+            throw new Error('НЕВІРНИЙ КЛЮЧ');
 
         if (text.trim() === 'EXPIRED')
             throw new Error('ЗАПИТ ЗАСТАРІВ');
