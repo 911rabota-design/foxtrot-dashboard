@@ -88,7 +88,7 @@
         }
 
         .emblem-symbol-sm {
-            font-size: 28px;
+            font-size: 22px;
             color: var(--accent);
             text-shadow: 0 0 12px rgba(200,168,75,0.6);
             display: block;
@@ -287,10 +287,11 @@
             border-bottom: 2px solid var(--accent);
             padding: 5px 16px;
             display: grid;
-            grid-template-columns: 50px 1fr 190px;
+            grid-template-columns: 1fr 1fr 1fr;
             align-items: center;
             position: relative;
             flex-shrink: 0;
+            min-height: 70px;
         }
 
         .header::after {
@@ -307,34 +308,86 @@
             pointer-events: none;
         }
 
-        .header-emblem { z-index:2; text-align:center; }
-        .header-center { text-align:center; z-index:1; }
+        /* ===== ПОГОДА — ЛІВО ===== */
+        .header-weather {
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
 
-        .header-center h1 {
+        .weather-title {
+            font-size: 8px;
+            color: var(--text-dim);
+            letter-spacing: 3px;
+            margin-bottom: 2px;
+        }
+
+        .weather-main {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .weather-temp {
             font-family: 'Rajdhani', sans-serif;
             font-size: 22px;
             font-weight: 700;
-            letter-spacing: 8px;
+            color: var(--blue);
+            text-shadow: 0 0 10px rgba(74,144,217,0.4);
+            line-height: 1;
+        }
+
+        .weather-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .weather-item {
+            font-size: 9px;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .weather-item span {
+            color: var(--text);
+        }
+
+        /* ===== ЦЕНТР ===== */
+        .header-center {
+            text-align: center;
+            z-index: 1;
+        }
+
+        .header-center h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 6px;
             color: var(--accent);
             text-shadow: 0 0 20px rgba(200,168,75,0.5);
             line-height: 1.2;
         }
 
         .header-center .sector {
-            font-size: 10px;
+            font-size: 9px;
             color: var(--text-dim);
-            letter-spacing: 6px;
+            letter-spacing: 5px;
             margin-top: 1px;
-            font-family: 'Share Tech Mono', monospace;
         }
 
         .war-day-header {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             background: rgba(139,0,0,0.32);
             border: 1px solid rgba(255,68,68,0.4);
-            padding: 2px 10px;
+            padding: 2px 8px;
             margin-top: 3px;
         }
 
@@ -346,7 +399,7 @@
 
         .war-day-value {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 17px;
+            font-size: 16px;
             font-weight: 700;
             color: #ff4444;
             text-shadow: 0 0 10px rgba(255,68,68,0.6);
@@ -355,9 +408,137 @@
 
         .war-day-sub { font-size: 8px; color: #ff8888; }
 
-        .header-right {
-            text-align: right;
+        /* ===== ТРИВОГА — ПРАВО ===== */
+        .header-alert {
             z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 3px;
+        }
+
+        .alert-title {
+            font-size: 8px;
+            color: var(--text-dim);
+            letter-spacing: 3px;
+        }
+
+        .alert-main {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .alert-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .alert-dot.green {
+            background: var(--green-bright);
+            box-shadow: 0 0 10px rgba(74,140,63,0.8);
+        }
+
+        .alert-dot.yellow {
+            background: #ffcc00;
+            box-shadow: 0 0 12px rgba(255,204,0,0.9);
+            animation: dotPulse 1s ease-in-out infinite;
+        }
+
+        .alert-dot.red {
+            background: #ff2222;
+            box-shadow: 0 0 16px rgba(255,34,34,1);
+            animation: dotPulse 0.5s ease-in-out infinite;
+        }
+
+        .alert-dot.unknown {
+            background: #444;
+        }
+
+        @keyframes dotPulse {
+            0%,100% { transform:scale(1); opacity:1; }
+            50%      { transform:scale(1.4); opacity:0.7; }
+        }
+
+        .alert-city-name {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            transition: color 0.3s;
+        }
+
+        .alert-city-name.green  { color: var(--green-bright); }
+        .alert-city-name.yellow { color: #ffcc00; }
+        .alert-city-name.red    { color: #ff4444; }
+        .alert-city-name.unknown { color: var(--text-dim); }
+
+        .alert-status-text {
+            font-size: 9px;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .alert-status-text.green  { color: rgba(74,140,63,0.9); }
+        .alert-status-text.yellow { color: rgba(255,204,0,0.9); }
+        .alert-status-text.red    { color: rgba(255,68,68,1); }
+        .alert-status-text.unknown { color: var(--text-dim); }
+
+        .alert-bottom {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .alert-time {
+            font-size: 8px;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+        }
+
+        /* Кнопка звуку */
+        .sound-btn {
+            background: transparent;
+            border: 1px solid rgba(58,58,53,0.6);
+            color: var(--text-dim);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 9px;
+            padding: 1px 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 1px;
+        }
+
+        .sound-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .sound-btn.active {
+            border-color: var(--green-bright);
+            color: var(--green-bright);
+        }
+
+        /* Хедер при тривозі — підсвітка */
+        .header.header-alert-red {
+            border-bottom-color: #ff4444;
+            animation: headerRedPulse 1s ease-in-out infinite;
+        }
+
+        .header.header-alert-yellow {
+            border-bottom-color: #ffcc00;
+        }
+
+        @keyframes headerRedPulse {
+            0%,100% { border-bottom-color: #ff4444; }
+            50%      { border-bottom-color: #ff8888; }
+        }
+
+        /* Права частина хедера */
+        .header-right-controls {
             display: flex;
             flex-direction: column;
             align-items: flex-end;
@@ -576,7 +757,6 @@
             border-color: var(--hornet-color);
             color: var(--hornet-color);
             background: rgba(200,168,75,0.1);
-            box-shadow: 0 0 10px rgba(200,168,75,0.2);
         }
 
         .fbtn.btn-hornet.active {
@@ -585,7 +765,6 @@
             color: var(--hornet-color);
             box-shadow:
                 0 0 14px rgba(200,168,75,0.35),
-                0 0 28px rgba(200,168,75,0.12),
                 inset 0 0 10px rgba(200,168,75,0.08);
         }
 
@@ -598,7 +777,6 @@
             border-color: var(--strila-color);
             color: var(--strila-color);
             background: rgba(74,144,217,0.1);
-            box-shadow: 0 0 10px rgba(74,144,217,0.2);
         }
 
         .fbtn.btn-strila.active {
@@ -607,7 +785,6 @@
             color: var(--strila-color);
             box-shadow:
                 0 0 14px rgba(74,144,217,0.35),
-                0 0 28px rgba(74,144,217,0.12),
                 inset 0 0 10px rgba(74,144,217,0.08);
         }
 
@@ -1181,11 +1358,29 @@
 <!-- CLASSIF BAR -->
 <div class="classif-bar">ОБМЕЖЕНИЙ ДОСТУП</div>
 
-<!-- HEADER -->
-<div class="header">
-    <div class="header-emblem">
-        <span class="emblem-symbol-sm">⚔</span>
+<!-- HEADER — 3 колонки: ПОГОДА | FOXTROT | ТРИВОГА -->
+<div class="header" id="mainHeader">
+
+    <!-- ЛІВО: ПОГОДА КИЇВ -->
+    <div class="header-weather">
+        <div class="weather-title">🌤 КИЇВ</div>
+        <div class="weather-main">
+            <div class="weather-temp" id="weatherTemp">—°</div>
+            <div class="weather-details">
+                <div class="weather-item">
+                    💨 <span id="weatherWind">—</span> м/с
+                </div>
+                <div class="weather-item">
+                    ☁️ <span id="weatherCloud">—</span>%
+                </div>
+                <div class="weather-item">
+                    👁️ <span id="weatherVis">—</span> км
+                </div>
+            </div>
+        </div>
     </div>
+
+    <!-- ЦЕНТР: FOXTROT -->
     <div class="header-center">
         <h1>FOXTROT</h1>
         <div class="sector">SECTOR-H</div>
@@ -1197,14 +1392,33 @@
                   id="warDayDate"></span>
         </div>
     </div>
-    <div class="header-right">
-        <div class="status-badge">● АКТИВНА</div>
-        <div class="datetime" id="clock"></div>
-        <div class="datetime" id="lastSync">СИНХ: —</div>
-        <button class="logout-btn" onclick="doLogout()">
-            ✕ ВИЙТИ
-        </button>
+
+    <!-- ПРАВО: ТРИВОГА КИЇВ -->
+    <div class="header-alert">
+        <div class="alert-title">🚨 ТРИВОГА · КИЇВ</div>
+        <div class="alert-main">
+            <div class="alert-dot unknown"
+                 id="alertDot"></div>
+            <div>
+                <div class="alert-city-name unknown"
+                     id="alertCityName">КИЇВ</div>
+                <div class="alert-status-text unknown"
+                     id="alertStatusText">
+                    ЗАВАНТАЖЕННЯ...
+                </div>
+            </div>
+        </div>
+        <div class="alert-bottom">
+            <div class="alert-time"
+                 id="alertTime"></div>
+            <button class="sound-btn"
+                id="soundBtn"
+                onclick="toggleSound()">
+                🔊 ЗВУК
+            </button>
+        </div>
     </div>
+
 </div>
 
 <!-- DASHBOARD -->
@@ -1433,19 +1647,25 @@ async function sha256(message) {
 }
 
 /* ============================================================
-   КОНФІГ — Apps Script URL версія 5
+   КОНФІГ
 ============================================================ */
 const CONFIG = {
-
-    /* ✅ Apps Script URL версія 5 — виправлено дати */
     SHEET_CSV_URL: 'https://script.google.com/macros/s/AKfycbzFt4DqXJ0v9qvAaPxSSLpVKqeViQ41s-L_4IjXKnpscLyyiZmfshq_J2op3uAFtf0bBw/exec',
-
-    /* ✅ Секретний ключ */
     SECRET_KEY: 'Xk9mP2vL8nQ5rT3w',
-
     REFRESH_INTERVAL: 30,
 
-    /* ✅ Хешовані паролі SHA-256 */
+    /* Погода Київ */
+    WEATHER_URL: 'https://api.open-meteo.com/v1/forecast?latitude=50.4501&longitude=30.5234&current=temperature_2m,wind_speed_10m,cloudcover,visibility&wind_speed_unit=ms',
+
+    /* Тривога API */
+    ALERT_URL: 'https://vadimklimenko.com/map/statuses.json',
+
+    /* Оновлення тривоги (секунди) */
+    ALERT_INTERVAL: 30,
+
+    /* Оновлення погоди (секунди) */
+    WEATHER_INTERVAL: 300,
+
     USERS: {
         'FOXTROT':  '0ce255cbb727d0e06ff6eb3e6c5716cb05f77fa44224d5400a149a85eb0aac93',
         'КЕШ':      'eae74e9da1e7024093cd15846ce227b5a556088d992aa11b523e814085368a1f',
@@ -1464,13 +1684,243 @@ const CONFIG = {
 /* ============================================================
    СТАН
 ============================================================ */
-let allData      = [];
-let currentDate  = 'all';
-let currentUnit  = 'all';
-let charts       = {};
-let refreshTimer = null;
-let countdown    = CONFIG.REFRESH_INTERVAL;
-let loginAttempts = 0;
+let allData        = [];
+let currentDate    = 'all';
+let currentUnit    = 'all';
+let charts         = {};
+let refreshTimer   = null;
+let alertTimer     = null;
+let weatherTimer   = null;
+let countdown      = CONFIG.REFRESH_INTERVAL;
+let loginAttempts  = 0;
+let soundEnabled   = true;
+let lastAlertLevel = null;
+let audioCtx       = null;
+
+/* ============================================================
+   АУДІО — Web Audio API (без файлів!)
+============================================================ */
+function initAudio() {
+    if (!audioCtx) {
+        audioCtx = new (window.AudioContext ||
+            window.webkitAudioContext)();
+    }
+}
+
+function playSound(type) {
+    if (!soundEnabled) return;
+    try {
+        initAudio();
+        const ctx = audioCtx;
+
+        if (type === 'alert_red') {
+            /* Сирена тривоги */
+            [0, 0.3, 0.6].forEach(delay => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.frequency.setValueAtTime(
+                    440, ctx.currentTime + delay);
+                osc.frequency.linearRampToValueAtTime(
+                    880, ctx.currentTime + delay + 0.2);
+                gain.gain.setValueAtTime(
+                    0.3, ctx.currentTime + delay);
+                gain.gain.linearRampToValueAtTime(
+                    0, ctx.currentTime + delay + 0.25);
+                osc.start(ctx.currentTime + delay);
+                osc.stop(ctx.currentTime + delay + 0.25);
+            });
+
+        } else if (type === 'alert_yellow') {
+            /* Попередження */
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.frequency.value = 660;
+            gain.gain.setValueAtTime(0.2, ctx.currentTime);
+            gain.gain.linearRampToValueAtTime(
+                0, ctx.currentTime + 0.3);
+            osc.start(ctx.currentTime);
+            osc.stop(ctx.currentTime + 0.3);
+
+        } else if (type === 'alert_clear') {
+            /* Відбій */
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.frequency.setValueAtTime(
+                880, ctx.currentTime);
+            osc.frequency.linearRampToValueAtTime(
+                440, ctx.currentTime + 0.4);
+            gain.gain.setValueAtTime(0.15, ctx.currentTime);
+            gain.gain.linearRampToValueAtTime(
+                0, ctx.currentTime + 0.4);
+            osc.start(ctx.currentTime);
+            osc.stop(ctx.currentTime + 0.4);
+        }
+    } catch(e) {
+        console.log('Audio error:', e);
+    }
+}
+
+function toggleSound() {
+    soundEnabled = !soundEnabled;
+    const btn = document.getElementById('soundBtn');
+    if (btn) {
+        btn.textContent = soundEnabled
+            ? '🔊 ЗВУК' : '🔇 ТИХО';
+        btn.classList.toggle('active', soundEnabled);
+    }
+}
+
+/* ============================================================
+   ТРИВОГА КИЇВ
+============================================================ */
+async function loadAlert() {
+    try {
+        const response = await fetch(
+            CONFIG.ALERT_URL + '?t=' + Date.now(),
+            { cache: 'no-store' }
+        );
+
+        if (!response.ok) throw new Error('Alert API error');
+
+        const json = await response.json();
+        const kyiv = json.states['м. Київ'];
+
+        if (!kyiv) throw new Error('Київ не знайдено');
+
+        /* Визначаємо рівень */
+        let level = 'green';
+        let statusText = 'БЕЗ ТРИВОГИ';
+
+        if (kyiv.enabled) {
+            const al = kyiv.alert_level;
+            if (al === 'red') {
+                level = 'red';
+                statusText = '🚨 ТРИВОГА!';
+            } else if (al === 'yellow') {
+                level = 'yellow';
+                statusText = '⚠️ ПОПЕРЕДЖЕННЯ';
+            } else {
+                level = 'red';
+                statusText = '🚨 ТРИВОГА!';
+            }
+        }
+
+        /* Звук при зміні */
+        if (lastAlertLevel !== null &&
+            lastAlertLevel !== level) {
+            if (level === 'red') {
+                playSound('alert_red');
+            } else if (level === 'yellow') {
+                playSound('alert_yellow');
+            } else if (level === 'green') {
+                playSound('alert_clear');
+            }
+        }
+
+        lastAlertLevel = level;
+        updateAlertUI(level, statusText);
+
+    } catch(e) {
+        updateAlertUI('unknown', 'НЕМАЄ ЗВ\'ЯЗКУ');
+        console.error('Alert error:', e);
+    }
+}
+
+function updateAlertUI(level, statusText) {
+    const dot    = document.getElementById('alertDot');
+    const name   = document.getElementById('alertCityName');
+    const status = document.getElementById('alertStatusText');
+    const time   = document.getElementById('alertTime');
+    const header = document.getElementById('mainHeader');
+
+    if (dot) {
+        dot.className = `alert-dot ${level}`;
+    }
+
+    if (name) {
+        name.className = `alert-city-name ${level}`;
+    }
+
+    if (status) {
+        status.className = `alert-status-text ${level}`;
+        status.textContent = statusText;
+    }
+
+    if (time) {
+        const t = new Date().toLocaleTimeString('uk-UA', {
+            hour:'2-digit', minute:'2-digit'
+        });
+        time.textContent = `оновл: ${t}`;
+    }
+
+    /* Підсвітка хедера */
+    if (header) {
+        header.classList.remove(
+            'header-alert-red',
+            'header-alert-yellow'
+        );
+        if (level === 'red') {
+            header.classList.add('header-alert-red');
+        } else if (level === 'yellow') {
+            header.classList.add('header-alert-yellow');
+        }
+    }
+}
+
+/* ============================================================
+   ПОГОДА КИЇВ
+============================================================ */
+async function loadWeather() {
+    try {
+        const response = await fetch(
+            CONFIG.WEATHER_URL + '&t=' + Date.now(),
+            { cache: 'no-store' }
+        );
+
+        if (!response.ok) throw new Error('Weather error');
+
+        const json = await response.json();
+        const c    = json.current;
+
+        const temp  = Math.round(c.temperature_2m);
+        const wind  = c.wind_speed_10m.toFixed(1);
+        const cloud = c.cloudcover;
+        const vis   = Math.round(c.visibility / 1000);
+
+        const tempEl  = document.getElementById('weatherTemp');
+        const windEl  = document.getElementById('weatherWind');
+        const cloudEl = document.getElementById('weatherCloud');
+        const visEl   = document.getElementById('weatherVis');
+
+        if (tempEl) {
+            tempEl.textContent = (temp > 0 ? '+' : '') +
+                temp + '°';
+            /* Колір температури */
+            if (temp <= 0) {
+                tempEl.style.color = '#88ccff';
+            } else if (temp >= 25) {
+                tempEl.style.color = '#ffaa44';
+            } else {
+                tempEl.style.color = 'var(--blue)';
+            }
+        }
+
+        if (windEl)  windEl.textContent  = wind;
+        if (cloudEl) cloudEl.textContent = cloud;
+        if (visEl)   visEl.textContent   = vis;
+
+    } catch(e) {
+        console.error('Weather error:', e);
+        const tempEl = document.getElementById('weatherTemp');
+        if (tempEl) tempEl.textContent = '—°';
+    }
+}
 
 /* ============================================================
    ДОБА ВІЙНИ + ГОДИННИК
@@ -1487,15 +1937,6 @@ function updateWarDay() {
 }
 
 function updateClock() {
-    const now = new Date();
-    const el  = document.getElementById('clock');
-    if (el) el.textContent =
-        now.toLocaleDateString('uk-UA') + ' ' +
-        now.toLocaleTimeString('uk-UA', {
-            hour:'2-digit',
-            minute:'2-digit',
-            second:'2-digit'
-        });
     updateWarDay();
 }
 setInterval(updateClock, 1000);
@@ -1540,6 +1981,11 @@ async function doLogin() {
                     .style.display = 'flex';
                 loadData();
                 startAutoRefresh();
+                /* Запускаємо погоду і тривогу */
+                loadWeather();
+                loadAlert();
+                startAlertTimer();
+                startWeatherTimer();
             }, 2000);
         } else {
             loginAttempts++;
@@ -1564,6 +2010,8 @@ async function doLogin() {
 function doLogout() {
     if (!confirm('ВИЙТИ З СИСТЕМИ?')) return;
     stopAutoRefresh();
+    stopAlertTimer();
+    stopWeatherTimer();
     document.getElementById('dashboard')
         .style.display = 'none';
     document.getElementById('loginScreen')
@@ -1576,8 +2024,38 @@ function doLogout() {
 }
 
 /* ============================================================
-   АВТООНОВЛЕННЯ
+   ТАЙМЕРИ
 ============================================================ */
+function startAlertTimer() {
+    stopAlertTimer();
+    alertTimer = setInterval(
+        loadAlert,
+        CONFIG.ALERT_INTERVAL * 1000
+    );
+}
+
+function stopAlertTimer() {
+    if (alertTimer) {
+        clearInterval(alertTimer);
+        alertTimer = null;
+    }
+}
+
+function startWeatherTimer() {
+    stopWeatherTimer();
+    weatherTimer = setInterval(
+        loadWeather,
+        CONFIG.WEATHER_INTERVAL * 1000
+    );
+}
+
+function stopWeatherTimer() {
+    if (weatherTimer) {
+        clearInterval(weatherTimer);
+        weatherTimer = null;
+    }
+}
+
 function startAutoRefresh() {
     countdown = CONFIG.REFRESH_INTERVAL;
     stopAutoRefresh();
@@ -1604,7 +2082,7 @@ function stopAutoRefresh() {
 }
 
 /* ============================================================
-   ЗАВАНТАЖЕННЯ
+   ЗАВАНТАЖЕННЯ ДАНИХ
 ============================================================ */
 async function loadData() {
     try {
@@ -1660,7 +2138,6 @@ async function loadData() {
             err.textContent = `⚠ ПОМИЛКА: ${e.message}`;
             err.style.display = 'block';
         }
-        console.error('loadData:', e);
     }
 }
 
@@ -1871,7 +2348,6 @@ function setSyncStatus(state) {
             minute:'2-digit',
             second:'2-digit'
         });
-        if (last) last.textContent = `СИНХ: ${t}`;
     } else {
         if (dot) dot.className = 'sync-dot red';
         if (status) status.textContent = 'ПОМИЛКА';
