@@ -67,12 +67,21 @@
             z-index: 10000;
         }
 
-        .login-emblem-img {
+        .login-emblem-svg {
             width: 90px;
-            height: 90px;
-            object-fit: contain;
+            height: 108px;
             margin-bottom: 16px;
-            filter: drop-shadow(0 0 16px rgba(200,168,75,0.6));
+            filter: drop-shadow(0 0 16px rgba(200,168,75,0.7));
+            animation: emblemGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes emblemGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 10px rgba(200,168,75,0.5));
+            }
+            50% {
+                filter: drop-shadow(0 0 24px rgba(200,168,75,0.9));
+            }
         }
 
         .login-box {
@@ -198,12 +207,12 @@
 
         .loading-screen.show { display: flex; }
 
-        .loading-emblem {
-            width: 80px; height: 80px;
-            object-fit: contain;
+        .loading-emblem-svg {
+            width: 80px;
+            height: 96px;
             margin-bottom: 20px;
             animation: loadPulse 1s infinite;
-            filter: drop-shadow(0 0 20px rgba(200,168,75,0.7));
+            filter: drop-shadow(0 0 20px rgba(200,168,75,0.8));
         }
 
         @keyframes loadPulse {
@@ -227,7 +236,8 @@
 
         .loading-bar {
             height: 100%;
-            background: linear-gradient(90deg, var(--accent-dim), var(--accent));
+            background: linear-gradient(90deg,
+                var(--accent-dim), var(--accent));
             box-shadow: 0 0 8px var(--accent);
             animation: load 1.8s ease forwards;
         }
@@ -263,13 +273,14 @@
                 rgba(8,8,6,0.97) 0%,
                 rgba(12,12,10,0.95) 100%);
             border-bottom: 2px solid var(--accent);
-            padding: 12px 30px 12px 80px;
+            padding: 10px 30px 10px 84px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             position: relative;
             overflow: hidden;
             backdrop-filter: blur(8px);
+            min-height: 70px;
         }
 
         .header::after {
@@ -278,37 +289,34 @@
             top: 0; left: 0;
             width: 100%; height: 100%;
             background-image:
-                linear-gradient(rgba(200,168,75,0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(200,168,75,0.03) 1px, transparent 1px);
+                linear-gradient(rgba(200,168,75,0.03) 1px,
+                    transparent 1px),
+                linear-gradient(90deg,
+                    rgba(200,168,75,0.03) 1px, transparent 1px);
             background-size: 20px 20px;
             pointer-events: none;
         }
 
+        /* Емблема SVG в хедері */
         .header-emblem {
             position: absolute;
             top: 50%;
             left: 14px;
             transform: translateY(-50%);
             z-index: 2;
-            width: 56px;
-            height: 56px;
+            width: 54px;
+            height: 65px;
         }
 
-        .header-emblem img {
+        .header-emblem svg {
             width: 100%;
             height: 100%;
-            object-fit: contain;
-            background: transparent;
-            filter:
-                drop-shadow(0 0 6px rgba(200,168,75,0.4))
-                brightness(1.1);
+            filter: drop-shadow(0 0 6px rgba(200,168,75,0.4));
             transition: filter 0.2s;
         }
 
-        .header-emblem img:hover {
-            filter:
-                drop-shadow(0 0 14px rgba(200,168,75,0.7))
-                brightness(1.2);
+        .header-emblem:hover svg {
+            filter: drop-shadow(0 0 14px rgba(200,168,75,0.8));
         }
 
         .header-center {
@@ -533,8 +541,6 @@
             align-items: center;
             gap: 10px;
         }
-
-        .section-title span { color: var(--accent); font-size: 10px; }
 
         /* ===== CARDS ===== */
         .cards-grid {
@@ -905,11 +911,43 @@
 </head>
 <body>
 
+<!-- SVG ТРИЗУБ — шаблон -->
+<svg style="display:none">
+  <symbol id="tryzub" viewBox="0 0 100 130">
+    <path fill="#c8a84b" d="
+      M50,2
+      C50,2 38,10 36,22
+      C34,34 40,42 40,42
+      C40,42 30,46 26,56
+      C22,66 26,78 34,82
+      C34,82 28,88 27,100
+      L44,100 L44,128 L56,128 L56,100 L73,100
+      C72,88 66,82 66,82
+      C74,78 78,66 74,56
+      C70,46 60,42 60,42
+      C60,42 66,34 64,22
+      C62,10 50,2 50,2Z
+      M50,8
+      C50,8 42,14 41,24
+      C40,34 46,40 46,40
+      L54,40
+      C54,40 60,34 59,24
+      C58,14 50,8 50,8Z
+      M44,46 L56,46
+      C56,46 64,50 66,58
+      C68,66 64,74 58,76
+      L42,76
+      C36,74 32,66 34,58
+      C36,50 44,46 44,46Z
+    "/>
+  </symbol>
+</svg>
+
 <!-- LOGIN -->
 <div class="login-screen" id="loginScreen">
-    <img class="login-emblem-img"
-        src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Coat_of_arms_of_Ukraine.svg/800px-Coat_of_arms_of_Ukraine.svg.png"
-        alt="Тризуб">
+    <svg class="login-emblem-svg" viewBox="0 0 100 130">
+        <use href="#tryzub"/>
+    </svg>
     <div class="login-box">
         <div class="login-title">FOXTROT</div>
         <div class="login-sub">АВТОРИЗАЦІЯ · ОБМЕЖЕНИЙ ДОСТУП</div>
@@ -935,9 +973,9 @@
 
 <!-- LOADING -->
 <div class="loading-screen" id="loadingScreen">
-    <img class="loading-emblem"
-        src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Coat_of_arms_of_Ukraine.svg/800px-Coat_of_arms_of_Ukraine.svg.png"
-        alt="Тризуб">
+    <svg class="loading-emblem-svg" viewBox="0 0 100 130">
+        <use href="#tryzub"/>
+    </svg>
     <div class="loading-text">ЗАВАНТАЖЕННЯ ДАНИХ</div>
     <div class="loading-bar-wrap">
         <div class="loading-bar"></div>
@@ -953,8 +991,9 @@
 <!-- HEADER -->
 <div class="header">
     <div class="header-emblem">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Coat_of_arms_of_Ukraine.svg/800px-Coat_of_arms_of_Ukraine.svg.png"
-            alt="Тризуб">
+        <svg viewBox="0 0 100 130">
+            <use href="#tryzub"/>
+        </svg>
     </div>
     <div class="header-center">
         <h1>БОЙОВИЙ ДАШБОРД · FOXTROT</h1>
@@ -964,7 +1003,9 @@
         <div class="status-badge">● СИСТЕМА АКТИВНА</div>
         <div class="datetime" id="clock"></div>
         <div class="datetime" id="lastSync">СИНХРОНІЗАЦІЯ: —</div>
-        <button class="logout-btn" onclick="doLogout()">✕ ВИЙТИ</button>
+        <button class="logout-btn" onclick="doLogout()">
+            ✕ ВИЙТИ
+        </button>
     </div>
 </div>
 
@@ -990,7 +1031,8 @@
             🔄 АВТООНОВЛЕННЯ КОЖНІ
             <b style="color:var(--accent)">30 СЕК</b>
             · НАСТУПНЕ ЧЕРЕЗ:
-            <b style="color:var(--accent)" id="nextRefresh">30</b> СЕК
+            <b style="color:var(--accent)"
+               id="nextRefresh">30</b> СЕК
         </span>
         <div style="display:flex;align-items:center;gap:10px;">
             <span>ПРОГРЕС:</span>
@@ -1041,7 +1083,9 @@
         <div class="stat-card card-war">
             <div class="card-label">ДОБА ВІЙНИ</div>
             <div class="card-value" id="statWarDay">—</div>
-            <div class="card-sub" id="statWarDate">З 24.02.2022</div>
+            <div class="card-sub" id="statWarDate">
+                З 24.02.2022
+            </div>
         </div>
         <div class="stat-card">
             <div class="card-label">БОЙОВИХ ВИЛЬОТІВ</div>
@@ -1155,11 +1199,11 @@ let loginAttempts = 0;
 function updateWarDay() {
     const now  = new Date();
     const diff = now - CONFIG.WAR_START;
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24)) + 1;
+    const days = Math.floor(diff / (1000*60*60*24)) + 1;
     const el   = document.getElementById('statWarDay');
     if (el) el.textContent = days;
-    const subEl = document.getElementById('statWarDate');
-    if (subEl) subEl.textContent =
+    const sub  = document.getElementById('statWarDate');
+    if (sub) sub.textContent =
         `З 24.02.2022 · ${now.toLocaleDateString('uk-UA')}`;
 }
 
@@ -1168,7 +1212,9 @@ function updateClock() {
     document.getElementById('clock').textContent =
         now.toLocaleDateString('uk-UA') + ' · ' +
         now.toLocaleTimeString('uk-UA', {
-            hour: '2-digit', minute: '2-digit', second: '2-digit'
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
         });
     updateWarDay();
 }
@@ -1178,7 +1224,8 @@ updateClock();
 function doLogin() {
     const user = document.getElementById('loginUser')
                      .value.trim().toUpperCase();
-    const pass = document.getElementById('loginPass').value.trim();
+    const pass = document.getElementById('loginPass')
+                     .value.trim();
     const errEl = document.getElementById('loginError');
     const attEl = document.getElementById('loginAttempts');
 
@@ -1190,12 +1237,15 @@ function doLogin() {
     if (CONFIG.USERS[user] && CONFIG.USERS[user] === pass) {
         loginAttempts = 0;
         errEl.textContent = '';
-        document.getElementById('loginScreen').style.display = 'none';
-        document.getElementById('loadingScreen').classList.add('show');
+        document.getElementById('loginScreen')
+            .style.display = 'none';
+        document.getElementById('loadingScreen')
+            .classList.add('show');
         setTimeout(() => {
             document.getElementById('loadingScreen')
                 .classList.remove('show');
-            document.getElementById('dashboard').style.display = 'block';
+            document.getElementById('dashboard')
+                .style.display = 'block';
             loadData();
             startAutoRefresh();
         }, 2000);
@@ -1232,8 +1282,10 @@ function startAutoRefresh() {
         countdown--;
         const pct = ((CONFIG.REFRESH_INTERVAL - countdown) /
                       CONFIG.REFRESH_INTERVAL) * 100;
-        document.getElementById('refreshFill').style.width = pct + '%';
-        document.getElementById('nextRefresh').textContent = countdown;
+        document.getElementById('refreshFill')
+            .style.width = pct + '%';
+        document.getElementById('nextRefresh')
+            .textContent = countdown;
         if (countdown <= 0) {
             countdown = CONFIG.REFRESH_INTERVAL;
             loadData();
@@ -1242,7 +1294,10 @@ function startAutoRefresh() {
 }
 
 function stopAutoRefresh() {
-    if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; }
+    if (refreshTimer) {
+        clearInterval(refreshTimer);
+        refreshTimer = null;
+    }
 }
 
 async function loadData() {
@@ -1250,17 +1305,20 @@ async function loadData() {
         setSyncStatus('loading');
         const url = CONFIG.SHEET_CSV_URL + '&t=' + Date.now();
         const response = await fetch(url);
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        if (!response.ok)
+            throw new Error(`HTTP ${response.status}`);
         const text = await response.text();
         const data = parseCSV(text);
-        if (data.length === 0) throw new Error('ТАБЛИЦЯ ПОРОЖНЯ');
+        if (data.length === 0)
+            throw new Error('ТАБЛИЦЯ ПОРОЖНЯ');
         allData = data;
         hideMessages();
         buildDateFilters(data);
         applyFilters();
         setSyncStatus('ok', data.length);
         countdown = CONFIG.REFRESH_INTERVAL;
-        document.getElementById('refreshFill').style.width = '0%';
+        document.getElementById('refreshFill')
+            .style.width = '0%';
     } catch (err) {
         setSyncStatus('error');
         showError('ПОМИЛКА: ' + err.message);
@@ -1332,7 +1390,8 @@ function setDateFilter(value) {
     currentDate = value;
     document.querySelectorAll('[id^="filter-date-"]')
         .forEach(b => b.classList.remove('active'));
-    const btn = document.getElementById(`filter-date-${value}`);
+    const btn = document.getElementById(
+        `filter-date-${value}`);
     if (btn) btn.classList.add('active');
     applyFilters();
 }
@@ -1341,7 +1400,8 @@ function setCrewFilter(value) {
     currentCrew = value;
     document.querySelectorAll('[id^="filter-crew-"]')
         .forEach(b => b.classList.remove('active'));
-    const btn = document.getElementById(`filter-crew-${value}`);
+    const btn = document.getElementById(
+        `filter-crew-${value}`);
     if (btn) btn.classList.add('active');
     applyFilters();
 }
@@ -1349,13 +1409,17 @@ function setCrewFilter(value) {
 function applyFilters() {
     let filtered = allData;
     if (currentDate !== 'all')
-        filtered = filtered.filter(r => r.date === currentDate);
+        filtered = filtered.filter(
+            r => r.date === currentDate);
     if (currentCrew !== 'all')
-        filtered = filtered.filter(r => r.ekipazh === currentCrew);
+        filtered = filtered.filter(
+            r => r.ekipazh === currentCrew);
 
     const parts = [];
-    if (currentDate !== 'all') parts.push(`ДАТА: ${currentDate}`);
-    if (currentCrew !== 'all') parts.push(`ЕКІПАЖ: ${currentCrew}`);
+    if (currentDate !== 'all')
+        parts.push(`ДАТА: ${currentDate}`);
+    if (currentCrew !== 'all')
+        parts.push(`ЕКІПАЖ: ${currentCrew}`);
 
     document.getElementById('filterInfo').textContent =
         parts.length > 0
@@ -1380,7 +1444,9 @@ function setSyncStatus(state, count) {
         status.textContent = 'СИНХРОНІЗОВАНО · Google Sheets';
         rowCnt.textContent = `ВСЬОГО ЗАПИСІВ: ${count}`;
         const t = new Date().toLocaleTimeString('uk-UA', {
-            hour: '2-digit', minute: '2-digit', second: '2-digit'
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
         });
         last.textContent = `СИНХРОНІЗАЦІЯ: ${t}`;
     } else if (state === 'error') {
@@ -1417,8 +1483,10 @@ function updateDashboard(data) {
     const pozytsiyi = [...new Set(
         data.map(r => r.pozytsia).filter(Boolean)
     )];
-    const kesh   = data.filter(r => r.ekipazh === 'КЕШ').length;
-    const rakfor = data.filter(r => r.ekipazh === 'РАКФОР').length;
+    const kesh   = data.filter(
+        r => r.ekipazh === 'КЕШ').length;
+    const rakfor = data.filter(
+        r => r.ekipazh === 'РАКФОР').length;
     const efekt  = total > 0
         ? Math.round((urazhennya / total) * 100) : 0;
 
@@ -1464,37 +1532,37 @@ function renderTable(data) {
         return;
     }
     const sorted = [...data].sort((a, b) => {
-        const pa = (a.date || '').split('.').reverse().join('');
-        const pb = (b.date || '').split('.').reverse().join('');
+        const pa = (a.date||'').split('.').reverse().join('');
+        const pb = (b.date||'').split('.').reverse().join('');
         return pb.localeCompare(pa);
     });
     tbody.innerHTML = sorted.map((row, i) => `
         <tr>
             <td style="color:var(--text-dim);font-size:10px;">
-                ${String(i + 1).padStart(2, '0')}
+                ${String(i+1).padStart(2,'0')}
             </td>
-            <td>${row.date || '—'}</td>
+            <td>${row.date||'—'}</td>
             <td style="color:var(--accent);font-weight:bold;">
-                ${row.pozytsia || '—'}
+                ${row.pozytsia||'—'}
             </td>
-            <td>${row.tsil || '—'}</td>
+            <td>${row.tsil||'—'}</td>
             <td style="color:var(--text-dim);font-size:11px;">
-                ${row.rezultat || '—'}
+                ${row.rezultat||'—'}
             </td>
             <td>
                 <span class="status-pill
                     ${getStatusClass(row.status)}">
-                    ${row.status || '—'}
+                    ${row.status||'—'}
                 </span>
             </td>
             <td>
                 <span class="type-badge">
-                    ${row.typ_tsili || '—'}
+                    ${row.typ_tsili||'—'}
                 </span>
             </td>
-            <td style="color:${row.ekipazh === 'КЕШ'
-                ? '#6496c8' : '#6ab04c'};">
-                ${row.ekipazh || '—'}
+            <td style="color:${row.ekipazh==='КЕШ'
+                ?'#6496c8':'#6ab04c'};">
+                ${row.ekipazh||'—'}
             </td>
         </tr>
     `).join('');
@@ -1527,7 +1595,8 @@ function renderTargetsChart(data) {
     const counts = {};
     data.forEach(r => {
         if (r.typ_tsili && r.typ_tsili.trim())
-            counts[r.typ_tsili] = (counts[r.typ_tsili] || 0) + 1;
+            counts[r.typ_tsili] =
+                (counts[r.typ_tsili]||0) + 1;
     });
     if (charts.targets) charts.targets.destroy();
     charts.targets = new Chart(
@@ -1548,12 +1617,12 @@ function renderTargetsChart(data) {
             scales: {
                 y: {
                     beginAtZero: true,
-                    ticks: { stepSize: 1, font: { size: 10 } },
-                    grid: { color: 'rgba(58,58,53,0.5)' }
+                    ticks: { stepSize:1, font:{size:10} },
+                    grid: { color:'rgba(58,58,53,0.5)' }
                 },
                 x: {
-                    ticks: { font: { size: 10 } },
-                    grid: { color: 'rgba(58,58,53,0.3)' }
+                    ticks: { font:{size:10} },
+                    grid: { color:'rgba(58,58,53,0.3)' }
                 }
             }
         }
@@ -1564,7 +1633,7 @@ function renderResultsChart(data) {
     const counts = {};
     data.forEach(r => {
         if (r.status)
-            counts[r.status] = (counts[r.status] || 0) + 1;
+            counts[r.status] = (counts[r.status]||0) + 1;
     });
     if (charts.results) charts.results.destroy();
     charts.results = new Chart(
@@ -1586,7 +1655,7 @@ function renderResultsChart(data) {
                     position: 'bottom',
                     labels: {
                         color: '#6b6b5a',
-                        font: { size: 10 },
+                        font: { size:10 },
                         padding: 10,
                         boxWidth: 12,
                     }
@@ -1600,10 +1669,10 @@ function renderPositionsChart(data) {
     const vyloty = {}, urazhennya = {};
     data.forEach(r => {
         if (!r.pozytsia) return;
-        vyloty[r.pozytsia] = (vyloty[r.pozytsia] || 0) + 1;
-        if ((r.rezultat || '').toLowerCase().includes('уражено'))
+        vyloty[r.pozytsia] = (vyloty[r.pozytsia]||0) + 1;
+        if ((r.rezultat||'').toLowerCase().includes('уражено'))
             urazhennya[r.pozytsia] =
-                (urazhennya[r.pozytsia] || 0) + 1;
+                (urazhennya[r.pozytsia]||0) + 1;
     });
     const labels = Object.keys(vyloty);
     if (charts.positions) charts.positions.destroy();
@@ -1615,14 +1684,14 @@ function renderPositionsChart(data) {
             datasets: [
                 {
                     label: 'ВИЛЬОТИ',
-                    data: labels.map(l => vyloty[l] || 0),
+                    data: labels.map(l => vyloty[l]||0),
                     backgroundColor: 'rgba(200,168,75,0.5)',
                     borderColor: '#c8a84b',
                     borderWidth: 1,
                 },
                 {
                     label: 'УРАЖЕННЯ',
-                    data: labels.map(l => urazhennya[l] || 0),
+                    data: labels.map(l => urazhennya[l]||0),
                     backgroundColor: 'rgba(106,176,76,0.5)',
                     borderColor: '#6ab04c',
                     borderWidth: 1,
@@ -1635,7 +1704,7 @@ function renderPositionsChart(data) {
                 legend: {
                     labels: {
                         color: '#6b6b5a',
-                        font: { size: 10 },
+                        font: { size:10 },
                         boxWidth: 12,
                     }
                 }
@@ -1643,12 +1712,12 @@ function renderPositionsChart(data) {
             scales: {
                 y: {
                     beginAtZero: true,
-                    ticks: { stepSize: 1, font: { size: 10 } },
-                    grid: { color: 'rgba(58,58,53,0.5)' }
+                    ticks: { stepSize:1, font:{size:10} },
+                    grid: { color:'rgba(58,58,53,0.5)' }
                 },
                 x: {
-                    ticks: { font: { size: 10 } },
-                    grid: { color: 'rgba(58,58,53,0.3)' }
+                    ticks: { font:{size:10} },
+                    grid: { color:'rgba(58,58,53,0.3)' }
                 }
             }
         }
