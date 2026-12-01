@@ -168,9 +168,7 @@
             letter-spacing: 2px;
         }
 
-        .login-field input:focus {
-            border-color: var(--accent);
-        }
+        .login-field input:focus { border-color: var(--accent); }
 
         .login-btn {
             width: 100%;
@@ -265,17 +263,21 @@
             margin-top: 12px;
         }
 
-        /* ===== CLASSIF BAR ===== */
+        /* ===== CLASSIF BAR — по центру ===== */
         .classif-bar {
-            background: rgba(100,100,100,0.5);
+            background: rgba(80,80,80,0.45);
             backdrop-filter: var(--panel-blur);
-            color: rgba(200,200,200,0.8);
+            color: rgba(180,180,180,0.7);
             text-align: center;
-            padding: 3px;
+            padding: 4px 0;
             font-size: 9px;
-            letter-spacing: 6px;
+            letter-spacing: 8px;
             flex-shrink: 0;
-            border-bottom: 1px solid rgba(100,100,100,0.3);
+            border-bottom: 1px solid rgba(100,100,100,0.25);
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         /* ===== HEADER ===== */
@@ -318,7 +320,6 @@
             line-height: 1.2;
         }
 
-        /* SECTOR-H підпис */
         .header-center .sector {
             font-size: 10px;
             color: var(--text-dim);
@@ -352,10 +353,7 @@
             line-height: 1;
         }
 
-        .war-day-sub {
-            font-size: 8px;
-            color: #ff8888;
-        }
+        .war-day-sub { font-size: 8px; color: #ff8888; }
 
         .header-right {
             text-align: right;
@@ -376,11 +374,7 @@
             letter-spacing: 2px;
         }
 
-        .datetime {
-            font-size: 10px;
-            color: var(--text-dim);
-            letter-spacing: 1px;
-        }
+        .datetime { font-size: 10px; color: var(--text-dim); }
 
         .logout-btn {
             background: rgba(204,51,51,0.1);
@@ -617,33 +611,6 @@
                 inset 0 0 10px rgba(74,144,217,0.08);
         }
 
-        .fbtn.btn-kesh.active {
-            background: rgba(200,168,75,0.14);
-            border-color: #d4a84b;
-            color: #d4a84b;
-            box-shadow:
-                0 0 12px rgba(200,168,75,0.3),
-                inset 0 0 8px rgba(200,168,75,0.06);
-        }
-
-        .fbtn.btn-rakfor.active {
-            background: rgba(106,176,76,0.14);
-            border-color: var(--green-bright);
-            color: var(--green-bright);
-            box-shadow:
-                0 0 12px rgba(106,176,76,0.3),
-                inset 0 0 8px rgba(106,176,76,0.06);
-        }
-
-        .fbtn.btn-sokil.active {
-            background: rgba(74,144,217,0.14);
-            border-color: var(--blue);
-            color: var(--blue);
-            box-shadow:
-                0 0 12px rgba(74,144,217,0.3),
-                inset 0 0 8px rgba(74,144,217,0.06);
-        }
-
         .filter-active-info {
             margin-left: auto;
             display: flex;
@@ -683,12 +650,6 @@
             background: rgba(74,144,217,0.12);
             border: 1px solid rgba(74,144,217,0.4);
             color: var(--strila-color);
-        }
-
-        .filter-tag.tag-crew {
-            background: rgba(106,176,76,0.12);
-            border: 1px solid rgba(106,176,76,0.4);
-            color: var(--green-bright);
         }
 
         .filter-tag .tag-close {
@@ -787,27 +748,22 @@
 
         .section-name {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
-            letter-spacing: 4px;
+            letter-spacing: 5px;
         }
 
         .section-name.hornet { color: var(--hornet-color); }
         .section-name.strila { color: var(--strila-color); }
 
-        .section-sub {
-            font-size: 8px;
-            color: var(--text-dim);
-            letter-spacing: 2px;
-            margin-left: auto;
-        }
-
         .mini-cards { display: grid; gap: 4px; }
 
+        /* HORNET — 4 картки (без позицій) */
         .mini-cards.hornet-cards {
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(4, 1fr);
         }
 
+        /* STRILA — 4 картки */
         .mini-cards.strila-cards {
             grid-template-columns: repeat(4, 1fr);
         }
@@ -883,7 +839,7 @@
 
         .mc-value {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 24px;
+            font-size: 26px;
             font-weight: 700;
             line-height: 1;
         }
@@ -970,10 +926,7 @@
             color: var(--accent-dim);
         }
 
-        .panel canvas {
-            flex: 1;
-            min-height: 0 !important;
-        }
+        .panel canvas { flex: 1; min-height: 0 !important; }
 
         /* ===== TABLE ===== */
         .table-panel {
@@ -1201,15 +1154,13 @@
             <label>ПОЗИВНИЙ / ЛОГІН</label>
             <input type="text" id="loginUser"
                 placeholder="введіть позивний"
-                autocomplete="off"
-                spellcheck="false">
+                autocomplete="off" spellcheck="false">
         </div>
         <div class="login-field">
             <label>ПАРОЛЬ ДОСТУПУ</label>
             <input type="password" id="loginPass"
                 placeholder="••••••••"
-                onkeydown="if(event.key==='Enter')
-                    doLogin()">
+                onkeydown="if(event.key==='Enter') doLogin()">
         </div>
         <button class="login-btn" onclick="doLogin()">
             ▶ УВІЙТИ В СИСТЕМУ
@@ -1229,18 +1180,14 @@
     <div class="loading-sub">ПІДКЛЮЧЕННЯ...</div>
 </div>
 
-<!-- CLASSIF BAR — нейтральний -->
-<div class="classif-bar">
-    ОБМЕЖЕНИЙ ДОСТУП
-</div>
+<!-- CLASSIF BAR — по центру -->
+<div class="classif-bar">ОБМЕЖЕНИЙ ДОСТУП</div>
 
 <!-- HEADER -->
 <div class="header">
     <div class="header-emblem">
         <span class="emblem-symbol-sm">⚔</span>
     </div>
-
-    <!-- Центр — FOXTROT · SECTOR-H -->
     <div class="header-center">
         <h1>FOXTROT</h1>
         <div class="sector">SECTOR-H</div>
@@ -1252,7 +1199,6 @@
                   id="warDayDate"></span>
         </div>
     </div>
-
     <div class="header-right">
         <div class="status-badge">● АКТИВНА</div>
         <div class="datetime" id="clock"></div>
@@ -1294,8 +1240,9 @@
         </div>
     </div>
 
-    <!-- FILTER -->
+    <!-- FILTER — тільки ДАТА + ПІДРОЗДІЛ -->
     <div class="filter-bar">
+        <!-- ДАТА -->
         <div class="filter-group">
             <span class="filter-group-label">📅 ДАТА</span>
             <button class="fbtn active-all"
@@ -1303,13 +1250,13 @@
                 onclick="setDateFilter('all')">ВСІ
             </button>
             <div id="dateFilters"
-                style="display:flex;gap:3px;
-                flex-wrap:wrap;">
+                style="display:flex;gap:3px;flex-wrap:wrap;">
             </div>
         </div>
 
         <div class="filter-sep"></div>
 
+        <!-- ПІДРОЗДІЛ -->
         <div class="filter-group">
             <span class="filter-group-label">
                 🎯 ПІДРОЗДІЛ
@@ -1317,35 +1264,16 @@
             <button class="fbtn btn-hornet"
                 id="filter-unit-hornet"
                 onclick="setUnitFilter('hornet')">
-                🚁 HORNET
+                🚁 УДАРНІ
             </button>
             <button class="fbtn btn-strila"
                 id="filter-unit-strila"
                 onclick="setUnitFilter('strila')">
-                🛡 STRILA
+                🛡 ПЕРЕХОПЛЮВАЧІ
             </button>
         </div>
 
-        <div class="filter-sep"></div>
-
-        <div class="filter-group">
-            <span class="filter-group-label">
-                👤 ЕКІПАЖ
-            </span>
-            <button class="fbtn btn-kesh"
-                id="filter-crew-КЕШ"
-                onclick="setCrewFilter('КЕШ')">КЕШ
-            </button>
-            <button class="fbtn btn-rakfor"
-                id="filter-crew-РАКФОР"
-                onclick="setCrewFilter('РАКФОР')">РАКФОР
-            </button>
-            <button class="fbtn btn-sokil"
-                id="filter-crew-СОКІЛ"
-                onclick="setCrewFilter('СОКІЛ')">СОКІЛ
-            </button>
-        </div>
-
+        <!-- АКТИВНІ ТЕГИ -->
         <div class="filter-active-info"
              id="filterActiveTags"></div>
     </div>
@@ -1355,15 +1283,12 @@
     <!-- STATS -->
     <div class="stats-block">
 
-        <!-- HORNET -->
+        <!-- УДАРНІ (HORNET) -->
         <div class="section-hornet" id="sectionHornet">
             <div class="section-header hornet">
                 <span class="section-icon">🚁</span>
                 <span class="section-name hornet">
-                    HORNET · УДАРНІ БПЛА
-                </span>
-                <span class="section-sub">
-                    КЕШ · РАКФОР
+                    УДАРНІ
                 </span>
             </div>
             <div class="mini-cards hornet-cards">
@@ -1386,13 +1311,6 @@
                          id="hVtraty">—</div>
                     <div class="mc-sub">БОРТІВ</div>
                 </div>
-                <div class="mini-card h">
-                    <div class="mc-label">ПОЗИЦІЇ</div>
-                    <div class="mc-value"
-                         id="hPozytsiyi">—</div>
-                    <div class="mc-sub"
-                         id="hPozNames">—</div>
-                </div>
                 <div class="mini-card h orange">
                     <div class="mc-label">ЕФЕКТ</div>
                     <div class="mc-value"
@@ -1402,15 +1320,12 @@
             </div>
         </div>
 
-        <!-- STRILA -->
+        <!-- ПЕРЕХОПЛЮВАЧІ (STRILA) -->
         <div class="section-strila" id="sectionStrila">
             <div class="section-header strila">
                 <span class="section-icon">🛡</span>
                 <span class="section-name strila">
-                    STRILA · ППО ПЕРЕХОПЛЕННЯ
-                </span>
-                <span class="section-sub">
-                    СОКІЛ · ППО СТРІЛА
+                    ПЕРЕХОПЛЕННЯ
                 </span>
             </div>
             <div class="mini-cards strila-cards">
@@ -1470,11 +1385,11 @@
                     align-items:center;">
                     <span style="font-size:9px;
                         color:var(--hornet-color);">
-                        ▌ HORNET
+                        ▌ УДАРНІ
                     </span>
                     <span style="font-size:9px;
                         color:var(--strila-color);">
-                        ▌ STRILA
+                        ▌ ПЕРЕХОПЛЕННЯ
                     </span>
                     <span class="table-count"
                           id="tableCount"></span>
@@ -1537,8 +1452,6 @@ async function sha256(message) {
 const CONFIG = {
     SHEET_CSV_URL: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRNXBZhboQSasipw8xpKyhHj_n_GJm0i7jX-jlVnWngoi5wR2l58zh2y3O6RluTUwEW76n-sZVkL0p_/pub?gid=0&single=true&output=csv',
     REFRESH_INTERVAL: 30,
-
-    /* Хешовані паролі SHA-256 */
     USERS: {
         'FOXTROT':  '0ce255cbb727d0e06ff6eb3e6c5716cb05f77fa44224d5400a149a85eb0aac93',
         'КЕШ':      'eae74e9da1e7024093cd15846ce227b5a556088d992aa11b523e814085368a1f',
@@ -1547,7 +1460,6 @@ const CONFIG = {
         'КОМАНДИР': '7840c8f22d64d242cff4e3c4f7af1f49762de9ce85f307c232122e7ab52f0f0a',
         'ADMIN':    '6051fc84a7a0d74c225fb18a496b09952da5642e60723ecae543298edd7d82d6',
     },
-
     MAX_ATTEMPTS: 5,
     WAR_START: new Date('2022-02-24T00:00:00'),
     HORNET_CREWS: ['КЕШ', 'РАКФОР'],
@@ -1557,13 +1469,12 @@ const CONFIG = {
 /* ============================================================
    СТАН
 ============================================================ */
-let allData       = [];
-let currentDate   = 'all';
-let currentUnit   = 'all';
-let currentCrew   = 'all';
-let charts        = {};
-let refreshTimer  = null;
-let countdown     = CONFIG.REFRESH_INTERVAL;
+let allData      = [];
+let currentDate  = 'all';
+let currentUnit  = 'all';
+let charts       = {};
+let refreshTimer = null;
+let countdown    = CONFIG.REFRESH_INTERVAL;
 let loginAttempts = 0;
 
 /* ============================================================
@@ -1596,7 +1507,7 @@ setInterval(updateClock, 1000);
 updateClock();
 
 /* ============================================================
-   АВТОРИЗАЦІЯ З ХЕШУВАННЯМ
+   АВТОРИЗАЦІЯ
 ============================================================ */
 async function doLogin() {
     const user = document.getElementById('loginUser')
@@ -1618,7 +1529,6 @@ async function doLogin() {
 
     try {
         const hashPass = await sha256(pass);
-
         if (CONFIG.USERS[user] &&
             CONFIG.USERS[user] === hashPass) {
             loginAttempts = 0;
@@ -1798,7 +1708,6 @@ function buildDateFilters(data) {
         const pb = b.split('.').reverse().join('');
         return pb.localeCompare(pa);
     });
-
     const c = document.getElementById('dateFilters');
     if (c) c.innerHTML = dates.map(d => `
         <button class="fbtn date-btn
@@ -1833,38 +1742,12 @@ function setUnitFilter(v) {
         currentUnit = 'all';
     } else {
         currentUnit = v;
-        currentCrew = 'all';
-        document.querySelectorAll('[id^="filter-crew-"]')
-            .forEach(b => b.classList.remove('active'));
     }
     document.getElementById('filter-unit-hornet')
         .classList.toggle('active', currentUnit==='hornet');
     document.getElementById('filter-unit-strila')
         .classList.toggle('active', currentUnit==='strila');
     updateSectionHighlight();
-    updateFilterTags();
-    applyFilters();
-}
-
-function setCrewFilter(v) {
-    if (currentCrew === v) {
-        currentCrew = 'all';
-    } else {
-        currentCrew = v;
-        currentUnit = 'all';
-        document.getElementById('filter-unit-hornet')
-            .classList.remove('active');
-        document.getElementById('filter-unit-strila')
-            .classList.remove('active');
-        updateSectionHighlight();
-    }
-    document.querySelectorAll('[id^="filter-crew-"]')
-        .forEach(b => b.classList.remove('active'));
-    if (currentCrew !== 'all') {
-        const b = document.getElementById(
-            `filter-crew-${currentCrew}`);
-        if (b) b.classList.add('active');
-    }
     updateFilterTags();
     applyFilters();
 }
@@ -1894,7 +1777,7 @@ function updateFilterTags() {
     if (currentUnit === 'hornet') {
         html += `
             <span class="filter-tag tag-hornet">
-                🚁 HORNET
+                🚁 УДАРНІ
                 <span class="tag-close"
                     onclick="setUnitFilter('hornet')">✕</span>
             </span>`;
@@ -1902,17 +1785,9 @@ function updateFilterTags() {
     if (currentUnit === 'strila') {
         html += `
             <span class="filter-tag tag-strila">
-                🛡 STRILA
+                🛡 ПЕРЕХОПЛЮВАЧІ
                 <span class="tag-close"
                     onclick="setUnitFilter('strila')">✕</span>
-            </span>`;
-    }
-    if (currentCrew !== 'all') {
-        html += `
-            <span class="filter-tag tag-crew">
-                👤 ${currentCrew}
-                <span class="tag-close"
-                    onclick="setCrewFilter('${currentCrew}')">✕</span>
             </span>`;
     }
     if (html) {
@@ -1930,7 +1805,6 @@ function updateFilterTags() {
 function resetAllFilters() {
     currentDate = 'all';
     currentUnit = 'all';
-    currentCrew = 'all';
     document.querySelectorAll('.date-btn')
         .forEach(b => b.classList.remove('active'));
     const allBtn =
@@ -1940,8 +1814,6 @@ function resetAllFilters() {
         .classList.remove('active');
     document.getElementById('filter-unit-strila')
         .classList.remove('active');
-    document.querySelectorAll('[id^="filter-crew-"]')
-        .forEach(b => b.classList.remove('active'));
     updateSectionHighlight();
     updateFilterTags();
     applyFilters();
@@ -1955,8 +1827,6 @@ function applyFilters() {
         f = f.filter(r => isHornet(r));
     else if (currentUnit === 'strila')
         f = f.filter(r => isStrila(r));
-    if (currentCrew !== 'all')
-        f = f.filter(r => r.ekipazh === currentCrew);
 
     const rc = document.getElementById('rowCount');
     if (rc) rc.textContent =
@@ -1979,8 +1849,7 @@ function setSyncStatus(state, count) {
         if (status) status.textContent = 'ЗАВАНТАЖЕННЯ...';
     } else if (state === 'ok') {
         if (dot) dot.className = 'sync-dot';
-        if (status) status.textContent =
-            'СИНХРОНІЗОВАНО';
+        if (status) status.textContent = 'СИНХРОНІЗОВАНО';
         const t = new Date().toLocaleTimeString('uk-UA', {
             hour:'2-digit',
             minute:'2-digit',
@@ -2001,7 +1870,7 @@ function updateDashboard(data) {
     if (currentDate !== 'all')
         base = base.filter(r => r.date === currentDate);
 
-    /* ---- HORNET ---- */
+    /* ---- УДАРНІ (HORNET) ---- */
     const hData   = base.filter(r => isHornet(r));
     const hTotal  = hData.length;
     const hUr     = hData.filter(r =>
@@ -2017,28 +1886,18 @@ function updateDashboard(data) {
     const hRakfor = hData.filter(
         r=>r.ekipazh==='РАКФОР').length;
 
-    /* ✅ Позиції тільки HORNET */
-    const hPoz = [...new Set(
-        hData.map(r=>r.pozytsia).filter(Boolean)
-    )];
-
     animateNumber('hVyloty',     hTotal);
     animateNumber('hUrazhennya', hUr);
     animateNumber('hVtraty',     hVt);
-    animateNumber('hPozytsiyi',  hPoz.length);
 
     const hEfEl = document.getElementById('hEfekt');
     if (hEfEl) hEfEl.textContent = `${hEf}%`;
-
-    const hPnEl = document.getElementById('hPozNames');
-    if (hPnEl) hPnEl.textContent =
-        hPoz.join(' · ') || '—';
 
     const hKvEl = document.getElementById('hVylotyKesh');
     if (hKvEl) hKvEl.textContent =
         `К:${hKesh} Р:${hRakfor}`;
 
-    /* ---- STRILA ---- */
+    /* ---- ПЕРЕХОПЛЕННЯ (STRILA) ---- */
     const sData  = base.filter(r => isStrila(r));
     const sTotal = sData.length;
     const sZbyto = sData.filter(r =>
@@ -2050,7 +1909,6 @@ function updateDashboard(data) {
     const sEf    = sTotal > 0
         ? Math.round((sZbyto/sTotal)*100) : 0;
 
-    /* ✅ Позиції тільки STRILA */
     const sPoz = [...new Set(
         sData.map(r=>r.pozytsia).filter(Boolean)
     )];
@@ -2293,7 +2151,7 @@ function renderPositionsChart(data) {
             labels,
             datasets: [
                 {
-                    label: '🚁 HORNET',
+                    label: '🚁 УДАРНІ',
                     data: labels.map(l=>hornet[l]||0),
                     backgroundColor: 'rgba(200,168,75,0.55)',
                     borderColor: '#c8a84b',
@@ -2307,7 +2165,7 @@ function renderPositionsChart(data) {
                     borderWidth: 1,
                 },
                 {
-                    label: '🛡 STRILA',
+                    label: '🛡 ПЕРЕХОПЛЕННЯ',
                     data: labels.map(l=>strila[l]||0),
                     backgroundColor: 'rgba(74,144,217,0.55)',
                     borderColor: '#4a90d9',
