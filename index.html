@@ -55,9 +55,8 @@
         .login-screen {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.92);
             background-image:
-                linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+                linear-gradient(rgba(0,0,0,0.88), rgba(0,0,0,0.88)),
                 url('https://texsell.com.ua/image/cache/catalog/prod/Tkani/Dlya%20Odyagu/NGU%20Greta/greta%20tkan%20tkanina%20ngu%20nacionalna%20gvrdiya%20ukraini%20gost%20standart%20greta%20texsell%20kupit%20opt%20kyiv%20odesa%20lviv%20viiskovy%20tkaninu%20(7)-700x700.jpg');
             background-size: cover;
             background-position: center;
@@ -69,15 +68,15 @@
         }
 
         .login-emblem-img {
-            width: 80px;
-            height: 80px;
+            width: 90px;
+            height: 90px;
             object-fit: contain;
-            margin-bottom: 12px;
-            filter: drop-shadow(0 0 12px rgba(200,168,75,0.5));
+            margin-bottom: 16px;
+            filter: drop-shadow(0 0 16px rgba(200,168,75,0.6));
         }
 
         .login-box {
-            background: rgba(20,20,16,0.92);
+            background: rgba(14,14,10,0.95);
             border: 1px solid var(--accent-dim);
             padding: 40px;
             width: 380px;
@@ -105,12 +104,12 @@
 
         .login-title {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 20px;
-            letter-spacing: 6px;
+            font-size: 22px;
+            letter-spacing: 8px;
             color: var(--accent);
             text-align: center;
             margin-bottom: 4px;
-            text-shadow: 0 0 20px rgba(200,168,75,0.4);
+            text-shadow: 0 0 20px rgba(200,168,75,0.5);
         }
 
         .login-sub {
@@ -133,7 +132,7 @@
 
         .login-field input {
             width: 100%;
-            background: rgba(10,10,8,0.8);
+            background: rgba(8,8,6,0.9);
             border: 1px solid var(--border);
             color: var(--text);
             font-family: 'Share Tech Mono', monospace;
@@ -189,7 +188,7 @@
         .loading-screen {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.95);
+            background: rgba(0,0,0,0.96);
             display: none;
             flex-direction: column;
             align-items: center;
@@ -200,11 +199,11 @@
         .loading-screen.show { display: flex; }
 
         .loading-emblem {
-            width: 70px; height: 70px;
+            width: 80px; height: 80px;
             object-fit: contain;
             margin-bottom: 20px;
             animation: loadPulse 1s infinite;
-            filter: drop-shadow(0 0 16px rgba(200,168,75,0.6));
+            filter: drop-shadow(0 0 20px rgba(200,168,75,0.7));
         }
 
         @keyframes loadPulse {
@@ -261,10 +260,10 @@
         /* ===== HEADER ===== */
         .header {
             background: linear-gradient(180deg,
-                rgba(10,10,8,0.96) 0%,
-                rgba(15,15,12,0.94) 100%);
+                rgba(8,8,6,0.97) 0%,
+                rgba(12,12,10,0.95) 100%);
             border-bottom: 2px solid var(--accent);
-            padding: 14px 30px;
+            padding: 12px 30px 12px 80px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -285,31 +284,36 @@
             pointer-events: none;
         }
 
-        /* Емблема лівий кут */
+        /* Емблема — лівий кут без фону */
         .header-emblem {
             position: absolute;
-            top: 8px;
-            left: 16px;
+            top: 50%;
+            left: 14px;
+            transform: translateY(-50%);
             z-index: 2;
+            width: 56px;
+            height: 56px;
         }
 
         .header-emblem img {
-            width: 52px;
-            height: 52px;
+            width: 100%;
+            height: 100%;
             object-fit: contain;
-            opacity: 0.85;
-            filter: drop-shadow(0 0 8px rgba(200,168,75,0.3));
-            transition: opacity 0.2s;
+            /* Прибираємо будь-який фон */
+            background: transparent;
+            filter: drop-shadow(0 0 6px rgba(200,168,75,0.25));
+            transition: filter 0.2s;
         }
 
-        .header-emblem img:hover { opacity: 1; }
+        .header-emblem img:hover {
+            filter: drop-shadow(0 0 12px rgba(200,168,75,0.5));
+        }
 
         /* Центр хедера */
         .header-center {
             flex: 1;
             text-align: center;
             z-index: 1;
-            padding: 0 80px;
         }
 
         .header-center h1 {
@@ -378,13 +382,6 @@
             margin: 0 auto;
         }
 
-        /* ===== PANELS ===== */
-        .panel-bg {
-            background: rgba(18,18,14,0.88);
-            backdrop-filter: blur(6px);
-            border: 1px solid var(--border);
-        }
-
         /* ===== SYNC BAR ===== */
         .sync-bar {
             background: rgba(14,14,10,0.9);
@@ -428,10 +425,7 @@
             transition: all 0.2s;
         }
 
-        .sync-btn:hover {
-            background: var(--accent);
-            color: #000;
-        }
+        .sync-btn:hover { background: var(--accent); color: #000; }
 
         /* ===== AUTO REFRESH ===== */
         .auto-refresh-bar {
@@ -544,7 +538,7 @@
         /* ===== CARDS ===== */
         .cards-grid {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(6, 1fr);
             gap: 10px;
             margin-bottom: 16px;
         }
@@ -574,7 +568,8 @@
             width: 0; height: 0;
             border-style: solid;
             border-width: 0 18px 18px 0;
-            border-color: transparent var(--border) transparent transparent;
+            border-color: transparent var(--border)
+                          transparent transparent;
         }
 
         .card-label {
@@ -586,7 +581,7 @@
 
         .card-value {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 44px;
+            font-size: 40px;
             font-weight: 700;
             line-height: 1;
             color: var(--accent);
@@ -598,6 +593,22 @@
             color: var(--text-dim);
             margin-top: 8px;
             letter-spacing: 1px;
+        }
+
+        /* Картка доби — особливий стиль */
+        .card-war {
+            border-top-color: #8b0000;
+            background: rgba(30,8,8,0.88) !important;
+        }
+
+        .card-war .card-value {
+            color: #ff4444;
+            text-shadow: 0 0 20px rgba(255,68,68,0.4);
+            font-size: 34px;
+        }
+
+        .card-war .card-label {
+            color: #ff6666;
         }
 
         .card-red { border-top-color: var(--red); }
@@ -765,10 +776,7 @@
             transition: all 0.15s;
         }
 
-        .mil-table tbody tr {
-            transition: all 0.15s;
-            cursor: default;
-        }
+        .mil-table tbody tr { transition: all 0.15s; cursor: default; }
 
         .mil-table tbody tr:hover td {
             background: rgba(200,168,75,0.07);
@@ -845,18 +853,38 @@
         /* ===== FOOTER ===== */
         .footer {
             background: linear-gradient(180deg,
-                rgba(10,10,8,0.95) 0%,
-                rgba(8,8,6,0.97) 100%);
-            border-top: 1px solid var(--border);
-            padding: 10px 28px;
-            display: flex;
-            justify-content: space-between;
-            font-size: 10px;
-            color: var(--text-dim);
-            letter-spacing: 2px;
-            flex-wrap: wrap;
-            gap: 8px;
+                rgba(8,8,6,0.97) 0%,
+                rgba(6,6,4,0.99) 100%);
+            border-top: 2px solid #8b0000;
+            padding: 14px 28px;
+            text-align: center;
             backdrop-filter: blur(8px);
+        }
+
+        .footer-text {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 10px;
+            color: #ff4444;
+            text-shadow:
+                0 0 20px rgba(255,68,68,0.6),
+                0 0 40px rgba(255,68,68,0.3);
+            text-transform: uppercase;
+            animation: warPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes warPulse {
+            0%, 100% {
+                text-shadow:
+                    0 0 20px rgba(255,68,68,0.6),
+                    0 0 40px rgba(255,68,68,0.3);
+            }
+            50% {
+                text-shadow:
+                    0 0 30px rgba(255,68,68,0.9),
+                    0 0 60px rgba(255,68,68,0.5);
+            }
         }
 
         /* ===== RESPONSIVE ===== */
@@ -870,9 +898,8 @@
             .charts-row { grid-template-columns: 1fr; }
             .dashboard  { padding: 14px; }
             .login-box  { width: 90%; padding: 28px 20px; }
-            .header     { padding: 10px 14px; }
-            .header-center h1 { font-size: 16px; }
-            .header-center { padding: 0 60px; }
+            .header     { padding: 10px 14px 10px 76px; }
+            .header-center h1 { font-size: 15px; }
         }
     </style>
 </head>
@@ -885,7 +912,7 @@
         alt="FOXTROT">
     <div class="login-box">
         <div class="login-title">FOXTROT</div>
-        <div class="login-sub">22 ОБР ОДПіКУ НГУ · АВТОРИЗАЦІЯ</div>
+        <div class="login-sub">АВТОРИЗАЦІЯ · ОБМЕЖЕНИЙ ДОСТУП</div>
 
         <div class="login-field">
             <label>ПОЗИВНИЙ / ЛОГІН</label>
@@ -929,16 +956,16 @@
 
 <!-- HEADER -->
 <div class="header">
-    <!-- Емблема лівий кут -->
+    <!-- Емблема без фону лівий кут -->
     <div class="header-emblem">
         <img src="https://tse2.mm.bing.net/th/id/OIP.pa_EbflR4mGtLjXT8NCN1AHaGC?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
             alt="Емблема">
     </div>
 
-    <!-- Центр -->
+    <!-- Центр — тільки назва без підрозділу -->
     <div class="header-center">
         <h1>БОЙОВИЙ ДАШБОРД · FOXTROT</h1>
-        <p>ХАРКІВСЬКИЙ НАПРЯМОК · 22 ОБР ОДПіКУ НГУ</p>
+        <p>ХАРКІВСЬКИЙ НАПРЯМОК</p>
     </div>
 
     <!-- Права частина -->
@@ -946,7 +973,9 @@
         <div class="status-badge">● СИСТЕМА АКТИВНА</div>
         <div class="datetime" id="clock"></div>
         <div class="datetime" id="lastSync">СИНХРОНІЗАЦІЯ: —</div>
-        <button class="logout-btn" onclick="doLogout()">✕ ВИЙТИ</button>
+        <button class="logout-btn" onclick="doLogout()">
+            ✕ ВИЙТИ
+        </button>
     </div>
 </div>
 
@@ -963,7 +992,9 @@
             <span style="color:var(--text-dim);" id="rowCount"></span>
             <span style="color:var(--accent);"   id="filterInfo"></span>
         </div>
-        <button class="sync-btn" onclick="loadData()">⟳ ОНОВИТИ ЗАРАЗ</button>
+        <button class="sync-btn" onclick="loadData()">
+            ⟳ ОНОВИТИ ЗАРАЗ
+        </button>
     </div>
 
     <!-- AUTO REFRESH -->
@@ -977,7 +1008,8 @@
         <div style="display:flex;align-items:center;gap:10px;">
             <span>ПРОГРЕС:</span>
             <div class="refresh-progress">
-                <div class="refresh-fill" id="refreshFill" style="width:0%"></div>
+                <div class="refresh-fill" id="refreshFill"
+                     style="width:0%"></div>
             </div>
         </div>
     </div>
@@ -988,30 +1020,32 @@
 
     <!-- ФІЛЬТРИ -->
     <div class="filter-bar">
-        <!-- Рядок 1: Дата -->
         <div class="filter-row">
             <span class="filter-label">📅 ДАТА:</span>
             <button class="filter-btn active"
-                onclick="setDateFilter('all')" id="filter-date-all">
+                onclick="setDateFilter('all')"
+                id="filter-date-all">
                 ВСІ ДАТИ
             </button>
             <div id="dateFilters"
                 style="display:flex;gap:8px;flex-wrap:wrap;">
             </div>
         </div>
-        <!-- Рядок 2: Екіпаж -->
         <div class="filter-row">
             <span class="filter-label">👤 ЕКІПАЖ:</span>
             <button class="filter-btn active"
-                onclick="setCrewFilter('all')" id="filter-crew-all">
+                onclick="setCrewFilter('all')"
+                id="filter-crew-all">
                 ВСІ
             </button>
             <button class="filter-btn crew-kesh"
-                onclick="setCrewFilter('КЕШ')" id="filter-crew-КЕШ">
+                onclick="setCrewFilter('КЕШ')"
+                id="filter-crew-КЕШ">
                 КЕШ
             </button>
             <button class="filter-btn crew-rakfor"
-                onclick="setCrewFilter('РАКФОР')" id="filter-crew-РАКФОР">
+                onclick="setCrewFilter('РАКФОР')"
+                id="filter-crew-РАКФОР">
                 РАКФОР
             </button>
         </div>
@@ -1024,6 +1058,15 @@
     </div>
 
     <div class="cards-grid">
+        <!-- ДОБА ВІЙНИ -->
+        <div class="stat-card card-war">
+            <div class="card-label">ДОБА ВІЙНИ</div>
+            <div class="card-value" id="statWarDay">—</div>
+            <div class="card-sub" id="statWarDate">
+                З 24.02.2022
+            </div>
+        </div>
+
         <div class="stat-card">
             <div class="card-label">БОЙОВИХ ВИЛЬОТІВ</div>
             <div class="card-value" id="statVyloty">—</div>
@@ -1095,7 +1138,8 @@
                     <tr>
                         <td colspan="8"
                             style="text-align:center;
-                            color:var(--text-dim);padding:30px;">
+                            color:var(--text-dim);
+                            padding:30px;">
                             ЗАВАНТАЖЕННЯ...
                         </td>
                     </tr>
@@ -1108,11 +1152,7 @@
 
 <!-- FOOTER -->
 <div class="footer">
-    <span>22 ОБР ОДПіКУ НГУ · РБПССП 2 ШБ 23 ШП / VL</span>
-    <span style="color:var(--accent-dim);">
-        HORNET FPV · NEMESIS 4.0 · DNL ENGINEERING
-    </span>
-    <span>ХАРКІВСЬКИЙ НАПРЯМОК · 2026</span>
+    <div class="footer-text">⚔ СМЕРТЬ ВОРОГАМ ⚔</div>
 </div>
 
 <script>
@@ -1130,6 +1170,8 @@ const CONFIG = {
         'ADMIN':    'admin2026',
     },
     MAX_ATTEMPTS: 5,
+    // Дата початку війни
+    WAR_START: new Date('2022-02-24T00:00:00'),
 };
 
 /* ============================================================
@@ -1144,6 +1186,24 @@ let countdown     = CONFIG.REFRESH_INTERVAL;
 let loginAttempts = 0;
 
 /* ============================================================
+   ДОБА ВІЙНИ
+============================================================ */
+function updateWarDay() {
+    const now  = new Date();
+    const diff = now - CONFIG.WAR_START;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24)) + 1;
+
+    const el = document.getElementById('statWarDay');
+    if (el) el.textContent = days;
+
+    const subEl = document.getElementById('statWarDate');
+    if (subEl) {
+        const d = now.toLocaleDateString('uk-UA');
+        subEl.textContent = `З 24.02.2022 · ${d}`;
+    }
+}
+
+/* ============================================================
    ГОДИННИК
 ============================================================ */
 function updateClock() {
@@ -1151,8 +1211,11 @@ function updateClock() {
     document.getElementById('clock').textContent =
         now.toLocaleDateString('uk-UA') + ' · ' +
         now.toLocaleTimeString('uk-UA', {
-            hour: '2-digit', minute: '2-digit', second: '2-digit'
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
         });
+    updateWarDay();
 }
 setInterval(updateClock, 1000);
 updateClock();
@@ -1163,7 +1226,8 @@ updateClock();
 function doLogin() {
     const user = document.getElementById('loginUser')
                      .value.trim().toUpperCase();
-    const pass = document.getElementById('loginPass').value.trim();
+    const pass = document.getElementById('loginPass')
+                     .value.trim();
     const errEl = document.getElementById('loginError');
     const attEl = document.getElementById('loginAttempts');
 
@@ -1222,8 +1286,10 @@ function startAutoRefresh() {
         countdown--;
         const pct = ((CONFIG.REFRESH_INTERVAL - countdown) /
                       CONFIG.REFRESH_INTERVAL) * 100;
-        document.getElementById('refreshFill').style.width = pct + '%';
-        document.getElementById('nextRefresh').textContent = countdown;
+        document.getElementById('refreshFill').style.width =
+            pct + '%';
+        document.getElementById('nextRefresh').textContent =
+            countdown;
         if (countdown <= 0) {
             countdown = CONFIG.REFRESH_INTERVAL;
             loadData();
@@ -1232,7 +1298,10 @@ function startAutoRefresh() {
 }
 
 function stopAutoRefresh() {
-    if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; }
+    if (refreshTimer) {
+        clearInterval(refreshTimer);
+        refreshTimer = null;
+    }
 }
 
 /* ============================================================
@@ -1321,7 +1390,8 @@ function buildDateFilters(data) {
     document.getElementById('dateFilters').innerHTML =
         dates.map(d => `
             <button
-                class="filter-btn ${currentDate === d ? 'active' : ''}"
+                class="filter-btn
+                ${currentDate === d ? 'active' : ''}"
                 id="filter-date-${d}"
                 onclick="setDateFilter('${d}')">
                 ${d}
@@ -1350,17 +1420,14 @@ function setCrewFilter(value) {
 function applyFilters() {
     let filtered = allData;
 
-    // Фільтр по даті
     if (currentDate !== 'all') {
         filtered = filtered.filter(r => r.date === currentDate);
     }
 
-    // Фільтр по екіпажу
     if (currentCrew !== 'all') {
         filtered = filtered.filter(r => r.ekipazh === currentCrew);
     }
 
-    // Інфо рядок
     const parts = [];
     if (currentDate !== 'all') parts.push(`ДАТА: ${currentDate}`);
     if (currentCrew !== 'all') parts.push(`ЕКІПАЖ: ${currentCrew}`);
@@ -1393,7 +1460,9 @@ function setSyncStatus(state, count) {
         status.textContent = 'СИНХРОНІЗОВАНО · Google Sheets';
         rowCnt.textContent = `ВСЬОГО ЗАПИСІВ: ${count}`;
         const t = new Date().toLocaleTimeString('uk-UA', {
-            hour: '2-digit', minute: '2-digit', second: '2-digit'
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
         });
         last.textContent = `СИНХРОНІЗАЦІЯ: ${t}`;
     } else if (state === 'error') {
@@ -1448,8 +1517,10 @@ function updateDashboard(data) {
     animateNumber('statVtraty',     vtraty);
     animateNumber('statPozytsiyi',  pozytsiyi.length);
 
-    document.getElementById('statEfekt').textContent    = `${efekt}%`;
-    document.getElementById('statPozNames').textContent = pozytsiyi.join(' · ');
+    document.getElementById('statEfekt').textContent =
+        `${efekt}%`;
+    document.getElementById('statPozNames').textContent =
+        pozytsiyi.join(' · ');
     document.getElementById('statVylotyKesh').textContent =
         `КЕШ: ${kesh} · РАКФОР: ${rakfor}`;
 
@@ -1479,11 +1550,12 @@ function renderTable(data) {
         `ЗАПИСІВ: ${data.length}`;
 
     if (data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8"
-            style="text-align:center;
-            color:var(--text-dim);padding:30px;">
-            ДАНИХ ЗА ОБРАНИЙ ПЕРІОД НЕМАЄ
-        </td></tr>`;
+        tbody.innerHTML = `
+            <tr><td colspan="8"
+                style="text-align:center;
+                color:var(--text-dim);padding:30px;">
+                ДАНИХ ЗА ОБРАНИЙ ПЕРІОД НЕМАЄ
+            </td></tr>`;
         return;
     }
 
@@ -1558,7 +1630,8 @@ function renderTargetsChart(data) {
     const counts = {};
     data.forEach(r => {
         if (r.typ_tsili && r.typ_tsili.trim())
-            counts[r.typ_tsili] = (counts[r.typ_tsili] || 0) + 1;
+            counts[r.typ_tsili] =
+                (counts[r.typ_tsili] || 0) + 1;
     });
 
     if (charts.targets) charts.targets.destroy();
