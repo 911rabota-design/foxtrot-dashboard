@@ -309,7 +309,6 @@
             pointer-events: none;
         }
 
-        /* Хедер при тривозі */
         .header.header-alert-red {
             border-bottom-color: #ff4444;
             animation: headerRedPulse 1s ease-in-out infinite;
@@ -330,7 +329,7 @@
             50%      { border-bottom-color: #ffee88; }
         }
 
-        /* ===== ПОГОДА — ЛІВО ===== */
+        /* ===== ПОГОДА ===== */
         .header-weather {
             z-index: 1;
             display: flex;
@@ -428,7 +427,7 @@
 
         .war-day-sub { font-size: 8px; color: #ff8888; }
 
-        /* ===== ТРИВОГА — ПРАВО ===== */
+        /* ===== ТРИВОГА ===== */
         .header-alert {
             z-index: 1;
             display: flex;
@@ -474,9 +473,7 @@
             animation: dotPulse 0.5s ease-in-out infinite;
         }
 
-        .alert-dot.unknown {
-            background: #444;
-        }
+        .alert-dot.unknown { background: #444; }
 
         @keyframes dotPulse {
             0%,100% { transform:scale(1); opacity:1; }
@@ -502,19 +499,10 @@
             transition: color 0.3s;
         }
 
-        .alert-status-text.green  {
-            color: rgba(74,140,63,0.9);
-        }
-        .alert-status-text.yellow {
-            color: rgba(255,204,0,0.9);
-        }
-        .alert-status-text.red    {
-            color: rgba(255,68,68,1);
-            font-weight: bold;
-        }
-        .alert-status-text.unknown {
-            color: var(--text-dim);
-        }
+        .alert-status-text.green  { color: rgba(74,140,63,0.9); }
+        .alert-status-text.yellow { color: rgba(255,204,0,0.9); }
+        .alert-status-text.red    { color: rgba(255,68,68,1); font-weight:bold; }
+        .alert-status-text.unknown { color: var(--text-dim); }
 
         .alert-bottom {
             display: flex;
@@ -635,6 +623,126 @@
             height: 100%;
             background: var(--accent);
             transition: width 1s linear;
+        }
+
+        /* ===== REPORT MENU ===== */
+        .report-wrap { position: relative; }
+
+        .report-menu {
+            display: none;
+            position: absolute;
+            right: 0; top: 110%;
+            background: rgba(8,8,6,0.97);
+            border: 1px solid var(--accent-dim);
+            backdrop-filter: blur(16px);
+            min-width: 210px;
+            z-index: 1000;
+            padding: 10px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.7);
+        }
+
+        .report-menu::before {
+            content: '';
+            position: absolute;
+            top: -1px; left: -1px;
+            width: 10px; height: 10px;
+            border-top: 2px solid var(--accent);
+            border-left: 2px solid var(--accent);
+        }
+
+        .report-menu::after {
+            content: '';
+            position: absolute;
+            bottom: -1px; right: -1px;
+            width: 10px; height: 10px;
+            border-bottom: 2px solid var(--accent);
+            border-right: 2px solid var(--accent);
+        }
+
+        .report-menu-title {
+            font-size: 8px;
+            color: var(--text-dim);
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .report-date-list {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            max-height: 180px;
+            overflow-y: auto;
+            margin-bottom: 8px;
+        }
+
+        .report-date-list::-webkit-scrollbar { width: 3px; }
+        .report-date-list::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.2);
+        }
+        .report-date-list::-webkit-scrollbar-thumb {
+            background: var(--accent-dim);
+            border-radius: 2px;
+        }
+
+        .report-date-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 6px;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: background 0.15s;
+            font-size: 10px;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+            border: 1px solid transparent;
+        }
+
+        .report-date-item:hover {
+            background: rgba(200,168,75,0.08);
+            color: var(--text);
+            border-color: rgba(200,168,75,0.2);
+        }
+
+        .report-date-item.selected {
+            color: var(--accent);
+            background: rgba(200,168,75,0.08);
+            border-color: rgba(200,168,75,0.3);
+        }
+
+        .report-date-item input[type="radio"] {
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .report-copy-btn {
+            width: 100%;
+            background: rgba(200,168,75,0.1);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 2px;
+            padding: 7px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .report-copy-btn:hover {
+            background: var(--accent);
+            color: #000;
+        }
+
+        .report-copied {
+            display: none;
+            text-align: center;
+            color: var(--green-bright);
+            font-size: 9px;
+            letter-spacing: 2px;
+            margin-top: 6px;
+            animation: tagAppear 0.3s ease;
         }
 
         /* ===== FILTER BAR ===== */
@@ -951,35 +1059,17 @@
         }
 
         .mini-card.h.green { border-top-color: var(--green-bright); }
-        .mini-card.h.green .mc-value {
-            color: var(--green-bright);
-            text-shadow: 0 0 8px rgba(106,176,76,0.3);
-        }
+        .mini-card.h.green .mc-value { color: var(--green-bright); }
         .mini-card.h.red { border-top-color: var(--red); }
-        .mini-card.h.red .mc-value {
-            color: var(--red);
-            text-shadow: 0 0 8px rgba(204,51,51,0.3);
-        }
+        .mini-card.h.red .mc-value { color: var(--red); }
         .mini-card.h.orange { border-top-color: var(--orange); }
-        .mini-card.h.orange .mc-value {
-            color: var(--orange);
-            text-shadow: 0 0 8px rgba(204,102,51,0.3);
-        }
+        .mini-card.h.orange .mc-value { color: var(--orange); }
         .mini-card.s.green { border-top-color: var(--green-bright); }
-        .mini-card.s.green .mc-value {
-            color: var(--green-bright);
-            text-shadow: 0 0 8px rgba(106,176,76,0.3);
-        }
+        .mini-card.s.green .mc-value { color: var(--green-bright); }
         .mini-card.s.red { border-top-color: var(--red); }
-        .mini-card.s.red .mc-value {
-            color: var(--red);
-            text-shadow: 0 0 8px rgba(204,51,51,0.3);
-        }
+        .mini-card.s.red .mc-value { color: var(--red); }
         .mini-card.s.orange { border-top-color: var(--orange); }
-        .mini-card.s.orange .mc-value {
-            color: var(--orange);
-            text-shadow: 0 0 8px rgba(204,102,51,0.3);
-        }
+        .mini-card.s.orange .mc-value { color: var(--orange); }
 
         .mc-label {
             font-size: 7px;
@@ -1336,8 +1426,6 @@
 
 <!-- HEADER -->
 <div class="header" id="mainHeader">
-
-    <!-- ЛІВО: ПОГОДА -->
     <div class="header-weather">
         <div class="weather-title">🌤 КИЇВ</div>
         <div class="weather-main">
@@ -1357,7 +1445,6 @@
         </div>
     </div>
 
-    <!-- ЦЕНТР: FOXTROT -->
     <div class="header-center">
         <h1>FOXTROT</h1>
         <div class="sector">SECTOR-H</div>
@@ -1370,7 +1457,6 @@
         </div>
     </div>
 
-    <!-- ПРАВО: ТРИВОГА -->
     <div class="header-alert">
         <div class="alert-title">🚨 ТРИВОГА · КИЇВ</div>
         <div class="alert-main">
@@ -1386,8 +1472,7 @@
             </div>
         </div>
         <div class="alert-bottom">
-            <div class="alert-time"
-                 id="alertTime"></div>
+            <div class="alert-time" id="alertTime"></div>
             <button class="sound-btn"
                 id="soundBtn"
                 onclick="toggleSound()">
@@ -1395,12 +1480,12 @@
             </button>
         </div>
     </div>
-
 </div>
 
 <!-- DASHBOARD -->
 <div class="dashboard" id="dashboard" style="display:none;">
 
+    <!-- SYNC + REFRESH + ЗВІТ -->
     <div class="top-bars">
         <div class="sync-bar">
             <div style="display:flex;
@@ -1412,9 +1497,41 @@
                 <span style="color:var(--text-dim);"
                       id="rowCount"></span>
             </div>
-            <button class="sync-btn" onclick="loadData()">
-                ⟳ ОНОВИТИ
-            </button>
+            <div style="display:flex;gap:6px;">
+                <button class="sync-btn"
+                    onclick="loadData()">
+                    ⟳ ОНОВИТИ
+                </button>
+
+                <!-- КНОПКА ЗВІТ -->
+                <div class="report-wrap">
+                    <button class="sync-btn"
+                        style="border-color:var(--green-bright);
+                        color:var(--green-bright);"
+                        onclick="toggleReportMenu()">
+                        📋 ЗВІТ
+                    </button>
+
+                    <!-- МЕНЮ ЗВІТУ -->
+                    <div class="report-menu"
+                         id="reportMenu">
+                        <div class="report-menu-title">
+                            📅 ВИБЕРИ ПЕРІОД
+                        </div>
+                        <div class="report-date-list"
+                             id="reportDateList">
+                        </div>
+                        <button class="report-copy-btn"
+                            onclick="generateReport()">
+                            📋 СКОПІЮВАТИ ЗВІТ
+                        </button>
+                        <div class="report-copied"
+                             id="reportCopied">
+                            ✅ СКОПІЙОВАНО!
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
         <div class="refresh-bar">
             <span>🔄
@@ -1624,18 +1741,14 @@ async function sha256(message) {
 }
 
 /* ============================================================
-   КОНФІГ — НОВИЙ URL
+   КОНФІГ
 ============================================================ */
 const CONFIG = {
-
-    /* ✅ Apps Script URL версія 6 */
     SHEET_CSV_URL: 'https://script.google.com/macros/s/AKfycbyo17XbaJ5r611Ubb7wmGMRI3ctVCsK8J2dWR_7_MBIbT1zZjFkuSdMGYGLwsN5KYU1mg/exec',
-
     SECRET_KEY: 'Xk9mP2vL8nQ5rT3w',
     REFRESH_INTERVAL: 30,
     ALERT_INTERVAL:   30,
     WEATHER_INTERVAL: 300,
-
     USERS: {
         'FOXTROT':  '0ce255cbb727d0e06ff6eb3e6c5716cb05f77fa44224d5400a149a85eb0aac93',
         'КЕШ':      'eae74e9da1e7024093cd15846ce227b5a556088d992aa11b523e814085368a1f',
@@ -1644,7 +1757,6 @@ const CONFIG = {
         'КОМАНДИР': '7840c8f22d64d242cff4e3c4f7af1f49762de9ce85f307c232122e7ab52f0f0a',
         'ADMIN':    '6051fc84a7a0d74c225fb18a496b09952da5642e60723ecae543298edd7d82d6',
     },
-
     MAX_ATTEMPTS: 5,
     WAR_START: new Date('2022-02-24T00:00:00'),
     HORNET_CREWS: ['КЕШ', 'РАКФОР'],
@@ -1654,18 +1766,19 @@ const CONFIG = {
 /* ============================================================
    СТАН
 ============================================================ */
-let allData        = [];
-let currentDate    = 'all';
-let currentUnit    = 'all';
-let charts         = {};
-let refreshTimer   = null;
-let alertTimer     = null;
-let weatherTimer   = null;
-let countdown      = CONFIG.REFRESH_INTERVAL;
-let loginAttempts  = 0;
-let soundEnabled   = true;
-let lastAlertLevel = null;
-let audioCtx       = null;
+let allData           = [];
+let currentDate       = 'all';
+let currentUnit       = 'all';
+let charts            = {};
+let refreshTimer      = null;
+let alertTimer        = null;
+let weatherTimer      = null;
+let countdown         = CONFIG.REFRESH_INTERVAL;
+let loginAttempts     = 0;
+let soundEnabled      = true;
+let lastAlertLevel    = null;
+let audioCtx          = null;
+let reportSelectedDate = 'all';
 
 /* ============================================================
    АУДІО
@@ -1682,7 +1795,6 @@ function playSound(type) {
     try {
         initAudio();
         const ctx = audioCtx;
-
         if (type === 'alert_red') {
             [0, 0.35, 0.7].forEach(delay => {
                 const osc  = ctx.createOscillator();
@@ -1700,7 +1812,6 @@ function playSound(type) {
                 osc.start(ctx.currentTime + delay);
                 osc.stop(ctx.currentTime + delay + 0.3);
             });
-
         } else if (type === 'alert_yellow') {
             const osc  = ctx.createOscillator();
             const gain = ctx.createGain();
@@ -1712,7 +1823,6 @@ function playSound(type) {
                 0, ctx.currentTime + 0.4);
             osc.start(ctx.currentTime);
             osc.stop(ctx.currentTime + 0.4);
-
         } else if (type === 'alert_clear') {
             const osc  = ctx.createOscillator();
             const gain = ctx.createGain();
@@ -1728,9 +1838,7 @@ function playSound(type) {
             osc.start(ctx.currentTime);
             osc.stop(ctx.currentTime + 0.5);
         }
-    } catch(e) {
-        console.log('Audio:', e);
-    }
+    } catch(e) { console.log('Audio:', e); }
 }
 
 function toggleSound() {
@@ -1750,74 +1858,56 @@ function flashScreen(color, times) {
     let count = 0;
     const overlay = document.createElement('div');
     overlay.style.cssText = `
-        position: fixed;
-        inset: 0;
-        z-index: 99997;
-        pointer-events: none;
-        opacity: 0;
-        transition: opacity 0.15s ease;
+        position:fixed; inset:0;
+        z-index:99997; pointer-events:none;
+        opacity:0; transition:opacity 0.15s ease;
     `;
-
-    if (color === 'red') {
-        overlay.style.background =
-            'rgba(220,0,0,0.35)';
-    } else if (color === 'green') {
-        overlay.style.background =
-            'rgba(0,180,0,0.25)';
-    } else if (color === 'yellow') {
-        overlay.style.background =
-            'rgba(200,160,0,0.25)';
-    }
+    if (color === 'red')
+        overlay.style.background = 'rgba(220,0,0,0.35)';
+    else if (color === 'green')
+        overlay.style.background = 'rgba(0,180,0,0.25)';
+    else if (color === 'yellow')
+        overlay.style.background = 'rgba(200,160,0,0.25)';
 
     document.body.appendChild(overlay);
 
     const flash = () => {
         if (count >= times * 2) {
-            if (document.body.contains(overlay)) {
+            if (document.body.contains(overlay))
                 document.body.removeChild(overlay);
-            }
             return;
         }
-        overlay.style.opacity =
-            count % 2 === 0 ? '1' : '0';
+        overlay.style.opacity = count % 2 === 0 ? '1' : '0';
         count++;
         setTimeout(flash, 200);
     };
-
     flash();
 }
 
 /* ============================================================
-   ТРИВОГА — через Apps Script проксі
+   ТРИВОГА
 ============================================================ */
 async function loadAlert() {
     try {
         const url = CONFIG.SHEET_CSV_URL +
             '?key=' + CONFIG.SECRET_KEY +
-            '&type=alert' +
-            '&t=' + Date.now();
+            '&type=alert&t=' + Date.now();
 
         const response = await fetch(url, {
-            method: 'GET',
-            mode: 'cors',
-            cache: 'no-store',
+            method: 'GET', mode: 'cors', cache: 'no-store'
         });
 
         if (!response.ok)
             throw new Error(`HTTP ${response.status}`);
 
         const json = await response.json();
-
-        if (json.error)
-            throw new Error(json.error);
+        if (json.error) throw new Error(json.error);
 
         const level  = json.level  || 'unknown';
         const status = json.status || '—';
 
-        /* Звук і мигання при зміні */
         if (lastAlertLevel !== null &&
             lastAlertLevel !== level) {
-
             if (level === 'red') {
                 flashScreen('red', 5);
                 playSound('alert_red');
@@ -1835,7 +1925,6 @@ async function loadAlert() {
 
     } catch(e) {
         updateAlertUI('unknown', 'НЕМАЄ ЗВ\'ЯЗКУ');
-        console.error('Alert:', e);
     }
 }
 
@@ -1848,55 +1937,44 @@ function updateAlertUI(level, statusText) {
 
     if (dot)    dot.className    = `alert-dot ${level}`;
     if (name)   name.className   = `alert-city-name ${level}`;
-
     if (status) {
         status.className   = `alert-status-text ${level}`;
         status.textContent = statusText;
     }
-
     if (time) {
         const t = new Date().toLocaleTimeString('uk-UA', {
             hour:'2-digit', minute:'2-digit'
         });
         time.textContent = `оновл: ${t}`;
     }
-
     if (header) {
         header.classList.remove(
-            'header-alert-red',
-            'header-alert-yellow'
-        );
-        if (level === 'red') {
+            'header-alert-red', 'header-alert-yellow');
+        if (level === 'red')
             header.classList.add('header-alert-red');
-        } else if (level === 'yellow') {
+        else if (level === 'yellow')
             header.classList.add('header-alert-yellow');
-        }
     }
 }
 
 /* ============================================================
-   ПОГОДА — через Apps Script проксі
+   ПОГОДА
 ============================================================ */
 async function loadWeather() {
     try {
         const url = CONFIG.SHEET_CSV_URL +
             '?key=' + CONFIG.SECRET_KEY +
-            '&type=weather' +
-            '&t=' + Date.now();
+            '&type=weather&t=' + Date.now();
 
         const response = await fetch(url, {
-            method: 'GET',
-            mode: 'cors',
-            cache: 'no-store',
+            method: 'GET', mode: 'cors', cache: 'no-store'
         });
 
         if (!response.ok)
             throw new Error(`HTTP ${response.status}`);
 
         const json = await response.json();
-
-        if (json.error)
-            throw new Error(json.error);
+        if (json.error) throw new Error(json.error);
 
         const tempEl  = document.getElementById('weatherTemp');
         const windEl  = document.getElementById('weatherWind');
@@ -1905,31 +1983,23 @@ async function loadWeather() {
 
         if (tempEl) {
             const t = json.temp;
-            tempEl.textContent =
-                (t > 0 ? '+' : '') + t + '°';
-            if (t <= 0) {
-                tempEl.style.color = '#88ccff';
-            } else if (t >= 25) {
-                tempEl.style.color = '#ffaa44';
-            } else {
-                tempEl.style.color = 'var(--blue)';
-            }
+            tempEl.textContent = (t > 0 ? '+' : '') + t + '°';
+            tempEl.style.color = t <= 0
+                ? '#88ccff' : t >= 25
+                ? '#ffaa44' : 'var(--blue)';
         }
-
         if (windEl)  windEl.textContent  = json.wind;
         if (cloudEl) cloudEl.textContent = json.cloud;
         if (visEl)   visEl.textContent   = json.vis;
 
     } catch(e) {
-        const tempEl =
-            document.getElementById('weatherTemp');
-        if (tempEl) tempEl.textContent = '—°';
-        console.error('Weather:', e);
+        const el = document.getElementById('weatherTemp');
+        if (el) el.textContent = '—°';
     }
 }
 
 /* ============================================================
-   ДОБА ВІЙНИ + ГОДИННИК
+   ДОБА ВІЙНИ
 ============================================================ */
 function updateWarDay() {
     const now  = new Date();
@@ -1938,10 +2008,8 @@ function updateWarDay() {
     const el   = document.getElementById('warDayHeader');
     if (el) el.textContent = days;
     const sub  = document.getElementById('warDayDate');
-    if (sub) sub.textContent =
-        now.toLocaleDateString('uk-UA');
+    if (sub) sub.textContent = now.toLocaleDateString('uk-UA');
 }
-
 setInterval(updateWarDay, 1000);
 updateWarDay();
 
@@ -1960,7 +2028,6 @@ async function doLogin() {
         errEl.textContent = '⛔ ДОСТУП ЗАБЛОКОВАНО';
         return;
     }
-
     if (!user || !pass) {
         errEl.textContent = '⚠ ВВЕДІТЬ ЛОГІН ТА ПАРОЛЬ';
         return;
@@ -1992,14 +2059,12 @@ async function doLogin() {
         } else {
             loginAttempts++;
             const left = CONFIG.MAX_ATTEMPTS - loginAttempts;
-            errEl.textContent =
-                '⚠ НЕВІРНИЙ ЛОГІН АБО ПАРОЛЬ';
+            errEl.textContent = '⚠ НЕВІРНИЙ ЛОГІН АБО ПАРОЛЬ';
             if (loginAttempts >= CONFIG.MAX_ATTEMPTS) {
                 errEl.textContent = '⛔ ДОСТУП ЗАБЛОКОВАНО';
                 attEl.textContent = '';
             } else {
-                attEl.textContent =
-                    `ЗАЛИШИЛОСЬ СПРОБ: ${left}`;
+                attEl.textContent = `ЗАЛИШИЛОСЬ СПРОБ: ${left}`;
             }
             document.getElementById('loginPass').value = '';
             document.getElementById('loginPass').focus();
@@ -2014,10 +2079,8 @@ function doLogout() {
     stopAutoRefresh();
     stopAlertTimer();
     stopWeatherTimer();
-    document.getElementById('dashboard')
-        .style.display = 'none';
-    document.getElementById('loginScreen')
-        .style.display = 'flex';
+    document.getElementById('dashboard').style.display = 'none';
+    document.getElementById('loginScreen').style.display = 'flex';
     document.getElementById('loginUser').value = '';
     document.getElementById('loginPass').value = '';
     document.getElementById('loginError').textContent = '';
@@ -2030,34 +2093,20 @@ function doLogout() {
 ============================================================ */
 function startAlertTimer() {
     stopAlertTimer();
-    alertTimer = setInterval(
-        loadAlert,
-        CONFIG.ALERT_INTERVAL * 1000
-    );
+    alertTimer = setInterval(loadAlert,
+        CONFIG.ALERT_INTERVAL * 1000);
 }
-
 function stopAlertTimer() {
-    if (alertTimer) {
-        clearInterval(alertTimer);
-        alertTimer = null;
-    }
+    if (alertTimer) { clearInterval(alertTimer); alertTimer = null; }
 }
-
 function startWeatherTimer() {
     stopWeatherTimer();
-    weatherTimer = setInterval(
-        loadWeather,
-        CONFIG.WEATHER_INTERVAL * 1000
-    );
+    weatherTimer = setInterval(loadWeather,
+        CONFIG.WEATHER_INTERVAL * 1000);
 }
-
 function stopWeatherTimer() {
-    if (weatherTimer) {
-        clearInterval(weatherTimer);
-        weatherTimer = null;
-    }
+    if (weatherTimer) { clearInterval(weatherTimer); weatherTimer = null; }
 }
-
 function startAutoRefresh() {
     countdown = CONFIG.REFRESH_INTERVAL;
     stopAutoRefresh();
@@ -2075,12 +2124,8 @@ function startAutoRefresh() {
         }
     }, 1000);
 }
-
 function stopAutoRefresh() {
-    if (refreshTimer) {
-        clearInterval(refreshTimer);
-        refreshTimer = null;
-    }
+    if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; }
 }
 
 /* ============================================================
@@ -2089,18 +2134,13 @@ function stopAutoRefresh() {
 async function loadData() {
     try {
         setSyncStatus('loading');
-
         const url = CONFIG.SHEET_CSV_URL +
             '?key=' + CONFIG.SECRET_KEY +
-            '&type=data' +
-            '&t='   + Date.now() +
-            '&r='   + Math.random()
-                .toString(36).substr(2,9);
+            '&type=data&t=' + Date.now() +
+            '&r=' + Math.random().toString(36).substr(2,9);
 
         const response = await fetch(url, {
-            method: 'GET',
-            mode: 'cors',
-            cache: 'no-store',
+            method: 'GET', mode: 'cors', cache: 'no-store'
         });
 
         if (!response.ok)
@@ -2171,9 +2211,8 @@ function parseCSVLine(line, sep) {
     for (let i = 0; i < line.length; i++) {
         const c = line[i];
         if (c==='"') { inQ=!inQ; }
-        else if (c===sep && !inQ) {
-            res.push(cur); cur='';
-        } else { cur+=c; }
+        else if (c===sep && !inQ) { res.push(cur); cur=''; }
+        else { cur+=c; }
     }
     res.push(cur);
     return res;
@@ -2185,9 +2224,174 @@ function parseCSVLine(line, sep) {
 function isHornet(row) {
     return CONFIG.HORNET_CREWS.includes(row.ekipazh);
 }
-
 function isStrila(row) {
     return CONFIG.STRILA_CREWS.includes(row.ekipazh);
+}
+
+/* ============================================================
+   ЗВІТ
+============================================================ */
+function toggleReportMenu() {
+    const menu = document.getElementById('reportMenu');
+    if (!menu) return;
+
+    if (menu.style.display === 'none' || !menu.style.display) {
+        buildReportDateList();
+        menu.style.display = 'block';
+        setTimeout(() => {
+            document.addEventListener('click', closeReportMenu);
+        }, 100);
+    } else {
+        menu.style.display = 'none';
+    }
+}
+
+function closeReportMenu(e) {
+    const menu = document.getElementById('reportMenu');
+    const wrap = e.target.closest('.report-wrap');
+    if (!wrap && menu && !menu.contains(e.target)) {
+        menu.style.display = 'none';
+        document.removeEventListener('click', closeReportMenu);
+    }
+}
+
+function buildReportDateList() {
+    const container = document.getElementById('reportDateList');
+    if (!container) return;
+
+    const dates = [...new Set(
+        allData.map(r=>r.date).filter(Boolean)
+    )].sort((a,b) => {
+        const pa = a.split('.').reverse().join('');
+        const pb = b.split('.').reverse().join('');
+        return pb.localeCompare(pa);
+    });
+
+    const items = [
+        { value: 'all', label: '📊 ВЕСЬ ПЕРІОД' },
+        ...dates.map(d => ({ value: d, label: `📅 ${d}` }))
+    ];
+
+    container.innerHTML = items.map(item => `
+        <label class="report-date-item
+            ${reportSelectedDate === item.value ? 'selected' : ''}">
+            <input type="radio"
+                name="reportDate"
+                value="${item.value}"
+                ${reportSelectedDate === item.value ? 'checked' : ''}
+                onchange="
+                    reportSelectedDate='${item.value}';
+                    document.querySelectorAll('.report-date-item')
+                        .forEach(el=>el.classList.remove('selected'));
+                    this.closest('.report-date-item')
+                        .classList.add('selected');
+                ">
+            ${item.label}
+        </label>
+    `).join('');
+}
+
+function generateReport() {
+    let data = allData;
+    if (reportSelectedDate !== 'all') {
+        data = data.filter(r => r.date === reportSelectedDate);
+    }
+
+    const period = reportSelectedDate === 'all'
+        ? 'ВЕСЬ ПЕРІОД' : reportSelectedDate;
+
+    /* УДАРНІ */
+    const hData   = data.filter(r => isHornet(r));
+    const hTotal  = hData.length;
+    const hUr     = hData.filter(r =>
+        (r.rezultat||'').toLowerCase().includes('уражено')
+    ).length;
+    const hVt     = hData.filter(r =>
+        (r.status||'').toLowerCase().includes('втрата')
+    ).length;
+    const hEf     = hTotal > 0
+        ? Math.round((hUr/hTotal)*100) : 0;
+    const hKesh   = hData.filter(r=>r.ekipazh==='КЕШ').length;
+    const hRakfor = hData.filter(r=>r.ekipazh==='РАКФОР').length;
+
+    /* ПЕРЕХОПЛЕННЯ */
+    const sData  = data.filter(r => isStrila(r));
+    const sTotal = sData.length;
+    const sZbyto = sData.filter(r =>
+        (r.status||'').toLowerCase().includes('знищено')
+    ).length;
+    const sVt    = sData.filter(r =>
+        (r.status||'').toLowerCase().includes('втрата')
+    ).length;
+    const sEf    = sTotal > 0
+        ? Math.round((sZbyto/sTotal)*100) : 0;
+
+    /* Доба */
+    const now  = new Date();
+    const diff = now - CONFIG.WAR_START;
+    const days = Math.floor(diff/(1000*60*60*24)) + 1;
+
+    const timeStr = now.toLocaleString('uk-UA', {
+        day:'2-digit', month:'2-digit', year:'numeric',
+        hour:'2-digit', minute:'2-digit'
+    });
+
+    const report = [
+        '═══════════════════════════',
+        `БОЙОВИЙ ЗВІТ · ${period}`,
+        'FOXTROT · SECTOR-H',
+        `Сформовано: ${timeStr}`,
+        '═══════════════════════════',
+        '',
+        '🚁 УДАРНІ БПЛА:',
+        `• Вильотів: ${hTotal}`,
+        `  КЕШ: ${hKesh} | РАКФОР: ${hRakfor}`,
+        `• Уражено цілей: ${hUr}`,
+        `• Втрати бортів: ${hVt}`,
+        `• Ефективність: ${hEf}%`,
+        '',
+        '🛡 ПЕРЕХОПЛЕННЯ:',
+        `• Запусків: ${sTotal}`,
+        `• Збито ворожих БПЛА: ${sZbyto}`,
+        `• Втрати бортів: ${sVt}`,
+        `• Ефективність: ${sEf}%`,
+        '',
+        '📊 ЗАГАЛЬНО:',
+        `• Всього місій: ${hTotal + sTotal}`,
+        `• Доба війни: ${days}`,
+        '',
+        '═══════════════════════════',
+        '⚔ СЛАВА УКРАЇНІ! ⚔',
+        '═══════════════════════════',
+    ].join('\n');
+
+    const showCopied = () => {
+        const copied = document.getElementById('reportCopied');
+        if (copied) {
+            copied.style.display = 'block';
+            setTimeout(() => {
+                copied.style.display = 'none';
+                const menu = document.getElementById('reportMenu');
+                if (menu) menu.style.display = 'none';
+                document.removeEventListener(
+                    'click', closeReportMenu);
+            }, 2000);
+        }
+    };
+
+    navigator.clipboard.writeText(report)
+        .then(showCopied)
+        .catch(() => {
+            const ta = document.createElement('textarea');
+            ta.value = report;
+            ta.style.cssText =
+                'position:fixed;opacity:0;top:0;left:0;';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showCopied();
+        });
 }
 
 /* ============================================================
@@ -2216,14 +2420,12 @@ function setDateFilter(v) {
     currentDate = v;
     document.querySelectorAll('.date-btn')
         .forEach(b => b.classList.remove('active'));
-    const allBtn =
-        document.getElementById('filter-date-all');
+    const allBtn = document.getElementById('filter-date-all');
     if (v === 'all') {
         if (allBtn) allBtn.classList.add('active-all');
     } else {
         if (allBtn) allBtn.classList.remove('active-all');
-        const b = document.getElementById(
-            `filter-date-${v}`);
+        const b = document.getElementById(`filter-date-${v}`);
         if (b) b.classList.add('active');
     }
     updateFilterTags();
@@ -2231,11 +2433,8 @@ function setDateFilter(v) {
 }
 
 function setUnitFilter(v) {
-    if (currentUnit === v) {
-        currentUnit = 'all';
-    } else {
-        currentUnit = v;
-    }
+    if (currentUnit === v) { currentUnit = 'all'; }
+    else { currentUnit = v; }
     document.getElementById('filter-unit-hornet')
         .classList.toggle('active', currentUnit==='hornet');
     document.getElementById('filter-unit-strila')
@@ -2299,8 +2498,7 @@ function resetAllFilters() {
     currentUnit = 'all';
     document.querySelectorAll('.date-btn')
         .forEach(b => b.classList.remove('active'));
-    const allBtn =
-        document.getElementById('filter-date-all');
+    const allBtn = document.getElementById('filter-date-all');
     if (allBtn) allBtn.classList.add('active-all');
     document.getElementById('filter-unit-hornet')
         .classList.remove('active');
@@ -2341,12 +2539,9 @@ function setSyncStatus(state) {
         if (status) status.textContent = 'ЗАВАНТАЖЕННЯ...';
     } else if (state === 'ok') {
         if (dot) dot.className = 'sync-dot';
-        if (status) status.textContent =
-            'СИНХРОНІЗОВАНО 🔒';
+        if (status) status.textContent = 'СИНХРОНІЗОВАНО 🔒';
         const t = new Date().toLocaleTimeString('uk-UA', {
-            hour:'2-digit',
-            minute:'2-digit',
-            second:'2-digit'
+            hour:'2-digit', minute:'2-digit', second:'2-digit'
         });
         if (last) last.textContent = `СИНХ: ${t}`;
     } else {
@@ -2373,10 +2568,8 @@ function updateDashboard(data) {
     ).length;
     const hEf     = hTotal > 0
         ? Math.round((hUr/hTotal)*100) : 0;
-    const hKesh   = hData.filter(
-        r=>r.ekipazh==='КЕШ').length;
-    const hRakfor = hData.filter(
-        r=>r.ekipazh==='РАКФОР').length;
+    const hKesh   = hData.filter(r=>r.ekipazh==='КЕШ').length;
+    const hRakfor = hData.filter(r=>r.ekipazh==='РАКФОР').length;
 
     animateNumber('hVyloty',     hTotal);
     animateNumber('hUrazhennya', hUr);
@@ -2385,8 +2578,7 @@ function updateDashboard(data) {
     const hEfEl = document.getElementById('hEfekt');
     if (hEfEl) hEfEl.textContent = `${hEf}%`;
     const hKvEl = document.getElementById('hVylotyKesh');
-    if (hKvEl) hKvEl.textContent =
-        `К:${hKesh} Р:${hRakfor}`;
+    if (hKvEl) hKvEl.textContent = `К:${hKesh} Р:${hRakfor}`;
 
     const sData  = base.filter(r => isStrila(r));
     const sTotal = sData.length;
@@ -2409,8 +2601,7 @@ function updateDashboard(data) {
     const sEfEl = document.getElementById('sEfekt');
     if (sEfEl) sEfEl.textContent = `${sEf}%`;
     const sPnEl = document.getElementById('sPozNames');
-    if (sPnEl) sPnEl.textContent =
-        sPoz.join(' · ') || '—';
+    if (sPnEl) sPnEl.textContent = sPoz.join(' · ') || '—';
 
     renderTable(data);
     renderTargetsChart(data);
@@ -2436,8 +2627,7 @@ function animateNumber(id, target) {
 function renderTable(data) {
     const tbody = document.getElementById('missionsTable');
     const count = document.getElementById('tableCount');
-    if (count) count.textContent =
-        `ЗАПИСІВ: ${data.length}`;
+    if (count) count.textContent = `ЗАПИСІВ: ${data.length}`;
     if (!tbody) return;
 
     if (data.length === 0) {
@@ -2456,11 +2646,9 @@ function renderTable(data) {
 
     tbody.innerHTML = sorted.map((row,i) => {
         const strila   = isStrila(row);
-        const rowClass = strila
-            ? 'row-strila' : 'row-hornet';
+        const rowClass = strila ? 'row-strila' : 'row-hornet';
         const posColor = strila
-            ? 'var(--strila-color)'
-            : 'var(--hornet-color)';
+            ? 'var(--strila-color)' : 'var(--hornet-color)';
         let crewColor = '#6ab04c';
         if (row.ekipazh === 'КЕШ')   crewColor = '#c8a84b';
         if (row.ekipazh === 'РАКФОР') crewColor = '#6ab04c';
@@ -2468,18 +2656,15 @@ function renderTable(data) {
 
         return `
         <tr class="${rowClass}">
-            <td style="color:var(--text-dim);
-                font-size:9px;">
+            <td style="color:var(--text-dim);font-size:9px;">
                 ${String(i+1).padStart(2,'0')}
             </td>
             <td>${row.date||'—'}</td>
-            <td style="color:${posColor};
-                font-weight:bold;">
+            <td style="color:${posColor};font-weight:bold;">
                 ${row.pozytsia||'—'}
             </td>
             <td>${row.tsil||'—'}</td>
-            <td style="color:var(--text-dim);
-                font-size:10px;">
+            <td style="color:var(--text-dim);font-size:10px;">
                 ${row.rezultat||'—'}
             </td>
             <td>
@@ -2493,8 +2678,7 @@ function renderTable(data) {
                     ${row.typ_tsili||'—'}
                 </span>
             </td>
-            <td style="color:${crewColor};
-                font-weight:bold;">
+            <td style="color:${crewColor};font-weight:bold;">
                 ${row.ekipazh||'—'}
             </td>
         </tr>`;
@@ -2534,11 +2718,7 @@ const BASE_OPTS = {
     scales: {
         y: {
             beginAtZero: true,
-            ticks: {
-                stepSize:1,
-                font:{size:9},
-                color:'#6b6b5a'
-            },
+            ticks: { stepSize:1, font:{size:9}, color:'#6b6b5a' },
             grid: { color:'rgba(58,58,53,0.25)' }
         },
         x: {
@@ -2552,8 +2732,7 @@ function renderTargetsChart(data) {
     const counts = {};
     data.forEach(r => {
         if (r.typ_tsili && r.typ_tsili.trim())
-            counts[r.typ_tsili] =
-                (counts[r.typ_tsili]||0)+1;
+            counts[r.typ_tsili] = (counts[r.typ_tsili]||0)+1;
     });
     if (charts.targets) charts.targets.destroy();
     charts.targets = new Chart(
@@ -2614,16 +2793,13 @@ function renderPositionsChart(data) {
     data.forEach(r => {
         if (!r.pozytsia) return;
         if (isHornet(r)) {
-            hornet[r.pozytsia] =
-                (hornet[r.pozytsia]||0)+1;
+            hornet[r.pozytsia] = (hornet[r.pozytsia]||0)+1;
             if ((r.rezultat||'').toLowerCase()
                 .includes('уражено'))
-                ur[r.pozytsia] =
-                    (ur[r.pozytsia]||0)+1;
+                ur[r.pozytsia] = (ur[r.pozytsia]||0)+1;
         }
         if (isStrila(r))
-            strila[r.pozytsia] =
-                (strila[r.pozytsia]||0)+1;
+            strila[r.pozytsia] = (strila[r.pozytsia]||0)+1;
     });
 
     const labels = [...new Set([
