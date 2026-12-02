@@ -237,24 +237,16 @@
             margin-bottom: 20px;
         }
 
-        .loading-bar-wrap {
-            width: 260px;
-            height: 3px;
-            background: #2a2a28;
-        }
+        .loading-bar-wrap { width: 260px; height: 3px; background: #2a2a28; }
 
         .loading-bar {
             height: 100%;
-            background: linear-gradient(90deg,
-                var(--accent-dim), var(--accent));
+            background: linear-gradient(90deg, var(--accent-dim), var(--accent));
             box-shadow: 0 0 8px var(--accent);
             animation: load 1.8s ease forwards;
         }
 
-        @keyframes load {
-            from { width: 0; }
-            to   { width: 100%; }
-        }
+        @keyframes load { from { width: 0; } to { width: 100%; } }
 
         .loading-sub {
             font-size: 10px;
@@ -301,10 +293,8 @@
             top: 0; left: 0;
             width: 100%; height: 100%;
             background-image:
-                linear-gradient(rgba(200,168,75,0.04) 1px,
-                    transparent 1px),
-                linear-gradient(90deg,
-                    rgba(200,168,75,0.04) 1px, transparent 1px);
+                linear-gradient(rgba(200,168,75,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(200,168,75,0.04) 1px, transparent 1px);
             background-size: 20px 20px;
             pointer-events: none;
         }
@@ -329,971 +319,387 @@
             50%      { border-bottom-color: #ffee88; }
         }
 
-        .header-weather {
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .weather-title {
-            font-size: 8px;
-            color: var(--text-dim);
-            letter-spacing: 3px;
-            margin-bottom: 2px;
-        }
-
-        .weather-main {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
+        .header-weather { z-index:1; display:flex; flex-direction:column; gap:2px; }
+        .weather-title { font-size:8px; color:var(--text-dim); letter-spacing:3px; margin-bottom:2px; }
+        .weather-main { display:flex; align-items:center; gap:8px; }
         .weather-temp {
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--blue);
-            line-height: 1;
-            transition: color 0.3s;
+            font-family:'Rajdhani',sans-serif;
+            font-size:22px; font-weight:700;
+            color:var(--blue); line-height:1; transition:color 0.3s;
         }
+        .weather-details { display:flex; flex-direction:column; gap:1px; }
+        .weather-item { font-size:9px; color:var(--text-dim); letter-spacing:1px; display:flex; align-items:center; gap:4px; }
+        .weather-item span { color:var(--text); }
 
-        .weather-details {
-            display: flex;
-            flex-direction: column;
-            gap: 1px;
-        }
-
-        .weather-item {
-            font-size: 9px;
-            color: var(--text-dim);
-            letter-spacing: 1px;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .weather-item span { color: var(--text); }
-
-        .header-center { text-align: center; z-index: 1; }
-
+        .header-center { text-align:center; z-index:1; }
         .header-center h1 {
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 20px;
-            font-weight: 700;
-            letter-spacing: 6px;
-            color: var(--accent);
-            text-shadow: 0 0 20px rgba(200,168,75,0.5);
-            line-height: 1.2;
+            font-family:'Rajdhani',sans-serif;
+            font-size:20px; font-weight:700; letter-spacing:6px;
+            color:var(--accent); text-shadow:0 0 20px rgba(200,168,75,0.5); line-height:1.2;
         }
-
-        .header-center .sector {
-            font-size: 9px;
-            color: var(--text-dim);
-            letter-spacing: 5px;
-            margin-top: 1px;
-        }
+        .header-center .sector { font-size:9px; color:var(--text-dim); letter-spacing:5px; margin-top:1px; }
 
         .war-day-header {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(139,0,0,0.32);
-            border: 1px solid rgba(255,68,68,0.4);
-            padding: 2px 8px;
-            margin-top: 3px;
+            display:inline-flex; align-items:center; gap:6px;
+            background:rgba(139,0,0,0.32); border:1px solid rgba(255,68,68,0.4);
+            padding:2px 8px; margin-top:3px;
         }
-
-        .war-day-label { font-size: 8px; color: #ff8888; letter-spacing: 2px; }
-
+        .war-day-label { font-size:8px; color:#ff8888; letter-spacing:2px; }
         .war-day-value {
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 16px;
-            font-weight: 700;
-            color: #ff4444;
-            text-shadow: 0 0 10px rgba(255,68,68,0.6);
-            line-height: 1;
+            font-family:'Rajdhani',sans-serif; font-size:16px; font-weight:700;
+            color:#ff4444; text-shadow:0 0 10px rgba(255,68,68,0.6); line-height:1;
         }
+        .war-day-sub { font-size:8px; color:#ff8888; }
 
-        .war-day-sub { font-size: 8px; color: #ff8888; }
+        .header-alert { z-index:1; display:flex; flex-direction:column; align-items:flex-end; gap:3px; }
+        .alert-title { font-size:8px; color:var(--text-dim); letter-spacing:3px; }
+        .alert-main { display:flex; align-items:center; gap:8px; }
 
-        .header-alert {
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 3px;
-        }
-
-        .alert-title { font-size: 8px; color: var(--text-dim); letter-spacing: 3px; }
-
-        .alert-main { display: flex; align-items: center; gap: 8px; }
-
-        .alert-dot {
-            width: 14px; height: 14px;
-            border-radius: 50%;
-            flex-shrink: 0;
-            transition: all 0.3s;
-        }
-
-        .alert-dot.green {
-            background: var(--green-bright);
-            box-shadow: 0 0 10px rgba(74,140,63,0.8);
-        }
-
-        .alert-dot.yellow {
-            background: #ffcc00;
-            box-shadow: 0 0 12px rgba(255,204,0,0.9);
-            animation: dotPulse 1s ease-in-out infinite;
-        }
-
-        .alert-dot.red {
-            background: #ff2222;
-            box-shadow: 0 0 16px rgba(255,34,34,1);
-            animation: dotPulse 0.5s ease-in-out infinite;
-        }
-
-        .alert-dot.unknown { background: #444; }
+        .alert-dot { width:14px; height:14px; border-radius:50%; flex-shrink:0; transition:all 0.3s; }
+        .alert-dot.green { background:var(--green-bright); box-shadow:0 0 10px rgba(74,140,63,0.8); }
+        .alert-dot.yellow { background:#ffcc00; box-shadow:0 0 12px rgba(255,204,0,0.9); animation:dotPulse 1s ease-in-out infinite; }
+        .alert-dot.red { background:#ff2222; box-shadow:0 0 16px rgba(255,34,34,1); animation:dotPulse 0.5s ease-in-out infinite; }
+        .alert-dot.unknown { background:#444; }
 
         @keyframes dotPulse {
             0%,100% { transform:scale(1); opacity:1; }
             50%      { transform:scale(1.4); opacity:0.7; }
         }
 
-        .alert-city-name {
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 14px;
-            font-weight: 700;
-            letter-spacing: 3px;
-            transition: color 0.3s;
-        }
+        .alert-city-name { font-family:'Rajdhani',sans-serif; font-size:14px; font-weight:700; letter-spacing:3px; transition:color 0.3s; }
+        .alert-city-name.green  { color:var(--green-bright); }
+        .alert-city-name.yellow { color:#ffcc00; }
+        .alert-city-name.red    { color:#ff4444; }
+        .alert-city-name.unknown { color:var(--text-dim); }
 
-        .alert-city-name.green  { color: var(--green-bright); }
-        .alert-city-name.yellow { color: #ffcc00; }
-        .alert-city-name.red    { color: #ff4444; }
-        .alert-city-name.unknown { color: var(--text-dim); }
+        .alert-status-text { font-size:9px; letter-spacing:1px; transition:color 0.3s; }
+        .alert-status-text.green  { color:rgba(74,140,63,0.9); }
+        .alert-status-text.yellow { color:rgba(255,204,0,0.9); }
+        .alert-status-text.red    { color:rgba(255,68,68,1); font-weight:bold; }
+        .alert-status-text.unknown { color:var(--text-dim); }
 
-        .alert-status-text {
-            font-size: 9px;
-            letter-spacing: 1px;
-            transition: color 0.3s;
-        }
-
-        .alert-status-text.green  { color: rgba(74,140,63,0.9); }
-        .alert-status-text.yellow { color: rgba(255,204,0,0.9); }
-        .alert-status-text.red    { color: rgba(255,68,68,1); font-weight:bold; }
-        .alert-status-text.unknown { color: var(--text-dim); }
-
-        .alert-bottom { display: flex; align-items: center; gap: 8px; }
-
-        .alert-time { font-size: 8px; color: var(--text-dim); letter-spacing: 1px; }
+        .alert-bottom { display:flex; align-items:center; gap:8px; }
+        .alert-time { font-size:8px; color:var(--text-dim); letter-spacing:1px; }
 
         .sound-btn {
-            background: transparent;
-            border: 1px solid rgba(58,58,53,0.6);
-            color: var(--text-dim);
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 9px;
-            padding: 1px 6px;
-            cursor: pointer;
-            transition: all 0.2s;
+            background:transparent; border:1px solid rgba(58,58,53,0.6);
+            color:var(--text-dim); font-family:'Share Tech Mono',monospace;
+            font-size:9px; padding:1px 6px; cursor:pointer; transition:all 0.2s;
         }
-
-        .sound-btn:hover { border-color: var(--accent); color: var(--accent); }
-        .sound-btn.muted { border-color: rgba(204,51,51,0.4); color: #cc5555; }
+        .sound-btn:hover { border-color:var(--accent); color:var(--accent); }
+        .sound-btn.muted { border-color:rgba(204,51,51,0.4); color:#cc5555; }
 
         /* ===== DASHBOARD ===== */
         .dashboard {
-            flex: 1;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            padding: 5px 10px;
-            gap: 4px;
-            min-height: 0;
+            flex:1; overflow:hidden; display:flex;
+            flex-direction:column; padding:5px 10px; gap:4px; min-height:0;
         }
 
         /* ===== TOP BARS ===== */
-        .top-bars {
-            display: flex;
-            gap: 5px;
-            flex-shrink: 0;
-        }
+        .top-bars { display:flex; gap:5px; flex-shrink:0; }
 
         .sync-bar {
-            background: var(--panel-bg);
-            backdrop-filter: var(--panel-blur);
-            border: 1px solid rgba(58,58,53,0.55);
-            border-left: 3px solid var(--accent);
-            padding: 4px 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 10px;
-            flex: 1;
+            background:var(--panel-bg); backdrop-filter:var(--panel-blur);
+            border:1px solid rgba(58,58,53,0.55); border-left:3px solid var(--accent);
+            padding:4px 10px; display:flex; justify-content:space-between;
+            align-items:center; font-size:10px; flex:1;
         }
 
         .sync-dot {
-            display: inline-block;
-            width: 6px; height: 6px;
-            background: var(--green-bright);
-            border-radius: 50%;
-            margin-right: 6px;
-            animation: blink 1.2s infinite;
+            display:inline-block; width:6px; height:6px;
+            background:var(--green-bright); border-radius:50%;
+            margin-right:6px; animation:blink 1.2s infinite;
         }
-
         .sync-dot.red    { background:var(--red); animation:none; }
         .sync-dot.yellow { background:var(--yellow); }
 
-        @keyframes blink {
-            0%,100% { opacity:1; }
-            50%      { opacity:0.3; }
-        }
+        @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
 
         .sync-btn {
-            background: rgba(200,168,75,0.1);
-            border: 1px solid var(--accent);
-            color: var(--accent);
-            padding: 2px 10px;
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 10px;
-            letter-spacing: 2px;
-            cursor: pointer;
-            transition: all 0.2s;
+            background:rgba(200,168,75,0.1); border:1px solid var(--accent);
+            color:var(--accent); padding:2px 10px;
+            font-family:'Share Tech Mono',monospace; font-size:10px;
+            letter-spacing:2px; cursor:pointer; transition:all 0.2s;
         }
-
         .sync-btn:hover { background:var(--accent); color:#000; }
 
         .refresh-bar {
-            background: var(--panel-bg);
-            backdrop-filter: var(--panel-blur);
-            border: 1px solid rgba(58,58,53,0.55);
-            padding: 4px 10px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 10px;
-            color: var(--text-dim);
+            background:var(--panel-bg); backdrop-filter:var(--panel-blur);
+            border:1px solid rgba(58,58,53,0.55); padding:4px 10px;
+            display:flex; align-items:center; gap:8px; font-size:10px; color:var(--text-dim);
         }
 
-        .refresh-progress {
-            width: 90px;
-            height: 2px;
-            background: rgba(42,42,40,0.6);
-            overflow: hidden;
-        }
-
-        .refresh-fill {
-            height: 100%;
-            background: var(--accent);
-            transition: width 1s linear;
-        }
+        .refresh-progress { width:90px; height:2px; background:rgba(42,42,40,0.6); overflow:hidden; }
+        .refresh-fill { height:100%; background:var(--accent); transition:width 1s linear; }
 
         /* ===== DROPDOWN ===== */
-        .drop-wrap { position: relative; }
+        .drop-wrap { position:relative; display:inline-block; }
 
         .drop-menu {
             display: none;
             position: absolute;
-            top: calc(100% + 4px);
-            background: rgba(8,8,6,0.97);
+            top: calc(100% + 6px);
+            background: rgba(8,8,6,0.98);
             border: 1px solid var(--accent-dim);
-            backdrop-filter: blur(16px);
+            backdrop-filter: blur(20px);
             min-width: 200px;
-            z-index: 9000;
+            z-index: 99999;
             padding: 10px;
-            box-shadow: 0 8px 32px rgba(0,0,0,0.8);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.9);
         }
 
-        .drop-menu.left  { left: 0; }
-        .drop-menu.right { right: 0; }
+        .drop-menu.left  { left:0; }
+        .drop-menu.right { right:0; }
 
         .drop-menu::before {
-            content: '';
-            position: absolute;
-            top: -1px; left: -1px;
-            width: 10px; height: 10px;
-            border-top: 2px solid var(--accent);
-            border-left: 2px solid var(--accent);
+            content:''; position:absolute; top:-1px; left:-1px;
+            width:10px; height:10px;
+            border-top:2px solid var(--accent); border-left:2px solid var(--accent);
         }
 
         .drop-menu::after {
-            content: '';
-            position: absolute;
-            bottom: -1px; right: -1px;
-            width: 10px; height: 10px;
-            border-bottom: 2px solid var(--accent);
-            border-right: 2px solid var(--accent);
+            content:''; position:absolute; bottom:-1px; right:-1px;
+            width:10px; height:10px;
+            border-bottom:2px solid var(--accent); border-right:2px solid var(--accent);
         }
 
         .drop-menu-title {
-            font-size: 8px;
-            color: var(--text-dim);
-            letter-spacing: 3px;
-            margin-bottom: 8px;
-            padding-bottom: 6px;
-            border-bottom: 1px solid var(--border);
+            font-size:8px; color:var(--text-dim); letter-spacing:3px;
+            margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid var(--border);
         }
 
         .drop-list {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-            max-height: 220px;
-            overflow-y: auto;
-            margin-bottom: 0;
+            display:flex; flex-direction:column; gap:2px;
+            max-height:220px; overflow-y:auto; margin-bottom:0;
         }
 
-        .drop-list::-webkit-scrollbar { width: 3px; }
-        .drop-list::-webkit-scrollbar-track {
-            background: rgba(0,0,0,0.2);
-        }
-        .drop-list::-webkit-scrollbar-thumb {
-            background: var(--accent-dim);
-            border-radius: 2px;
-        }
+        .drop-list::-webkit-scrollbar { width:3px; }
+        .drop-list::-webkit-scrollbar-track { background:rgba(0,0,0,0.2); }
+        .drop-list::-webkit-scrollbar-thumb { background:var(--accent-dim); border-radius:2px; }
 
         .drop-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 8px;
-            cursor: pointer;
-            border-radius: 2px;
-            transition: all 0.15s;
-            font-size: 10px;
-            color: var(--text-dim);
-            letter-spacing: 1px;
-            border: 1px solid transparent;
-            user-select: none;
+            display:flex; align-items:center; gap:8px;
+            padding:7px 10px; cursor:pointer; border-radius:2px;
+            transition:all 0.15s; font-size:11px; color:var(--text-dim);
+            letter-spacing:1px; border:1px solid transparent; user-select:none;
         }
 
         .drop-item:hover {
-            background: rgba(200,168,75,0.1);
-            color: var(--text);
-            border-color: rgba(200,168,75,0.25);
+            background:rgba(200,168,75,0.12);
+            color:var(--text-bright);
+            border-color:rgba(200,168,75,0.3);
         }
 
         .drop-item.selected {
-            color: var(--accent);
-            background: rgba(200,168,75,0.1);
-            border-color: rgba(200,168,75,0.35);
+            color:var(--accent);
+            background:rgba(200,168,75,0.1);
+            border-color:rgba(200,168,75,0.4);
         }
 
         .drop-copy-btn {
-            width: 100%;
-            background: rgba(200,168,75,0.1);
-            border: 1px solid var(--accent);
-            color: var(--accent);
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 10px;
-            letter-spacing: 2px;
-            padding: 7px;
-            cursor: pointer;
-            transition: all 0.2s;
-            margin-top: 8px;
+            width:100%; background:rgba(200,168,75,0.1);
+            border:1px solid var(--accent); color:var(--accent);
+            font-family:'Share Tech Mono',monospace; font-size:10px;
+            letter-spacing:2px; padding:7px; cursor:pointer;
+            transition:all 0.2s; margin-top:8px;
         }
-
-        .drop-copy-btn:hover {
-            background: var(--accent);
-            color: #000;
-        }
+        .drop-copy-btn:hover { background:var(--accent); color:#000; }
 
         .drop-copied {
-            display: none;
-            text-align: center;
-            color: var(--green-bright);
-            font-size: 9px;
-            letter-spacing: 2px;
-            margin-top: 6px;
+            display:none; text-align:center; color:var(--green-bright);
+            font-size:9px; letter-spacing:2px; margin-top:6px;
         }
 
         /* ===== FILTER BAR ===== */
         .filter-bar {
-            background: var(--panel-bg);
-            backdrop-filter: var(--panel-blur);
-            border: 1px solid rgba(58,58,53,0.55);
-            padding: 5px 10px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-            flex-shrink: 0;
+            background:var(--panel-bg); backdrop-filter:var(--panel-blur);
+            border:1px solid rgba(58,58,53,0.55); padding:5px 10px;
+            display:flex; align-items:center; gap:6px; flex-wrap:wrap; flex-shrink:0;
         }
 
-        .filter-group {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .filter-group-label {
-            font-size: 8px;
-            letter-spacing: 2px;
-            color: var(--text-dim);
-            white-space: nowrap;
-        }
-
-        .filter-sep {
-            width: 1px;
-            height: 18px;
-            background: rgba(58,58,53,0.8);
-            margin: 0 4px;
-        }
+        .filter-group { display:flex; align-items:center; gap:4px; }
+        .filter-group-label { font-size:8px; letter-spacing:2px; color:var(--text-dim); white-space:nowrap; }
+        .filter-sep { width:1px; height:18px; background:rgba(58,58,53,0.8); margin:0 4px; }
 
         .fbtn {
-            position: relative;
-            background: rgba(0,0,0,0.35);
-            border: 1px solid rgba(58,58,53,0.7);
-            color: var(--text-dim);
-            padding: 3px 10px;
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 10px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            white-space: nowrap;
-            overflow: hidden;
-            letter-spacing: 1px;
+            position:relative; background:rgba(0,0,0,0.35);
+            border:1px solid rgba(58,58,53,0.7); color:var(--text-dim);
+            padding:3px 10px; font-family:'Share Tech Mono',monospace;
+            font-size:10px; cursor:pointer; transition:all 0.25s ease;
+            white-space:nowrap; overflow:hidden; letter-spacing:1px;
         }
 
         .fbtn::before {
-            content: '';
-            position: absolute;
-            top: 0; left: -100%;
-            width: 60%; height: 100%;
-            background: linear-gradient(90deg,
-                transparent, rgba(255,255,255,0.08), transparent);
-            transition: left 0.4s ease;
+            content:''; position:absolute; top:0; left:-100%;
+            width:60%; height:100%;
+            background:linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+            transition:left 0.4s ease;
         }
-
-        .fbtn:hover::before { left: 150%; }
-
-        .fbtn:hover {
-            color: var(--text-bright);
-            border-color: rgba(200,168,75,0.4);
-            background: rgba(200,168,75,0.06);
-        }
+        .fbtn:hover::before { left:150%; }
+        .fbtn:hover { color:var(--text-bright); border-color:rgba(200,168,75,0.4); background:rgba(200,168,75,0.06); }
 
         .fbtn.date-active {
-            background: rgba(200,168,75,0.14);
-            border-color: var(--accent);
-            color: var(--accent);
-            box-shadow: 0 0 10px rgba(200,168,75,0.2);
+            background:rgba(200,168,75,0.14); border-color:var(--accent);
+            color:var(--accent); box-shadow:0 0 10px rgba(200,168,75,0.2);
         }
 
-        .fbtn.btn-hornet {
-            border-color: rgba(200,168,75,0.3);
-            color: rgba(200,168,75,0.7);
-        }
+        .fbtn.btn-hornet { border-color:rgba(200,168,75,0.3); color:rgba(200,168,75,0.7); }
+        .fbtn.btn-hornet:hover { border-color:var(--hornet-color); color:var(--hornet-color); background:rgba(200,168,75,0.1); }
+        .fbtn.btn-hornet.active { background:rgba(200,168,75,0.18); border-color:var(--hornet-color); color:var(--hornet-color); box-shadow:0 0 14px rgba(200,168,75,0.35); }
 
-        .fbtn.btn-hornet:hover {
-            border-color: var(--hornet-color);
-            color: var(--hornet-color);
-            background: rgba(200,168,75,0.1);
-        }
+        .fbtn.btn-strila { border-color:rgba(74,144,217,0.3); color:rgba(74,144,217,0.7); }
+        .fbtn.btn-strila:hover { border-color:var(--strila-color); color:var(--strila-color); background:rgba(74,144,217,0.1); }
+        .fbtn.btn-strila.active { background:rgba(74,144,217,0.18); border-color:var(--strila-color); color:var(--strila-color); box-shadow:0 0 14px rgba(74,144,217,0.35); }
 
-        .fbtn.btn-hornet.active {
-            background: rgba(200,168,75,0.18);
-            border-color: var(--hornet-color);
-            color: var(--hornet-color);
-            box-shadow: 0 0 14px rgba(200,168,75,0.35);
-        }
-
-        .fbtn.btn-strila {
-            border-color: rgba(74,144,217,0.3);
-            color: rgba(74,144,217,0.7);
-        }
-
-        .fbtn.btn-strila:hover {
-            border-color: var(--strila-color);
-            color: var(--strila-color);
-            background: rgba(74,144,217,0.1);
-        }
-
-        .fbtn.btn-strila.active {
-            background: rgba(74,144,217,0.18);
-            border-color: var(--strila-color);
-            color: var(--strila-color);
-            box-shadow: 0 0 14px rgba(74,144,217,0.35);
-        }
-
-        .filter-active-info {
-            margin-left: auto;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
+        .filter-active-info { margin-left:auto; display:flex; align-items:center; gap:6px; }
 
         .filter-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 2px 8px;
-            font-size: 9px;
-            letter-spacing: 1px;
-            border-radius: 2px;
-            animation: tagAppear 0.3s ease;
+            display:inline-flex; align-items:center; gap:4px;
+            padding:2px 8px; font-size:9px; letter-spacing:1px;
+            border-radius:2px; animation:tagAppear 0.3s ease;
         }
 
-        @keyframes tagAppear {
-            from { opacity:0; transform:scale(0.8); }
-            to   { opacity:1; transform:scale(1); }
-        }
+        @keyframes tagAppear { from { opacity:0; transform:scale(0.8); } to { opacity:1; transform:scale(1); } }
 
-        .filter-tag.tag-date {
-            background: rgba(200,168,75,0.12);
-            border: 1px solid rgba(200,168,75,0.4);
-            color: var(--accent);
-        }
-
-        .filter-tag.tag-hornet {
-            background: rgba(200,168,75,0.12);
-            border: 1px solid rgba(200,168,75,0.4);
-            color: var(--hornet-color);
-        }
-
-        .filter-tag.tag-strila {
-            background: rgba(74,144,217,0.12);
-            border: 1px solid rgba(74,144,217,0.4);
-            color: var(--strila-color);
-        }
-
-        .filter-tag .tag-close {
-            cursor: pointer;
-            opacity: 0.6;
-            font-size: 10px;
-        }
-
-        .filter-tag .tag-close:hover { opacity: 1; }
+        .filter-tag.tag-date { background:rgba(200,168,75,0.12); border:1px solid rgba(200,168,75,0.4); color:var(--accent); }
+        .filter-tag.tag-hornet { background:rgba(200,168,75,0.12); border:1px solid rgba(200,168,75,0.4); color:var(--hornet-color); }
+        .filter-tag.tag-strila { background:rgba(74,144,217,0.12); border:1px solid rgba(74,144,217,0.4); color:var(--strila-color); }
+        .filter-tag .tag-close { cursor:pointer; opacity:0.6; font-size:10px; }
+        .filter-tag .tag-close:hover { opacity:1; }
 
         /* ===== STATS BLOCK ===== */
-        .stats-block {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4px;
-            flex-shrink: 0;
-        }
+        .stats-block { display:grid; grid-template-columns:1fr 1fr; gap:4px; flex-shrink:0; }
 
         .section-hornet {
-            background: var(--hornet-bg);
-            backdrop-filter: var(--panel-blur);
-            border: 1px solid var(--hornet-border);
-            border-left: 3px solid var(--hornet-color);
-            padding: 5px 8px;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s ease;
+            background:var(--hornet-bg); backdrop-filter:var(--panel-blur);
+            border:1px solid var(--hornet-border); border-left:3px solid var(--hornet-color);
+            padding:5px 8px; position:relative; overflow:hidden; transition:all 0.3s ease;
         }
-
         .section-hornet::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 1px;
-            background: linear-gradient(90deg,
-                transparent, rgba(200,168,75,0.6), transparent);
+            content:''; position:absolute; top:0; left:0; right:0; height:1px;
+            background:linear-gradient(90deg, transparent, rgba(200,168,75,0.6), transparent);
         }
 
         .section-strila {
-            background: var(--strila-bg);
-            backdrop-filter: var(--panel-blur);
-            border: 1px solid var(--strila-border);
-            border-left: 3px solid var(--strila-color);
-            padding: 5px 8px;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s ease;
+            background:var(--strila-bg); backdrop-filter:var(--panel-blur);
+            border:1px solid var(--strila-border); border-left:3px solid var(--strila-color);
+            padding:5px 8px; position:relative; overflow:hidden; transition:all 0.3s ease;
         }
-
         .section-strila::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 1px;
-            background: linear-gradient(90deg,
-                transparent, rgba(74,144,217,0.6), transparent);
+            content:''; position:absolute; top:0; left:0; right:0; height:1px;
+            background:linear-gradient(90deg, transparent, rgba(74,144,217,0.6), transparent);
         }
 
-        .section-hornet.section-active {
-            background: rgba(200,168,75,0.12);
-            border-color: rgba(200,168,75,0.6);
-            box-shadow: 0 0 20px rgba(200,168,75,0.15);
-        }
+        .section-hornet.section-active { background:rgba(200,168,75,0.12); border-color:rgba(200,168,75,0.6); box-shadow:0 0 20px rgba(200,168,75,0.15); }
+        .section-strila.section-active { background:rgba(74,144,217,0.12); border-color:rgba(74,144,217,0.6); box-shadow:0 0 20px rgba(74,144,217,0.15); }
 
-        .section-strila.section-active {
-            background: rgba(74,144,217,0.12);
-            border-color: rgba(74,144,217,0.6);
-            box-shadow: 0 0 20px rgba(74,144,217,0.15);
-        }
+        .section-header { display:flex; align-items:center; gap:8px; margin-bottom:4px; padding-bottom:3px; }
+        .section-header.hornet { border-bottom:1px solid var(--hornet-border); }
+        .section-header.strila { border-bottom:1px solid var(--strila-border); }
+        .section-icon { font-size:13px; }
+        .section-name { font-family:'Rajdhani',sans-serif; font-size:13px; font-weight:700; letter-spacing:5px; }
+        .section-name.hornet { color:var(--hornet-color); }
+        .section-name.strila { color:var(--strila-color); }
 
-        .section-header {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 4px;
-            padding-bottom: 3px;
-        }
+        .mini-cards { display:grid; gap:4px; }
+        .mini-cards.hornet-cards { grid-template-columns:repeat(4,1fr); }
+        .mini-cards.strila-cards { grid-template-columns:repeat(4,1fr); }
 
-        .section-header.hornet {
-            border-bottom: 1px solid var(--hornet-border);
-        }
+        .mini-card { background:rgba(0,0,0,0.22); border:1px solid rgba(58,58,53,0.35); padding:5px 7px; transition:all 0.2s; }
+        .mini-card:hover { transform:translateY(-1px); }
+        .mini-card.h { border-top:2px solid var(--hornet-color); }
+        .mini-card.h .mc-value { color:var(--hornet-color); }
+        .mini-card.s { border-top:2px solid var(--strila-color); }
+        .mini-card.s .mc-value { color:var(--strila-color); }
+        .mini-card.h.green { border-top-color:var(--green-bright); }
+        .mini-card.h.green .mc-value { color:var(--green-bright); }
+        .mini-card.h.red { border-top-color:var(--red); }
+        .mini-card.h.red .mc-value { color:var(--red); }
+        .mini-card.h.orange { border-top-color:var(--orange); }
+        .mini-card.h.orange .mc-value { color:var(--orange); }
+        .mini-card.s.green { border-top-color:var(--green-bright); }
+        .mini-card.s.green .mc-value { color:var(--green-bright); }
+        .mini-card.s.red { border-top-color:var(--red); }
+        .mini-card.s.red .mc-value { color:var(--red); }
+        .mini-card.s.orange { border-top-color:var(--orange); }
+        .mini-card.s.orange .mc-value { color:var(--orange); }
 
-        .section-header.strila {
-            border-bottom: 1px solid var(--strila-border);
-        }
-
-        .section-icon { font-size: 13px; }
-
-        .section-name {
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 5px;
-        }
-
-        .section-name.hornet { color: var(--hornet-color); }
-        .section-name.strila { color: var(--strila-color); }
-
-        .mini-cards { display: grid; gap: 4px; }
-
-        .mini-cards.hornet-cards {
-            grid-template-columns: repeat(4, 1fr);
-        }
-
-        .mini-cards.strila-cards {
-            grid-template-columns: repeat(4, 1fr);
-        }
-
-        .mini-card {
-            background: rgba(0,0,0,0.22);
-            border: 1px solid rgba(58,58,53,0.35);
-            padding: 5px 7px;
-            transition: all 0.2s;
-        }
-
-        .mini-card:hover { transform: translateY(-1px); }
-
-        .mini-card.h { border-top: 2px solid var(--hornet-color); }
-        .mini-card.h .mc-value { color: var(--hornet-color); }
-        .mini-card.s { border-top: 2px solid var(--strila-color); }
-        .mini-card.s .mc-value { color: var(--strila-color); }
-        .mini-card.h.green { border-top-color: var(--green-bright); }
-        .mini-card.h.green .mc-value { color: var(--green-bright); }
-        .mini-card.h.red { border-top-color: var(--red); }
-        .mini-card.h.red .mc-value { color: var(--red); }
-        .mini-card.h.orange { border-top-color: var(--orange); }
-        .mini-card.h.orange .mc-value { color: var(--orange); }
-        .mini-card.s.green { border-top-color: var(--green-bright); }
-        .mini-card.s.green .mc-value { color: var(--green-bright); }
-        .mini-card.s.red { border-top-color: var(--red); }
-        .mini-card.s.red .mc-value { color: var(--red); }
-        .mini-card.s.orange { border-top-color: var(--orange); }
-        .mini-card.s.orange .mc-value { color: var(--orange); }
-
-        .mc-label {
-            font-size: 7px;
-            letter-spacing: 1px;
-            color: var(--text-dim);
-            margin-bottom: 2px;
-        }
-
-        .mc-value {
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 26px;
-            font-weight: 700;
-            line-height: 1;
-        }
-
-        .mc-sub {
-            font-size: 7px;
-            color: var(--text-dim);
-            margin-top: 2px;
-            white-space: normal;
-            line-height: 1.3;
-            word-break: break-word;
-        }
+        .mc-label { font-size:7px; letter-spacing:1px; color:var(--text-dim); margin-bottom:2px; }
+        .mc-value { font-family:'Rajdhani',sans-serif; font-size:26px; font-weight:700; line-height:1; }
+        .mc-sub { font-size:7px; color:var(--text-dim); margin-top:2px; white-space:normal; line-height:1.3; word-break:break-word; }
 
         /* ===== MAIN CONTENT ===== */
-        .main-content {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 4px;
-            flex: 1;
-            min-height: 0;
-        }
-
-        .charts-col {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            min-height: 0;
-        }
+        .main-content { display:grid; grid-template-columns:1fr 2fr; gap:4px; flex:1; min-height:0; }
+        .charts-col { display:flex; flex-direction:column; gap:4px; min-height:0; }
 
         .panel {
-            background: var(--panel-bg);
-            backdrop-filter: var(--panel-blur);
-            border: 1px solid rgba(58,58,53,0.5);
-            padding: 7px;
-            position: relative;
-            overflow: hidden;
-            flex: 1;
-            min-height: 0;
-            display: flex;
-            flex-direction: column;
-            transition: all 0.2s;
+            background:var(--panel-bg); backdrop-filter:var(--panel-blur);
+            border:1px solid rgba(58,58,53,0.5); padding:7px; position:relative;
+            overflow:hidden; flex:1; min-height:0; display:flex; flex-direction:column; transition:all 0.2s;
         }
-
-        .panel:hover {
-            background: rgba(10,10,8,0.56);
-            border-color: rgba(200,168,75,0.3);
-        }
-
-        .panel::before {
-            content: '';
-            position: absolute;
-            top: -1px; left: -1px;
-            width: 8px; height: 8px;
-            border-top: 2px solid var(--accent);
-            border-left: 2px solid var(--accent);
-        }
-
-        .panel::after {
-            content: '';
-            position: absolute;
-            bottom: -1px; right: -1px;
-            width: 8px; height: 8px;
-            border-bottom: 2px solid var(--accent);
-            border-right: 2px solid var(--accent);
-        }
+        .panel:hover { background:rgba(10,10,8,0.56); border-color:rgba(200,168,75,0.3); }
+        .panel::before { content:''; position:absolute; top:-1px; left:-1px; width:8px; height:8px; border-top:2px solid var(--accent); border-left:2px solid var(--accent); }
+        .panel::after  { content:''; position:absolute; bottom:-1px; right:-1px; width:8px; height:8px; border-bottom:2px solid var(--accent); border-right:2px solid var(--accent); }
 
         .panel-title {
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 9px;
-            letter-spacing: 3px;
-            color: var(--accent);
-            margin-bottom: 4px;
-            padding-bottom: 3px;
-            border-bottom: 1px solid rgba(58,58,53,0.5);
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            flex-shrink: 0;
+            font-family:'Rajdhani',sans-serif; font-size:9px; letter-spacing:3px;
+            color:var(--accent); margin-bottom:4px; padding-bottom:3px;
+            border-bottom:1px solid rgba(58,58,53,0.5); display:flex; align-items:center; gap:4px; flex-shrink:0;
         }
-
-        .panel-title::before {
-            content: '▮';
-            font-size: 6px;
-            color: var(--accent-dim);
-        }
-
-        .panel canvas { flex: 1; min-height: 0 !important; }
+        .panel-title::before { content:'▮'; font-size:6px; color:var(--accent-dim); }
+        .panel canvas { flex:1; min-height:0 !important; }
 
         /* ===== TABLE ===== */
         .table-panel {
-            background: var(--panel-bg);
-            backdrop-filter: var(--panel-blur);
-            border: 1px solid rgba(58,58,53,0.5);
-            padding: 7px;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            min-height: 0;
+            background:var(--panel-bg); backdrop-filter:var(--panel-blur);
+            border:1px solid rgba(58,58,53,0.5); padding:7px; position:relative;
+            display:flex; flex-direction:column; min-height:0;
         }
+        .table-panel::before { content:''; position:absolute; top:-1px; left:-1px; width:8px; height:8px; border-top:2px solid var(--accent); border-left:2px solid var(--accent); }
+        .table-panel::after  { content:''; position:absolute; bottom:-1px; right:-1px; width:8px; height:8px; border-bottom:2px solid var(--accent); border-right:2px solid var(--accent); }
 
-        .table-panel::before {
-            content: '';
-            position: absolute;
-            top: -1px; left: -1px;
-            width: 8px; height: 8px;
-            border-top: 2px solid var(--accent);
-            border-left: 2px solid var(--accent);
-        }
+        .table-header-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; padding-bottom:4px; border-bottom:1px solid rgba(58,58,53,0.5); flex-shrink:0; }
+        .table-title { font-family:'Rajdhani',sans-serif; font-size:10px; letter-spacing:3px; color:var(--accent); display:flex; align-items:center; gap:5px; }
+        .table-title::before { content:'▮'; font-size:7px; color:var(--accent-dim); }
+        .table-count { font-size:9px; color:var(--text-dim); }
 
-        .table-panel::after {
-            content: '';
-            position: absolute;
-            bottom: -1px; right: -1px;
-            width: 8px; height: 8px;
-            border-bottom: 2px solid var(--accent);
-            border-right: 2px solid var(--accent);
-        }
+        .table-scroll { flex:1; overflow-y:auto; min-height:0; }
+        .table-scroll::-webkit-scrollbar { width:3px; }
+        .table-scroll::-webkit-scrollbar-track { background:rgba(0,0,0,0.2); }
+        .table-scroll::-webkit-scrollbar-thumb { background:var(--accent-dim); border-radius:2px; }
 
-        .table-header-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 4px;
-            padding-bottom: 4px;
-            border-bottom: 1px solid rgba(58,58,53,0.5);
-            flex-shrink: 0;
-        }
+        .mil-table { width:100%; border-collapse:collapse; font-size:11px; }
+        .mil-table thead tr { border-bottom:1px solid var(--accent-dim); position:sticky; top:0; z-index:1; }
+        .mil-table th { padding:4px 7px; text-align:left; letter-spacing:2px; font-size:8px; color:var(--accent); font-weight:normal; background:rgba(8,8,6,0.92); backdrop-filter:blur(8px); }
+        .mil-table td { padding:4px 7px; border-bottom:1px solid rgba(58,58,53,0.18); color:var(--text); font-size:11px; transition:all 0.1s; white-space:nowrap; }
 
-        .table-title {
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 10px;
-            letter-spacing: 3px;
-            color: var(--accent);
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
+        .mil-table tbody tr.row-hornet:hover td { background:rgba(200,168,75,0.07); color:var(--text-bright); }
+        .mil-table tbody tr.row-hornet:hover { box-shadow:inset 3px 0 0 var(--hornet-color); }
+        .mil-table tbody tr.row-strila td { background:rgba(74,144,217,0.04); }
+        .mil-table tbody tr.row-strila:hover td { background:rgba(74,144,217,0.1); color:var(--text-bright); }
+        .mil-table tbody tr.row-strila { box-shadow:inset 3px 0 0 var(--strila-color); }
 
-        .table-title::before {
-            content: '▮';
-            font-size: 7px;
-            color: var(--accent-dim);
-        }
+        .status-pill { display:inline-block; padding:1px 6px; font-size:9px; letter-spacing:1px; border-radius:2px; }
+        .status-destroyed { background:rgba(204,51,51,0.18); border:1px solid rgba(204,51,51,0.45); color:#e05555; }
+        .status-partial   { background:rgba(204,102,51,0.18); border:1px solid rgba(204,102,51,0.45); color:var(--orange); }
+        .status-loss      { background:rgba(100,100,100,0.18); border:1px solid rgba(100,100,100,0.4); color:#aaa; }
+        .status-unknown   { background:rgba(171,71,188,0.18); border:1px solid rgba(171,71,188,0.4); color:#ce93d8; }
 
-        .table-count { font-size: 9px; color: var(--text-dim); }
+        .type-badge { display:inline-block; padding:1px 5px; font-size:9px; background:rgba(200,168,75,0.07); border:1px solid rgba(58,58,53,0.5); color:var(--text-dim); }
 
-        .table-scroll {
-            flex: 1;
-            overflow-y: auto;
-            min-height: 0;
-        }
-
-        .table-scroll::-webkit-scrollbar { width: 3px; }
-        .table-scroll::-webkit-scrollbar-track {
-            background: rgba(0,0,0,0.2);
-        }
-        .table-scroll::-webkit-scrollbar-thumb {
-            background: var(--accent-dim);
-            border-radius: 2px;
-        }
-
-        .mil-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 11px;
-        }
-
-        .mil-table thead tr {
-            border-bottom: 1px solid var(--accent-dim);
-            position: sticky;
-            top: 0;
-            z-index: 1;
-        }
-
-        .mil-table th {
-            padding: 4px 7px;
-            text-align: left;
-            letter-spacing: 2px;
-            font-size: 8px;
-            color: var(--accent);
-            font-weight: normal;
-            background: rgba(8,8,6,0.92);
-            backdrop-filter: blur(8px);
-        }
-
-        .mil-table td {
-            padding: 4px 7px;
-            border-bottom: 1px solid rgba(58,58,53,0.18);
-            color: var(--text);
-            font-size: 11px;
-            transition: all 0.1s;
-            white-space: nowrap;
-        }
-
-        .mil-table tbody tr.row-hornet:hover td {
-            background: rgba(200,168,75,0.07);
-            color: var(--text-bright);
-        }
-        .mil-table tbody tr.row-hornet:hover {
-            box-shadow: inset 3px 0 0 var(--hornet-color);
-        }
-        .mil-table tbody tr.row-strila td {
-            background: rgba(74,144,217,0.04);
-        }
-        .mil-table tbody tr.row-strila:hover td {
-            background: rgba(74,144,217,0.1);
-            color: var(--text-bright);
-        }
-        .mil-table tbody tr.row-strila {
-            box-shadow: inset 3px 0 0 var(--strila-color);
-        }
-
-        .status-pill {
-            display: inline-block;
-            padding: 1px 6px;
-            font-size: 9px;
-            letter-spacing: 1px;
-            border-radius: 2px;
-        }
-
-        .status-destroyed {
-            background: rgba(204,51,51,0.18);
-            border: 1px solid rgba(204,51,51,0.45);
-            color: #e05555;
-        }
-        .status-partial {
-            background: rgba(204,102,51,0.18);
-            border: 1px solid rgba(204,102,51,0.45);
-            color: var(--orange);
-        }
-        .status-loss {
-            background: rgba(100,100,100,0.18);
-            border: 1px solid rgba(100,100,100,0.4);
-            color: #aaa;
-        }
-        .status-unknown {
-            background: rgba(171,71,188,0.18);
-            border: 1px solid rgba(171,71,188,0.4);
-            color: #ce93d8;
-        }
-
-        .type-badge {
-            display: inline-block;
-            padding: 1px 5px;
-            font-size: 9px;
-            background: rgba(200,168,75,0.07);
-            border: 1px solid rgba(58,58,53,0.5);
-            color: var(--text-dim);
-        }
-
-        /* ===== ERROR ===== */
-        .error-msg {
-            background: rgba(204,51,51,0.14);
-            border: 1px solid var(--red);
-            color: #e05555;
-            padding: 4px 10px;
-            font-size: 10px;
-            display: none;
-            flex-shrink: 0;
-        }
+        .error-msg { background:rgba(204,51,51,0.14); border:1px solid var(--red); color:#e05555; padding:4px 10px; font-size:10px; display:none; flex-shrink:0; }
 
         /* ===== FOOTER ===== */
-        .footer {
-            background: rgba(6,6,4,0.8);
-            backdrop-filter: var(--panel-blur);
-            border-top: 2px solid rgba(139,0,0,0.65);
-            padding: 4px;
-            text-align: center;
-            flex-shrink: 0;
-        }
-
+        .footer { background:rgba(6,6,4,0.8); backdrop-filter:var(--panel-blur); border-top:2px solid rgba(139,0,0,0.65); padding:4px; text-align:center; flex-shrink:0; }
         .footer-text {
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 10px;
-            color: #ff4444;
-            text-shadow:
-                0 0 16px rgba(255,68,68,0.6),
-                0 0 32px rgba(255,68,68,0.3);
-            animation: warPulse 3s ease-in-out infinite;
+            font-family:'Rajdhani',sans-serif; font-size:13px; font-weight:700;
+            letter-spacing:10px; color:#ff4444;
+            text-shadow:0 0 16px rgba(255,68,68,0.6), 0 0 32px rgba(255,68,68,0.3);
+            animation:warPulse 3s ease-in-out infinite;
         }
-
         @keyframes warPulse {
-            0%,100% {
-                text-shadow:
-                    0 0 16px rgba(255,68,68,0.6),
-                    0 0 32px rgba(255,68,68,0.3);
-            }
-            50% {
-                text-shadow:
-                    0 0 28px rgba(255,68,68,0.9),
-                    0 0 50px rgba(255,68,68,0.5);
-            }
+            0%,100% { text-shadow:0 0 16px rgba(255,68,68,0.6), 0 0 32px rgba(255,68,68,0.3); }
+            50%      { text-shadow:0 0 28px rgba(255,68,68,0.9), 0 0 50px rgba(255,68,68,0.5); }
         }
     </style>
 </head>
@@ -1317,9 +723,7 @@
                 placeholder="••••••••"
                 onkeydown="if(event.key==='Enter') doLogin()">
         </div>
-        <button class="login-btn" onclick="doLogin()">
-            ▶ УВІЙТИ В СИСТЕМУ
-        </button>
+        <button class="login-btn" onclick="doLogin()">▶ УВІЙТИ В СИСТЕМУ</button>
         <div class="login-error"    id="loginError"></div>
         <div class="login-attempts" id="loginAttempts"></div>
     </div>
@@ -1329,9 +733,7 @@
 <div class="loading-screen" id="loadingScreen">
     <div class="loading-emblem">⚔</div>
     <div class="loading-text">ЗАВАНТАЖЕННЯ</div>
-    <div class="loading-bar-wrap">
-        <div class="loading-bar"></div>
-    </div>
+    <div class="loading-bar-wrap"><div class="loading-bar"></div></div>
     <div class="loading-sub">ПІДКЛЮЧЕННЯ...</div>
 </div>
 
@@ -1345,15 +747,9 @@
         <div class="weather-main">
             <div class="weather-temp" id="weatherTemp">—°</div>
             <div class="weather-details">
-                <div class="weather-item">
-                    💨 <span id="weatherWind">—</span> м/с
-                </div>
-                <div class="weather-item">
-                    ☁️ <span id="weatherCloud">—</span>%
-                </div>
-                <div class="weather-item">
-                    👁️ <span id="weatherVis">—</span> км
-                </div>
+                <div class="weather-item">💨 <span id="weatherWind">—</span> м/с</div>
+                <div class="weather-item">☁️ <span id="weatherCloud">—</span>%</div>
+                <div class="weather-item">👁️ <span id="weatherVis">—</span> км</div>
             </div>
         </div>
     </div>
@@ -1373,16 +769,13 @@
         <div class="alert-main">
             <div class="alert-dot unknown" id="alertDot"></div>
             <div>
-                <div class="alert-city-name unknown"
-                     id="alertCityName">КИЇВ</div>
-                <div class="alert-status-text unknown"
-                     id="alertStatusText">ЗАВАНТАЖЕННЯ...</div>
+                <div class="alert-city-name unknown" id="alertCityName">КИЇВ</div>
+                <div class="alert-status-text unknown" id="alertStatusText">ЗАВАНТАЖЕННЯ...</div>
             </div>
         </div>
         <div class="alert-bottom">
             <div class="alert-time" id="alertTime"></div>
-            <button class="sound-btn" id="soundBtn"
-                onclick="toggleSound()">🔊 ЗВУК</button>
+            <button class="sound-btn" id="soundBtn" onclick="toggleSound()">🔊 ЗВУК</button>
         </div>
     </div>
 </div>
@@ -1398,87 +791,50 @@
                     <span class="sync-dot" id="syncDot"></span>
                     <span id="syncStatus">ЧИТАННЯ...</span>
                 </span>
-                <span style="color:var(--text-dim);"
-                      id="rowCount"></span>
+                <span style="color:var(--text-dim);" id="rowCount"></span>
             </div>
-            <div style="display:flex;gap:6px;position:relative;">
-                <button class="sync-btn" onclick="loadData()">
-                    ⟳ ОНОВИТИ
-                </button>
+            <div style="display:flex;gap:6px;">
+                <button class="sync-btn" onclick="loadData()">⟳ ОНОВИТИ</button>
 
-                <!-- КНОПКА ЗВІТ -->
-                <div class="drop-wrap">
+                <!-- ЗВІТ -->
+                <div class="drop-wrap" id="reportWrap">
                     <button class="sync-btn"
-                        style="border-color:var(--green-bright);
-                        color:var(--green-bright);"
-                        onclick="toggleMenu('reportMenu')">
+                        style="border-color:var(--green-bright);color:var(--green-bright);"
+                        onclick="openMenu('reportMenu','reportWrap')">
                         📋 ЗВІТ ▾
                     </button>
-                    <div class="drop-menu right"
-                         id="reportMenu">
-                        <div class="drop-menu-title">
-                            📅 ВИБЕРИ ПЕРІОД
-                        </div>
-                        <div class="drop-list"
-                             id="reportDateList">
-                            <div class="drop-item"
-                                style="color:var(--text-dim);">
-                                Завантаження...
-                            </div>
-                        </div>
-                        <button class="drop-copy-btn"
-                            onclick="generateReport()">
+                    <div class="drop-menu right" id="reportMenu">
+                        <div class="drop-menu-title">📅 ВИБЕРИ ПЕРІОД</div>
+                        <div class="drop-list" id="reportDateList"></div>
+                        <button class="drop-copy-btn" onclick="generateReport()">
                             📋 СКОПІЮВАТИ ЗВІТ
                         </button>
-                        <div class="drop-copied"
-                             id="reportCopied">
-                            ✅ СКОПІЙОВАНО!
-                        </div>
+                        <div class="drop-copied" id="reportCopied">✅ СКОПІЙОВАНО!</div>
                     </div>
                 </div>
             </div>
         </div>
         <div class="refresh-bar">
-            <span>🔄
-                <b style="color:var(--accent)"
-                   id="nextRefresh">30</b>с
-            </span>
+            <span>🔄 <b style="color:var(--accent)" id="nextRefresh">30</b>с</span>
             <div class="refresh-progress">
-                <div class="refresh-fill" id="refreshFill"
-                     style="width:0%"></div>
+                <div class="refresh-fill" id="refreshFill" style="width:0%"></div>
             </div>
         </div>
     </div>
 
     <!-- FILTER BAR -->
     <div class="filter-bar">
-
-        <!-- ДАТА — випадаюче меню -->
+        <!-- ДАТА -->
         <div class="filter-group">
-            <div class="drop-wrap">
-                <button class="fbtn"
-                    id="dateBtnLabel"
-                    onclick="toggleMenu('dateMenu')"
-                    style="display:flex;align-items:center;
-                    gap:6px;min-width:140px;">
-                    📅 ДАТА:&nbsp;
-                    <span id="dateLabel"
-                        style="color:var(--accent);">
-                        ВСІ
-                    </span>&nbsp;▾
+            <div class="drop-wrap" id="dateWrap">
+                <button class="fbtn" id="dateBtnLabel"
+                    onclick="openMenu('dateMenu','dateWrap')"
+                    style="display:flex;align-items:center;gap:6px;min-width:150px;">
+                    📅 ДАТА: <span id="dateLabel" style="color:var(--accent);">ВСІ</span> ▾
                 </button>
-                <div class="drop-menu left"
-                     id="dateMenu">
-                    <div class="drop-menu-title">
-                        📅 ВИБЕРИ ДАТУ
-                    </div>
-                    <div class="drop-list"
-                         id="dateDropList">
-                        <div class="drop-item"
-                            style="color:var(--text-dim);">
-                            Завантаження...
-                        </div>
-                    </div>
+                <div class="drop-menu left" id="dateMenu">
+                    <div class="drop-menu-title">📅 ВИБЕРИ ДАТУ</div>
+                    <div class="drop-list" id="dateDropList"></div>
                 </div>
             </div>
         </div>
@@ -1488,21 +844,13 @@
         <!-- ПІДРОЗДІЛ -->
         <div class="filter-group">
             <span class="filter-group-label">🎯 ПІДРОЗДІЛ</span>
-            <button class="fbtn btn-hornet"
-                id="filter-unit-hornet"
-                onclick="setUnitFilter('hornet')">
-                🚁 УДАРНІ
-            </button>
-            <button class="fbtn btn-strila"
-                id="filter-unit-strila"
-                onclick="setUnitFilter('strila')">
-                🛡 ПЕРЕХОПЛЮВАЧІ
-            </button>
+            <button class="fbtn btn-hornet" id="filter-unit-hornet"
+                onclick="setUnitFilter('hornet')">🚁 УДАРНІ</button>
+            <button class="fbtn btn-strila" id="filter-unit-strila"
+                onclick="setUnitFilter('strila')">🛡 ПЕРЕХОПЛЮВАЧІ</button>
         </div>
 
-        <!-- АКТИВНІ ТЕГИ -->
-        <div class="filter-active-info"
-             id="filterActiveTags"></div>
+        <div class="filter-active-info" id="filterActiveTags"></div>
     </div>
 
     <div class="error-msg" id="errorMsg"></div>
@@ -1589,10 +937,8 @@
             <div class="table-header-row">
                 <div class="table-title">ОПЕРАТИВНИЙ ЖУРНАЛ</div>
                 <div style="display:flex;gap:8px;align-items:center;">
-                    <span style="font-size:9px;
-                        color:var(--hornet-color);">▌ УДАРНІ</span>
-                    <span style="font-size:9px;
-                        color:var(--strila-color);">▌ ПЕРЕХОПЛЕННЯ</span>
+                    <span style="font-size:9px;color:var(--hornet-color);">▌ УДАРНІ</span>
+                    <span style="font-size:9px;color:var(--strila-color);">▌ ПЕРЕХОПЛЕННЯ</span>
                     <span class="table-count" id="tableCount"></span>
                 </div>
             </div>
@@ -1600,22 +946,14 @@
                 <table class="mil-table">
                     <thead>
                         <tr>
-                            <th>#</th>
-                            <th>ДАТА</th>
-                            <th>ПОЗИЦІЯ</th>
-                            <th>ЦІЛЬ</th>
-                            <th>РЕЗУЛЬТАТ</th>
-                            <th>СТАТУС</th>
-                            <th>ТИП</th>
-                            <th>ЕКІПАЖ</th>
+                            <th>#</th><th>ДАТА</th><th>ПОЗИЦІЯ</th>
+                            <th>ЦІЛЬ</th><th>РЕЗУЛЬТАТ</th>
+                            <th>СТАТУС</th><th>ТИП</th><th>ЕКІПАЖ</th>
                         </tr>
                     </thead>
                     <tbody id="missionsTable">
                         <tr>
-                            <td colspan="8"
-                                style="text-align:center;
-                                color:var(--text-dim);
-                                padding:20px;">
+                            <td colspan="8" style="text-align:center;color:var(--text-dim);padding:20px;">
                                 ЗАВАНТАЖЕННЯ...
                             </td>
                         </tr>
@@ -1637,11 +975,9 @@
 ============================================================ */
 async function sha256(message) {
     const msgBuffer = new TextEncoder().encode(message);
-    const hashBuffer = await crypto.subtle.digest(
-        'SHA-256', msgBuffer);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
     const hashArray = Array.from(new Uint8Array(hashBuffer));
-    return hashArray
-        .map(b => b.toString(16).padStart(2,'0')).join('');
+    return hashArray.map(b => b.toString(16).padStart(2,'0')).join('');
 }
 
 /* ============================================================
@@ -1683,65 +1019,60 @@ let soundEnabled       = true;
 let lastAlertLevel     = null;
 let audioCtx           = null;
 let reportSelectedDate = 'all';
+let activeMenuId       = null;
 
 /* ============================================================
-   DROPDOWN МЕНЮ
+   DROPDOWN МЕНЮ — ВИПРАВЛЕНА ВЕРСІЯ
 ============================================================ */
-function toggleMenu(menuId) {
+function openMenu(menuId, wrapId) {
     const menu = document.getElementById(menuId);
+    const wrap = document.getElementById(wrapId);
     if (!menu) return;
 
     const isOpen = menu.style.display === 'block';
 
     /* Закрити всі меню */
-    document.querySelectorAll('.drop-menu')
-        .forEach(m => m.style.display = 'none');
+    closeAllMenus();
 
     if (!isOpen) {
-        /* Заповнити список ПЕРЕД відкриттям */
+        /* Заповнити дані */
         if (menuId === 'dateMenu') {
-            fillDateMenu();
+            renderDateList();
         } else if (menuId === 'reportMenu') {
-            fillReportMenu();
+            renderReportList();
         }
 
+        /* Показати */
         menu.style.display = 'block';
+        activeMenuId = menuId;
 
         /* Закрити при кліку поза */
         setTimeout(() => {
-            document.addEventListener(
-                'click', handleOutsideClick, { once: false }
-            );
-        }, 50);
+            document.addEventListener('mousedown', onOutsideClick);
+        }, 10);
     }
 }
 
-function handleOutsideClick(e) {
+function closeAllMenus() {
+    document.querySelectorAll('.drop-menu')
+        .forEach(m => m.style.display = 'none');
+    activeMenuId = null;
+    document.removeEventListener('mousedown', onOutsideClick);
+}
+
+function onOutsideClick(e) {
     const wraps = document.querySelectorAll('.drop-wrap');
     let inside = false;
-    wraps.forEach(w => {
-        if (w.contains(e.target)) inside = true;
-    });
-    if (!inside) {
-        document.querySelectorAll('.drop-menu')
-            .forEach(m => m.style.display = 'none');
-        document.removeEventListener(
-            'click', handleOutsideClick);
-    }
-}
-
-function closeMenu(menuId) {
-    const menu = document.getElementById(menuId);
-    if (menu) menu.style.display = 'none';
-    document.removeEventListener('click', handleOutsideClick);
+    wraps.forEach(w => { if (w.contains(e.target)) inside = true; });
+    if (!inside) closeAllMenus();
 }
 
 /* ============================================================
-   ЗАПОВНЕННЯ МЕНЮ ДАТ
+   СПИСОК ДАТ
 ============================================================ */
-function getDates() {
+function getSortedDates() {
     return [...new Set(
-        allData.map(r=>r.date).filter(Boolean)
+        allData.map(r => r.date).filter(Boolean)
     )].sort((a,b) => {
         const pa = a.split('.').reverse().join('');
         const pb = b.split('.').reverse().join('');
@@ -1749,94 +1080,75 @@ function getDates() {
     });
 }
 
-function fillDateMenu() {
-    const container = document.getElementById('dateDropList');
-    if (!container) return;
+function renderDateList() {
+    const el = document.getElementById('dateDropList');
+    if (!el) return;
 
-    const dates = getDates();
+    const dates = getSortedDates();
 
-    if (dates.length === 0) {
-        container.innerHTML = `
-            <div class="drop-item"
-                style="color:var(--text-dim);
-                cursor:default;">
-                ⏳ Дані завантажуються...
-            </div>`;
+    if (!dates.length) {
+        el.innerHTML = `<div class="drop-item" style="color:var(--text-dim);cursor:default;">⏳ Завантаження...</div>`;
         return;
     }
 
     const items = [
-        { value: 'all', label: '📊 ВСІ ДАТИ' },
-        ...dates.map(d => ({ value: d, label: `📅 ${d}` }))
+        { v: 'all', label: '📊 ВСІ ДАТИ' },
+        ...dates.map(d => ({ v: d, label: '📅 ' + d }))
     ];
 
-    container.innerHTML = items.map(item => `
-        <div class="drop-item
-            ${currentDate === item.value ? 'selected' : ''}"
-            onclick="selectDate('${item.value}')">
+    el.innerHTML = items.map(item => {
+        const sel = currentDate === item.v;
+        return `<div class="drop-item ${sel ? 'selected' : ''}"
+            onclick="selectDate('${item.v}')">
             ${item.label}
-            ${currentDate === item.value
-                ? '<span style="margin-left:auto;color:var(--accent);font-size:12px;">✓</span>'
-                : ''}
-        </div>
-    `).join('');
+            ${sel ? '<span style="margin-left:auto;color:var(--accent)">✓</span>' : ''}
+        </div>`;
+    }).join('');
 }
 
 function selectDate(v) {
     currentDate = v;
-
-    /* Оновити лейбл */
     const label = document.getElementById('dateLabel');
     if (label) label.textContent = v === 'all' ? 'ВСІ' : v;
-
-    /* Підсвітити кнопку */
     const btn = document.getElementById('dateBtnLabel');
     if (btn) btn.classList.toggle('date-active', v !== 'all');
-
-    closeMenu('dateMenu');
+    closeAllMenus();
     updateFilterTags();
     applyFilters();
 }
 
 /* ============================================================
-   ЗАПОВНЕННЯ МЕНЮ ЗВІТУ
+   СПИСОК ДАТ ДЛЯ ЗВІТУ
 ============================================================ */
-function fillReportMenu() {
-    const container = document.getElementById('reportDateList');
-    if (!container) return;
+function renderReportList() {
+    const el = document.getElementById('reportDateList');
+    if (!el) return;
 
-    const dates = getDates();
+    const dates = getSortedDates();
 
-    if (dates.length === 0) {
-        container.innerHTML = `
-            <div class="drop-item"
-                style="color:var(--text-dim);
-                cursor:default;">
-                ⏳ Дані завантажуються...
-            </div>`;
+    if (!dates.length) {
+        el.innerHTML = `<div class="drop-item" style="color:var(--text-dim);cursor:default;">⏳ Завантаження...</div>`;
         return;
     }
 
     const items = [
-        { value: 'all', label: '📊 ВЕСЬ ПЕРІОД' },
-        ...dates.map(d => ({ value: d, label: `📅 ${d}` }))
+        { v: 'all', label: '📊 ВЕСЬ ПЕРІОД' },
+        ...dates.map(d => ({ v: d, label: '📅 ' + d }))
     ];
 
-    container.innerHTML = items.map(item => `
-        <div class="drop-item
-            ${reportSelectedDate === item.value ? 'selected' : ''}"
-            onclick="selectReportDate('${item.value}')">
+    el.innerHTML = items.map(item => {
+        const sel = reportSelectedDate === item.v;
+        return `<div class="drop-item ${sel ? 'selected' : ''}"
+            onclick="selectReportDate('${item.v}')">
             ${item.label}
-            ${reportSelectedDate === item.value
-                ? '<span style="margin-left:auto;color:var(--accent);font-size:12px;">✓</span>'
-                : ''}
-        </div>
-    `).join('');
+            ${sel ? '<span style="margin-left:auto;color:var(--accent)">✓</span>' : ''}
+        </div>`;
+    }).join('');
 }
 
 function selectReportDate(v) {
     reportSelectedDate = v;
-    fillReportMenu();
+    renderReportList();
 }
 
 /* ============================================================
@@ -1853,32 +1165,20 @@ function generateReport() {
 
     const hData   = data.filter(r => isHornet(r));
     const hTotal  = hData.length;
-    const hUr     = hData.filter(r =>
-        (r.rezultat||'').toLowerCase().includes('уражено')
-    ).length;
-    const hVt     = hData.filter(r =>
-        (r.status||'').toLowerCase().includes('втрата')
-    ).length;
-    const hEf     = hTotal > 0
-        ? Math.round((hUr/hTotal)*100) : 0;
-    const hKesh   = hData.filter(r=>r.ekipazh==='КЕШ').length;
-    const hRakfor = hData.filter(r=>r.ekipazh==='РАКФОР').length;
+    const hUr     = hData.filter(r => (r.rezultat||'').toLowerCase().includes('уражено')).length;
+    const hVt     = hData.filter(r => (r.status||'').toLowerCase().includes('втрата')).length;
+    const hEf     = hTotal > 0 ? Math.round((hUr/hTotal)*100) : 0;
+    const hKesh   = hData.filter(r => r.ekipazh==='КЕШ').length;
+    const hRakfor = hData.filter(r => r.ekipazh==='РАКФОР').length;
 
     const sData  = data.filter(r => isStrila(r));
     const sTotal = sData.length;
-    const sZbyto = sData.filter(r =>
-        (r.status||'').toLowerCase().includes('знищено')
-    ).length;
-    const sVt    = sData.filter(r =>
-        (r.status||'').toLowerCase().includes('втрата')
-    ).length;
-    const sEf    = sTotal > 0
-        ? Math.round((sZbyto/sTotal)*100) : 0;
+    const sZbyto = sData.filter(r => (r.status||'').toLowerCase().includes('знищено')).length;
+    const sVt    = sData.filter(r => (r.status||'').toLowerCase().includes('втрата')).length;
+    const sEf    = sTotal > 0 ? Math.round((sZbyto/sTotal)*100) : 0;
 
     const now  = new Date();
-    const diff = now - CONFIG.WAR_START;
-    const days = Math.floor(diff/(1000*60*60*24)) + 1;
-
+    const days = Math.floor((now - CONFIG.WAR_START)/(1000*60*60*24)) + 1;
     const timeStr = now.toLocaleString('uk-UA', {
         day:'2-digit', month:'2-digit', year:'numeric',
         hour:'2-digit', minute:'2-digit'
@@ -1914,12 +1214,12 @@ function generateReport() {
     ].join('\n');
 
     const showCopied = () => {
-        const copied = document.getElementById('reportCopied');
-        if (copied) {
-            copied.style.display = 'block';
+        const el = document.getElementById('reportCopied');
+        if (el) {
+            el.style.display = 'block';
             setTimeout(() => {
-                copied.style.display = 'none';
-                closeMenu('reportMenu');
+                el.style.display = 'none';
+                closeAllMenus();
             }, 2000);
         }
     };
@@ -1943,8 +1243,7 @@ function generateReport() {
 ============================================================ */
 function initAudio() {
     if (!audioCtx) {
-        audioCtx = new (window.AudioContext ||
-            window.webkitAudioContext)();
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     }
 }
 
@@ -1955,47 +1254,35 @@ function playSound(type) {
         const ctx = audioCtx;
         if (type === 'alert_red') {
             [0, 0.35, 0.7].forEach(delay => {
-                const osc  = ctx.createOscillator();
+                const osc = ctx.createOscillator();
                 const gain = ctx.createGain();
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.frequency.setValueAtTime(
-                    440, ctx.currentTime + delay);
-                osc.frequency.linearRampToValueAtTime(
-                    880, ctx.currentTime + delay + 0.25);
-                gain.gain.setValueAtTime(
-                    0.4, ctx.currentTime + delay);
-                gain.gain.linearRampToValueAtTime(
-                    0, ctx.currentTime + delay + 0.3);
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.frequency.setValueAtTime(440, ctx.currentTime + delay);
+                osc.frequency.linearRampToValueAtTime(880, ctx.currentTime + delay + 0.25);
+                gain.gain.setValueAtTime(0.4, ctx.currentTime + delay);
+                gain.gain.linearRampToValueAtTime(0, ctx.currentTime + delay + 0.3);
                 osc.start(ctx.currentTime + delay);
                 osc.stop(ctx.currentTime + delay + 0.3);
             });
         } else if (type === 'alert_yellow') {
-            const osc  = ctx.createOscillator();
+            const osc = ctx.createOscillator();
             const gain = ctx.createGain();
-            osc.connect(gain);
-            gain.connect(ctx.destination);
+            osc.connect(gain); gain.connect(ctx.destination);
             osc.frequency.value = 660;
             gain.gain.setValueAtTime(0.2, ctx.currentTime);
-            gain.gain.linearRampToValueAtTime(
-                0, ctx.currentTime + 0.4);
-            osc.start(ctx.currentTime);
-            osc.stop(ctx.currentTime + 0.4);
+            gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.4);
+            osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.4);
         } else if (type === 'alert_clear') {
-            const osc  = ctx.createOscillator();
+            const osc = ctx.createOscillator();
             const gain = ctx.createGain();
-            osc.connect(gain);
-            gain.connect(ctx.destination);
+            osc.connect(gain); gain.connect(ctx.destination);
             osc.frequency.setValueAtTime(880, ctx.currentTime);
-            osc.frequency.linearRampToValueAtTime(
-                440, ctx.currentTime + 0.5);
+            osc.frequency.linearRampToValueAtTime(440, ctx.currentTime + 0.5);
             gain.gain.setValueAtTime(0.15, ctx.currentTime);
-            gain.gain.linearRampToValueAtTime(
-                0, ctx.currentTime + 0.5);
-            osc.start(ctx.currentTime);
-            osc.stop(ctx.currentTime + 0.5);
+            gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.5);
+            osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.5);
         }
-    } catch(e) { console.log('Audio:', e); }
+    } catch(e) {}
 }
 
 function toggleSound() {
@@ -2013,23 +1300,14 @@ function toggleSound() {
 function flashScreen(color, times) {
     let count = 0;
     const overlay = document.createElement('div');
-    overlay.style.cssText = `
-        position:fixed; inset:0;
-        z-index:99997; pointer-events:none;
-        opacity:0; transition:opacity 0.15s ease;
-    `;
-    if (color === 'red')
-        overlay.style.background = 'rgba(220,0,0,0.35)';
-    else if (color === 'green')
-        overlay.style.background = 'rgba(0,180,0,0.25)';
-    else if (color === 'yellow')
-        overlay.style.background = 'rgba(200,160,0,0.25)';
-
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:99997;pointer-events:none;opacity:0;transition:opacity 0.15s ease;';
+    if (color === 'red')    overlay.style.background = 'rgba(220,0,0,0.35)';
+    else if (color === 'green')  overlay.style.background = 'rgba(0,180,0,0.25)';
+    else if (color === 'yellow') overlay.style.background = 'rgba(200,160,0,0.25)';
     document.body.appendChild(overlay);
     const flash = () => {
         if (count >= times * 2) {
-            if (document.body.contains(overlay))
-                document.body.removeChild(overlay);
+            if (document.body.contains(overlay)) document.body.removeChild(overlay);
             return;
         }
         overlay.style.opacity = count % 2 === 0 ? '1' : '0';
@@ -2045,31 +1323,19 @@ function flashScreen(color, times) {
 async function loadAlert() {
     try {
         const url = CONFIG.SHEET_CSV_URL +
-            '?key=' + CONFIG.SECRET_KEY +
-            '&type=alert&t=' + Date.now();
-        const response = await fetch(url, {
-            method:'GET', mode:'cors', cache:'no-store'
-        });
-        if (!response.ok)
-            throw new Error(`HTTP ${response.status}`);
+            '?key=' + CONFIG.SECRET_KEY + '&type=alert&t=' + Date.now();
+        const response = await fetch(url, { method:'GET', mode:'cors', cache:'no-store' });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const json = await response.json();
         if (json.error) throw new Error(json.error);
 
         const level  = json.level  || 'unknown';
         const status = json.status || '—';
 
-        if (lastAlertLevel !== null &&
-            lastAlertLevel !== level) {
-            if (level === 'red') {
-                flashScreen('red', 5);
-                playSound('alert_red');
-            } else if (level === 'yellow') {
-                flashScreen('yellow', 3);
-                playSound('alert_yellow');
-            } else if (level === 'green') {
-                flashScreen('green', 3);
-                playSound('alert_clear');
-            }
+        if (lastAlertLevel !== null && lastAlertLevel !== level) {
+            if (level === 'red')         { flashScreen('red', 5);    playSound('alert_red'); }
+            else if (level === 'yellow') { flashScreen('yellow', 3); playSound('alert_yellow'); }
+            else if (level === 'green')  { flashScreen('green', 3);  playSound('alert_clear'); }
         }
         lastAlertLevel = level;
         updateAlertUI(level, status);
@@ -2087,23 +1353,15 @@ function updateAlertUI(level, statusText) {
 
     if (dot)    dot.className    = `alert-dot ${level}`;
     if (name)   name.className   = `alert-city-name ${level}`;
-    if (status) {
-        status.className   = `alert-status-text ${level}`;
-        status.textContent = statusText;
-    }
+    if (status) { status.className = `alert-status-text ${level}`; status.textContent = statusText; }
     if (time) {
-        const t = new Date().toLocaleTimeString('uk-UA', {
-            hour:'2-digit', minute:'2-digit'
-        });
+        const t = new Date().toLocaleTimeString('uk-UA', { hour:'2-digit', minute:'2-digit' });
         time.textContent = `оновл: ${t}`;
     }
     if (header) {
-        header.classList.remove(
-            'header-alert-red', 'header-alert-yellow');
-        if (level === 'red')
-            header.classList.add('header-alert-red');
-        else if (level === 'yellow')
-            header.classList.add('header-alert-yellow');
+        header.classList.remove('header-alert-red', 'header-alert-yellow');
+        if (level === 'red')    header.classList.add('header-alert-red');
+        else if (level === 'yellow') header.classList.add('header-alert-yellow');
     }
 }
 
@@ -2113,13 +1371,9 @@ function updateAlertUI(level, statusText) {
 async function loadWeather() {
     try {
         const url = CONFIG.SHEET_CSV_URL +
-            '?key=' + CONFIG.SECRET_KEY +
-            '&type=weather&t=' + Date.now();
-        const response = await fetch(url, {
-            method:'GET', mode:'cors', cache:'no-store'
-        });
-        if (!response.ok)
-            throw new Error(`HTTP ${response.status}`);
+            '?key=' + CONFIG.SECRET_KEY + '&type=weather&t=' + Date.now();
+        const response = await fetch(url, { method:'GET', mode:'cors', cache:'no-store' });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const json = await response.json();
         if (json.error) throw new Error(json.error);
 
@@ -2131,9 +1385,7 @@ async function loadWeather() {
         if (tempEl) {
             const t = json.temp;
             tempEl.textContent = (t > 0 ? '+' : '') + t + '°';
-            tempEl.style.color = t <= 0
-                ? '#88ccff' : t >= 25
-                ? '#ffaa44' : 'var(--blue)';
+            tempEl.style.color = t <= 0 ? '#88ccff' : t >= 25 ? '#ffaa44' : 'var(--blue)';
         }
         if (windEl)  windEl.textContent  = json.wind;
         if (cloudEl) cloudEl.textContent = json.cloud;
@@ -2149,8 +1401,7 @@ async function loadWeather() {
 ============================================================ */
 function updateWarDay() {
     const now  = new Date();
-    const diff = now - CONFIG.WAR_START;
-    const days = Math.floor(diff/(1000*60*60*24)) + 1;
+    const days = Math.floor((now - CONFIG.WAR_START)/(1000*60*60*24)) + 1;
     const el   = document.getElementById('warDayHeader');
     if (el) el.textContent = days;
     const sub  = document.getElementById('warDayDate');
@@ -2163,37 +1414,24 @@ updateWarDay();
    АВТОРИЗАЦІЯ
 ============================================================ */
 async function doLogin() {
-    const user = document.getElementById('loginUser')
-                     .value.trim().toUpperCase();
-    const pass = document.getElementById('loginPass')
-                     .value.trim();
+    const user  = document.getElementById('loginUser').value.trim().toUpperCase();
+    const pass  = document.getElementById('loginPass').value.trim();
     const errEl = document.getElementById('loginError');
     const attEl = document.getElementById('loginAttempts');
 
-    if (loginAttempts >= CONFIG.MAX_ATTEMPTS) {
-        errEl.textContent = '⛔ ДОСТУП ЗАБЛОКОВАНО';
-        return;
-    }
-    if (!user || !pass) {
-        errEl.textContent = '⚠ ВВЕДІТЬ ЛОГІН ТА ПАРОЛЬ';
-        return;
-    }
+    if (loginAttempts >= CONFIG.MAX_ATTEMPTS) { errEl.textContent = '⛔ ДОСТУП ЗАБЛОКОВАНО'; return; }
+    if (!user || !pass) { errEl.textContent = '⚠ ВВЕДІТЬ ЛОГІН ТА ПАРОЛЬ'; return; }
+
     try {
         const hashPass = await sha256(pass);
-        if (CONFIG.USERS[user] &&
-            CONFIG.USERS[user] === hashPass) {
+        if (CONFIG.USERS[user] && CONFIG.USERS[user] === hashPass) {
             loginAttempts = 0;
-            errEl.textContent = '';
-            attEl.textContent = '';
-            document.getElementById('loginScreen')
-                .style.display = 'none';
-            document.getElementById('loadingScreen')
-                .classList.add('show');
+            errEl.textContent = ''; attEl.textContent = '';
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('loadingScreen').classList.add('show');
             setTimeout(() => {
-                document.getElementById('loadingScreen')
-                    .classList.remove('show');
-                document.getElementById('dashboard')
-                    .style.display = 'flex';
+                document.getElementById('loadingScreen').classList.remove('show');
+                document.getElementById('dashboard').style.display = 'flex';
                 loadData();
                 startAutoRefresh();
                 loadWeather();
@@ -2206,17 +1444,14 @@ async function doLogin() {
             const left = CONFIG.MAX_ATTEMPTS - loginAttempts;
             errEl.textContent = '⚠ НЕВІРНИЙ ЛОГІН АБО ПАРОЛЬ';
             if (loginAttempts >= CONFIG.MAX_ATTEMPTS) {
-                errEl.textContent = '⛔ ДОСТУП ЗАБЛОКОВАНО';
-                attEl.textContent = '';
+                errEl.textContent = '⛔ ДОСТУП ЗАБЛОКОВАНО'; attEl.textContent = '';
             } else {
                 attEl.textContent = `ЗАЛИШИЛОСЬ СПРОБ: ${left}`;
             }
             document.getElementById('loginPass').value = '';
             document.getElementById('loginPass').focus();
         }
-    } catch (err) {
-        errEl.textContent = '⚠ ПОМИЛКА СИСТЕМИ';
-    }
+    } catch (err) { errEl.textContent = '⚠ ПОМИЛКА СИСТЕМИ'; }
 }
 
 function doLogout() {
@@ -2236,16 +1471,14 @@ function doLogout() {
 ============================================================ */
 function startAlertTimer() {
     stopAlertTimer();
-    alertTimer = setInterval(loadAlert,
-        CONFIG.ALERT_INTERVAL * 1000);
+    alertTimer = setInterval(loadAlert, CONFIG.ALERT_INTERVAL * 1000);
 }
 function stopAlertTimer() {
     if (alertTimer) { clearInterval(alertTimer); alertTimer = null; }
 }
 function startWeatherTimer() {
     stopWeatherTimer();
-    weatherTimer = setInterval(loadWeather,
-        CONFIG.WEATHER_INTERVAL * 1000);
+    weatherTimer = setInterval(loadWeather, CONFIG.WEATHER_INTERVAL * 1000);
 }
 function stopWeatherTimer() {
     if (weatherTimer) { clearInterval(weatherTimer); weatherTimer = null; }
@@ -2255,16 +1488,12 @@ function startAutoRefresh() {
     stopAutoRefresh();
     refreshTimer = setInterval(() => {
         countdown--;
-        const pct = ((CONFIG.REFRESH_INTERVAL - countdown) /
-                      CONFIG.REFRESH_INTERVAL) * 100;
+        const pct = ((CONFIG.REFRESH_INTERVAL - countdown) / CONFIG.REFRESH_INTERVAL) * 100;
         const fill = document.getElementById('refreshFill');
         const next = document.getElementById('nextRefresh');
         if (fill) fill.style.width = pct + '%';
         if (next) next.textContent = countdown;
-        if (countdown <= 0) {
-            countdown = CONFIG.REFRESH_INTERVAL;
-            loadData();
-        }
+        if (countdown <= 0) { countdown = CONFIG.REFRESH_INTERVAL; loadData(); }
     }, 1000);
 }
 function stopAutoRefresh() {
@@ -2281,23 +1510,15 @@ async function loadData() {
             '?key=' + CONFIG.SECRET_KEY +
             '&type=data&t=' + Date.now() +
             '&r=' + Math.random().toString(36).substr(2,9);
-        const response = await fetch(url, {
-            method:'GET', mode:'cors', cache:'no-store'
-        });
-        if (!response.ok)
-            throw new Error(`HTTP ${response.status}`);
+        const response = await fetch(url, { method:'GET', mode:'cors', cache:'no-store' });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const text = await response.text();
-        if (text.trim() === 'UNAUTHORIZED')
-            throw new Error('НЕВІРНИЙ КЛЮЧ');
-        if (text.trim() === 'EXPIRED')
-            throw new Error('ЗАПИТ ЗАСТАРІВ');
-        if (text.trim() === 'NO_DATA')
-            throw new Error('ТАБЛИЦЯ ПОРОЖНЯ');
-        if (text.startsWith('ERROR:'))
-            throw new Error(text.replace('ERROR: ',''));
+        if (text.trim() === 'UNAUTHORIZED') throw new Error('НЕВІРНИЙ КЛЮЧ');
+        if (text.trim() === 'EXPIRED')      throw new Error('ЗАПИТ ЗАСТАРІВ');
+        if (text.trim() === 'NO_DATA')      throw new Error('ТАБЛИЦЯ ПОРОЖНЯ');
+        if (text.startsWith('ERROR:'))      throw new Error(text.replace('ERROR: ',''));
         const data = parseCSV(text);
-        if (data.length === 0)
-            throw new Error('НЕМАЄ ДАНИХ');
+        if (data.length === 0) throw new Error('НЕМАЄ ДАНИХ');
         allData = data;
         const err = document.getElementById('errorMsg');
         if (err) err.style.display = 'none';
@@ -2309,10 +1530,7 @@ async function loadData() {
     } catch (e) {
         setSyncStatus('error');
         const err = document.getElementById('errorMsg');
-        if (err) {
-            err.textContent = `⚠ ПОМИЛКА: ${e.message}`;
-            err.style.display = 'block';
-        }
+        if (err) { err.textContent = `⚠ ПОМИЛКА: ${e.message}`; err.style.display = 'block'; }
     }
 }
 
@@ -2324,18 +1542,13 @@ function parseCSV(text) {
     const lines = text.split('\n').filter(l => l.trim());
     if (lines.length < 2) return [];
     const sep = lines[0].includes(';') ? ';' : ',';
-    const headers = lines[0].split(sep)
-        .map(h => h.trim().toLowerCase()
-            .replace(/"/g,'').replace(/\r/g,''));
+    const headers = lines[0].split(sep).map(h => h.trim().toLowerCase().replace(/"/g,'').replace(/\r/g,''));
     return lines.slice(1).map(line => {
         line = line.replace(/\r/g,'').trim();
         if (!line) return null;
         const vals = parseCSVLine(line, sep);
         let obj = {};
-        headers.forEach((h,i) => {
-            obj[h] = vals[i]
-                ? vals[i].trim().replace(/"/g,'') : '';
-        });
+        headers.forEach((h,i) => { obj[h] = vals[i] ? vals[i].trim().replace(/"/g,'') : ''; });
         return obj;
     }).filter(r => r && Object.values(r).some(v=>v));
 }
@@ -2356,12 +1569,8 @@ function parseCSVLine(line, sep) {
 /* ============================================================
    ХЕЛПЕРИ
 ============================================================ */
-function isHornet(row) {
-    return CONFIG.HORNET_CREWS.includes(row.ekipazh);
-}
-function isStrila(row) {
-    return CONFIG.STRILA_CREWS.includes(row.ekipazh);
-}
+function isHornet(row) { return CONFIG.HORNET_CREWS.includes(row.ekipazh); }
+function isStrila(row) { return CONFIG.STRILA_CREWS.includes(row.ekipazh); }
 
 /* ============================================================
    ФІЛЬТРИ
@@ -2369,10 +1578,8 @@ function isStrila(row) {
 function setUnitFilter(v) {
     if (currentUnit === v) { currentUnit = 'all'; }
     else { currentUnit = v; }
-    document.getElementById('filter-unit-hornet')
-        .classList.toggle('active', currentUnit==='hornet');
-    document.getElementById('filter-unit-strila')
-        .classList.toggle('active', currentUnit==='strila');
+    document.getElementById('filter-unit-hornet').classList.toggle('active', currentUnit==='hornet');
+    document.getElementById('filter-unit-strila').classList.toggle('active', currentUnit==='strila');
     updateSectionHighlight();
     updateFilterTags();
     applyFilters();
@@ -2381,64 +1588,37 @@ function setUnitFilter(v) {
 function updateSectionHighlight() {
     const sh = document.getElementById('sectionHornet');
     const ss = document.getElementById('sectionStrila');
-    if (sh) sh.classList.toggle(
-        'section-active', currentUnit==='hornet');
-    if (ss) ss.classList.toggle(
-        'section-active', currentUnit==='strila');
+    if (sh) sh.classList.toggle('section-active', currentUnit==='hornet');
+    if (ss) ss.classList.toggle('section-active', currentUnit==='strila');
 }
 
 function updateFilterTags() {
     const c = document.getElementById('filterActiveTags');
     if (!c) return;
     let html = '';
-
     if (currentDate !== 'all') {
-        html += `
-            <span class="filter-tag tag-date">
-                📅 ${currentDate}
-                <span class="tag-close"
-                    onclick="selectDate('all')">✕</span>
-            </span>`;
+        html += `<span class="filter-tag tag-date">📅 ${currentDate}<span class="tag-close" onclick="selectDate('all')">✕</span></span>`;
     }
     if (currentUnit === 'hornet') {
-        html += `
-            <span class="filter-tag tag-hornet">
-                🚁 УДАРНІ
-                <span class="tag-close"
-                    onclick="setUnitFilter('hornet')">✕</span>
-            </span>`;
+        html += `<span class="filter-tag tag-hornet">🚁 УДАРНІ<span class="tag-close" onclick="setUnitFilter('hornet')">✕</span></span>`;
     }
     if (currentUnit === 'strila') {
-        html += `
-            <span class="filter-tag tag-strila">
-                🛡 ПЕРЕХОПЛЮВАЧІ
-                <span class="tag-close"
-                    onclick="setUnitFilter('strila')">✕</span>
-            </span>`;
+        html += `<span class="filter-tag tag-strila">🛡 ПЕРЕХОПЛЮВАЧІ<span class="tag-close" onclick="setUnitFilter('strila')">✕</span></span>`;
     }
     if (html) {
-        html += `
-            <button class="fbtn"
-                style="font-size:9px;padding:2px 8px;
-                color:var(--red);border-color:#cc333355;"
-                onclick="resetAllFilters()">
-                ✕ СКИНУТИ
-            </button>`;
+        html += `<button class="fbtn" style="font-size:9px;padding:2px 8px;color:var(--red);border-color:#cc333355;" onclick="resetAllFilters()">✕ СКИНУТИ</button>`;
     }
     c.innerHTML = html;
 }
 
 function resetAllFilters() {
-    currentDate = 'all';
-    currentUnit = 'all';
+    currentDate = 'all'; currentUnit = 'all';
     const label = document.getElementById('dateLabel');
     if (label) label.textContent = 'ВСІ';
     const btn = document.getElementById('dateBtnLabel');
     if (btn) btn.classList.remove('date-active');
-    document.getElementById('filter-unit-hornet')
-        .classList.remove('active');
-    document.getElementById('filter-unit-strila')
-        .classList.remove('active');
+    document.getElementById('filter-unit-hornet').classList.remove('active');
+    document.getElementById('filter-unit-strila').classList.remove('active');
     updateSectionHighlight();
     updateFilterTags();
     applyFilters();
@@ -2446,18 +1626,14 @@ function resetAllFilters() {
 
 function applyFilters() {
     let f = allData;
-    if (currentDate !== 'all')
-        f = f.filter(r => r.date === currentDate);
-    if (currentUnit === 'hornet')
-        f = f.filter(r => isHornet(r));
-    else if (currentUnit === 'strila')
-        f = f.filter(r => isStrila(r));
+    if (currentDate !== 'all') f = f.filter(r => r.date === currentDate);
+    if (currentUnit === 'hornet') f = f.filter(r => isHornet(r));
+    else if (currentUnit === 'strila') f = f.filter(r => isStrila(r));
 
     const rc = document.getElementById('rowCount');
-    if (rc) rc.textContent =
-        f.length < allData.length
-            ? `ПОКАЗАНО: ${f.length} / ${allData.length}`
-            : `ЗАПИСІВ: ${allData.length}`;
+    if (rc) rc.textContent = f.length < allData.length
+        ? `ПОКАЗАНО: ${f.length} / ${allData.length}`
+        : `ЗАПИСІВ: ${allData.length}`;
 
     updateDashboard(f);
 }
@@ -2475,9 +1651,7 @@ function setSyncStatus(state) {
     } else if (state === 'ok') {
         if (dot) dot.className = 'sync-dot';
         if (status) status.textContent = 'СИНХРОНІЗОВАНО 🔒';
-        const t = new Date().toLocaleTimeString('uk-UA', {
-            hour:'2-digit', minute:'2-digit', second:'2-digit'
-        });
+        const t = new Date().toLocaleTimeString('uk-UA', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
         if (last) last.textContent = `СИНХ: ${t}`;
     } else {
         if (dot) dot.className = 'sync-dot red';
@@ -2490,25 +1664,19 @@ function setSyncStatus(state) {
 ============================================================ */
 function updateDashboard(data) {
     let base = allData;
-    if (currentDate !== 'all')
-        base = base.filter(r => r.date === currentDate);
+    if (currentDate !== 'all') base = base.filter(r => r.date === currentDate);
 
     const hData   = base.filter(r => isHornet(r));
     const hTotal  = hData.length;
-    const hUr     = hData.filter(r =>
-        (r.rezultat||'').toLowerCase().includes('уражено')
-    ).length;
-    const hVt     = hData.filter(r =>
-        (r.status||'').toLowerCase().includes('втрата')
-    ).length;
-    const hEf     = hTotal > 0
-        ? Math.round((hUr/hTotal)*100) : 0;
-    const hKesh   = hData.filter(r=>r.ekipazh==='КЕШ').length;
-    const hRakfor = hData.filter(r=>r.ekipazh==='РАКФОР').length;
+    const hUr     = hData.filter(r => (r.rezultat||'').toLowerCase().includes('уражено')).length;
+    const hVt     = hData.filter(r => (r.status||'').toLowerCase().includes('втрата')).length;
+    const hEf     = hTotal > 0 ? Math.round((hUr/hTotal)*100) : 0;
+    const hKesh   = hData.filter(r => r.ekipazh==='КЕШ').length;
+    const hRakfor = hData.filter(r => r.ekipazh==='РАКФОР').length;
 
-    animateNumber('hVyloty',     hTotal);
+    animateNumber('hVyloty', hTotal);
     animateNumber('hUrazhennya', hUr);
-    animateNumber('hVtraty',     hVt);
+    animateNumber('hVtraty', hVt);
 
     const hEfEl = document.getElementById('hEfekt');
     if (hEfEl) hEfEl.textContent = `${hEf}%`;
@@ -2517,20 +1685,13 @@ function updateDashboard(data) {
 
     const sData  = base.filter(r => isStrila(r));
     const sTotal = sData.length;
-    const sZbyto = sData.filter(r =>
-        (r.status||'').toLowerCase().includes('знищено')
-    ).length;
-    const sVt    = sData.filter(r =>
-        (r.status||'').toLowerCase().includes('втрата')
-    ).length;
-    const sEf    = sTotal > 0
-        ? Math.round((sZbyto/sTotal)*100) : 0;
-    const sPoz   = [...new Set(
-        sData.map(r=>r.pozytsia).filter(Boolean)
-    )];
+    const sZbyto = sData.filter(r => (r.status||'').toLowerCase().includes('знищено')).length;
+    const sVt    = sData.filter(r => (r.status||'').toLowerCase().includes('втрата')).length;
+    const sEf    = sTotal > 0 ? Math.round((sZbyto/sTotal)*100) : 0;
+    const sPoz   = [...new Set(sData.map(r=>r.pozytsia).filter(Boolean))];
 
     animateNumber('sVyloty', sTotal);
-    animateNumber('sZbyto',  sZbyto);
+    animateNumber('sZbyto', sZbyto);
     animateNumber('sVtraty', sVt);
 
     const sEfEl = document.getElementById('sEfekt');
@@ -2566,10 +1727,7 @@ function renderTable(data) {
     if (!tbody) return;
 
     if (data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8"
-            style="text-align:center;
-            color:var(--text-dim);padding:20px;">
-            ДАНИХ НЕМАЄ</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--text-dim);padding:20px;">ДАНИХ НЕМАЄ</td></tr>`;
         return;
     }
 
@@ -2582,8 +1740,7 @@ function renderTable(data) {
     tbody.innerHTML = sorted.map((row,i) => {
         const strila   = isStrila(row);
         const rowClass = strila ? 'row-strila' : 'row-hornet';
-        const posColor = strila
-            ? 'var(--strila-color)' : 'var(--hornet-color)';
+        const posColor = strila ? 'var(--strila-color)' : 'var(--hornet-color)';
         let crewColor = '#6ab04c';
         if (row.ekipazh === 'КЕШ')   crewColor = '#c8a84b';
         if (row.ekipazh === 'РАКФОР') crewColor = '#6ab04c';
@@ -2591,31 +1748,14 @@ function renderTable(data) {
 
         return `
         <tr class="${rowClass}">
-            <td style="color:var(--text-dim);font-size:9px;">
-                ${String(i+1).padStart(2,'0')}
-            </td>
+            <td style="color:var(--text-dim);font-size:9px;">${String(i+1).padStart(2,'0')}</td>
             <td>${row.date||'—'}</td>
-            <td style="color:${posColor};font-weight:bold;">
-                ${row.pozytsia||'—'}
-            </td>
+            <td style="color:${posColor};font-weight:bold;">${row.pozytsia||'—'}</td>
             <td>${row.tsil||'—'}</td>
-            <td style="color:var(--text-dim);font-size:10px;">
-                ${row.rezultat||'—'}
-            </td>
-            <td>
-                <span class="status-pill
-                    ${getStatusClass(row.status)}">
-                    ${row.status||'—'}
-                </span>
-            </td>
-            <td>
-                <span class="type-badge">
-                    ${row.typ_tsili||'—'}
-                </span>
-            </td>
-            <td style="color:${crewColor};font-weight:bold;">
-                ${row.ekipazh||'—'}
-            </td>
+            <td style="color:var(--text-dim);font-size:10px;">${row.rezultat||'—'}</td>
+            <td><span class="status-pill ${getStatusClass(row.status)}">${row.status||'—'}</span></td>
+            <td><span class="type-badge">${row.typ_tsili||'—'}</span></td>
+            <td style="color:${crewColor};font-weight:bold;">${row.ekipazh||'—'}</td>
         </tr>`;
     }).join('');
 }
@@ -2636,90 +1776,35 @@ function getStatusClass(s) {
 Chart.defaults.color       = '#6b6b5a';
 Chart.defaults.borderColor = 'rgba(58,58,53,0.4)';
 
-const COLORS = [
-    'rgba(200,168,75,0.7)',  'rgba(106,176,76,0.7)',
-    'rgba(204,102,51,0.7)',  'rgba(204,51,51,0.7)',
-    'rgba(74,144,217,0.7)',  'rgba(180,100,200,0.7)',
-];
-const BORDERS = [
-    '#c8a84b','#6ab04c','#cc6633',
-    '#cc3333','#4a90d9','#b464c8',
-];
+const COLORS  = ['rgba(200,168,75,0.7)','rgba(106,176,76,0.7)','rgba(204,102,51,0.7)','rgba(204,51,51,0.7)','rgba(74,144,217,0.7)','rgba(180,100,200,0.7)'];
+const BORDERS = ['#c8a84b','#6ab04c','#cc6633','#cc3333','#4a90d9','#b464c8'];
 
 const BASE_OPTS = {
-    responsive: true,
-    maintainAspectRatio: false,
+    responsive: true, maintainAspectRatio: false,
     plugins: { legend: { display: false } },
     scales: {
-        y: {
-            beginAtZero: true,
-            ticks: { stepSize:1, font:{size:9}, color:'#6b6b5a' },
-            grid: { color:'rgba(58,58,53,0.25)' }
-        },
-        x: {
-            ticks: { font:{size:9}, color:'#6b6b5a' },
-            grid: { color:'rgba(58,58,53,0.15)' }
-        }
+        y: { beginAtZero:true, ticks:{ stepSize:1, font:{size:9}, color:'#6b6b5a' }, grid:{ color:'rgba(58,58,53,0.25)' } },
+        x: { ticks:{ font:{size:9}, color:'#6b6b5a' }, grid:{ color:'rgba(58,58,53,0.15)' } }
     }
 };
 
 function renderTargetsChart(data) {
     const counts = {};
-    data.forEach(r => {
-        if (r.typ_tsili && r.typ_tsili.trim())
-            counts[r.typ_tsili] = (counts[r.typ_tsili]||0)+1;
-    });
+    data.forEach(r => { if (r.typ_tsili && r.typ_tsili.trim()) counts[r.typ_tsili] = (counts[r.typ_tsili]||0)+1; });
     if (charts.targets) charts.targets.destroy();
-    charts.targets = new Chart(
-        document.getElementById('targetsChart'), {
-        type: 'bar',
-        data: {
-            labels: Object.keys(counts),
-            datasets: [{
-                data: Object.values(counts),
-                backgroundColor: COLORS,
-                borderColor: BORDERS,
-                borderWidth: 1,
-            }]
-        },
-        options: BASE_OPTS
+    charts.targets = new Chart(document.getElementById('targetsChart'), {
+        type:'bar', data:{ labels:Object.keys(counts), datasets:[{ data:Object.values(counts), backgroundColor:COLORS, borderColor:BORDERS, borderWidth:1 }] }, options:BASE_OPTS
     });
 }
 
 function renderResultsChart(data) {
     const counts = {};
-    data.forEach(r => {
-        if (r.status)
-            counts[r.status] = (counts[r.status]||0)+1;
-    });
+    data.forEach(r => { if (r.status) counts[r.status] = (counts[r.status]||0)+1; });
     if (charts.results) charts.results.destroy();
-    charts.results = new Chart(
-        document.getElementById('resultsChart'), {
-        type: 'doughnut',
-        data: {
-            labels: Object.keys(counts),
-            datasets: [{
-                data: Object.values(counts),
-                backgroundColor: COLORS,
-                borderColor: 'rgba(10,10,8,0.5)',
-                borderWidth: 2,
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: {
-                    position: 'bottom',
-                    labels: {
-                        color: '#6b6b5a',
-                        font: { size:8 },
-                        padding: 5,
-                        boxWidth: 8,
-                    }
-                }
-            }
-        }
+    charts.results = new Chart(document.getElementById('resultsChart'), {
+        type:'doughnut',
+        data:{ labels:Object.keys(counts), datasets:[{ data:Object.values(counts), backgroundColor:COLORS, borderColor:'rgba(10,10,8,0.5)', borderWidth:2 }] },
+        options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{ position:'bottom', labels:{ color:'#6b6b5a', font:{size:8}, padding:5, boxWidth:8 } } } }
     });
 }
 
@@ -2729,61 +1814,25 @@ function renderPositionsChart(data) {
         if (!r.pozytsia) return;
         if (isHornet(r)) {
             hornet[r.pozytsia] = (hornet[r.pozytsia]||0)+1;
-            if ((r.rezultat||'').toLowerCase()
-                .includes('уражено'))
+            if ((r.rezultat||'').toLowerCase().includes('уражено'))
                 ur[r.pozytsia] = (ur[r.pozytsia]||0)+1;
         }
-        if (isStrila(r))
-            strila[r.pozytsia] = (strila[r.pozytsia]||0)+1;
+        if (isStrila(r)) strila[r.pozytsia] = (strila[r.pozytsia]||0)+1;
     });
 
-    const labels = [...new Set([
-        ...Object.keys(hornet),
-        ...Object.keys(strila)
-    ])];
-
+    const labels = [...new Set([...Object.keys(hornet), ...Object.keys(strila)])];
     if (charts.positions) charts.positions.destroy();
-    charts.positions = new Chart(
-        document.getElementById('positionsChart'), {
-        type: 'bar',
-        data: {
+    charts.positions = new Chart(document.getElementById('positionsChart'), {
+        type:'bar',
+        data:{
             labels,
-            datasets: [
-                {
-                    label: '🚁 УДАРНІ',
-                    data: labels.map(l=>hornet[l]||0),
-                    backgroundColor: 'rgba(200,168,75,0.55)',
-                    borderColor: '#c8a84b',
-                    borderWidth: 1,
-                },
-                {
-                    label: '✅ УРАЖЕННЯ',
-                    data: labels.map(l=>ur[l]||0),
-                    backgroundColor: 'rgba(106,176,76,0.55)',
-                    borderColor: '#6ab04c',
-                    borderWidth: 1,
-                },
-                {
-                    label: '🛡 ПЕРЕХОПЛЕННЯ',
-                    data: labels.map(l=>strila[l]||0),
-                    backgroundColor: 'rgba(74,144,217,0.55)',
-                    borderColor: '#4a90d9',
-                    borderWidth: 1,
-                }
+            datasets:[
+                { label:'🚁 УДАРНІ',     data:labels.map(l=>hornet[l]||0), backgroundColor:'rgba(200,168,75,0.55)', borderColor:'#c8a84b', borderWidth:1 },
+                { label:'✅ УРАЖЕННЯ',   data:labels.map(l=>ur[l]||0),     backgroundColor:'rgba(106,176,76,0.55)', borderColor:'#6ab04c', borderWidth:1 },
+                { label:'🛡 ПЕРЕХОПЛЕННЯ', data:labels.map(l=>strila[l]||0), backgroundColor:'rgba(74,144,217,0.55)', borderColor:'#4a90d9', borderWidth:1 }
             ]
         },
-        options: {
-            ...BASE_OPTS,
-            plugins: {
-                legend: {
-                    labels: {
-                        color: '#6b6b5a',
-                        font: { size:8 },
-                        boxWidth: 8,
-                    }
-                }
-            }
-        }
+        options:{ ...BASE_OPTS, plugins:{ legend:{ labels:{ color:'#6b6b5a', font:{size:8}, boxWidth:8 } } } }
     });
 }
 </script>
