@@ -625,23 +625,26 @@
             transition: width 1s linear;
         }
 
-        /* ===== REPORT MENU ===== */
-        .report-wrap { position: relative; }
+        /* ===== DROPDOWN MENU (загальний) ===== */
+        .drop-wrap { position: relative; }
 
-        .report-menu {
+        .drop-menu {
             display: none;
             position: absolute;
-            right: 0; top: 110%;
+            top: 110%;
             background: rgba(8,8,6,0.97);
             border: 1px solid var(--accent-dim);
             backdrop-filter: blur(16px);
-            min-width: 210px;
+            min-width: 200px;
             z-index: 1000;
             padding: 10px;
             box-shadow: 0 8px 32px rgba(0,0,0,0.7);
         }
 
-        .report-menu::before {
+        .drop-menu.left  { left: 0; }
+        .drop-menu.right { right: 0; }
+
+        .drop-menu::before {
             content: '';
             position: absolute;
             top: -1px; left: -1px;
@@ -650,7 +653,7 @@
             border-left: 2px solid var(--accent);
         }
 
-        .report-menu::after {
+        .drop-menu::after {
             content: '';
             position: absolute;
             bottom: -1px; right: -1px;
@@ -659,7 +662,7 @@
             border-right: 2px solid var(--accent);
         }
 
-        .report-menu-title {
+        .drop-menu-title {
             font-size: 8px;
             color: var(--text-dim);
             letter-spacing: 3px;
@@ -668,81 +671,53 @@
             border-bottom: 1px solid var(--border);
         }
 
-        .report-date-list {
+        .drop-list {
             display: flex;
             flex-direction: column;
             gap: 3px;
-            max-height: 180px;
+            max-height: 200px;
             overflow-y: auto;
             margin-bottom: 8px;
         }
 
-        .report-date-list::-webkit-scrollbar { width: 3px; }
-        .report-date-list::-webkit-scrollbar-track {
+        .drop-list::-webkit-scrollbar { width: 3px; }
+        .drop-list::-webkit-scrollbar-track {
             background: rgba(0,0,0,0.2);
         }
-        .report-date-list::-webkit-scrollbar-thumb {
+        .drop-list::-webkit-scrollbar-thumb {
             background: var(--accent-dim);
             border-radius: 2px;
         }
 
-        .report-date-item {
+        .drop-item {
             display: flex;
             align-items: center;
             gap: 8px;
-            padding: 4px 6px;
+            padding: 5px 8px;
             cursor: pointer;
             border-radius: 2px;
-            transition: background 0.15s;
+            transition: all 0.15s;
             font-size: 10px;
             color: var(--text-dim);
             letter-spacing: 1px;
             border: 1px solid transparent;
         }
 
-        .report-date-item:hover {
+        .drop-item:hover {
             background: rgba(200,168,75,0.08);
             color: var(--text);
             border-color: rgba(200,168,75,0.2);
         }
 
-        .report-date-item.selected {
+        .drop-item.selected {
             color: var(--accent);
             background: rgba(200,168,75,0.08);
             border-color: rgba(200,168,75,0.3);
         }
 
-        .report-date-item input[type="radio"] {
+        .drop-item input[type="radio"] {
             accent-color: var(--accent);
             cursor: pointer;
-        }
-
-        .report-copy-btn {
-            width: 100%;
-            background: rgba(200,168,75,0.1);
-            border: 1px solid var(--accent);
-            color: var(--accent);
-            font-family: 'Share Tech Mono', monospace;
-            font-size: 10px;
-            letter-spacing: 2px;
-            padding: 7px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .report-copy-btn:hover {
-            background: var(--accent);
-            color: #000;
-        }
-
-        .report-copied {
-            display: none;
-            text-align: center;
-            color: var(--green-bright);
-            font-size: 9px;
-            letter-spacing: 2px;
-            margin-top: 6px;
-            animation: tagAppear 0.3s ease;
         }
 
         /* ===== FILTER BAR ===== */
@@ -814,16 +789,8 @@
             background: rgba(200,168,75,0.06);
         }
 
-        .fbtn.active-all {
-            background: rgba(200,168,75,0.12);
-            border-color: var(--accent);
-            color: var(--accent);
-            box-shadow:
-                0 0 8px rgba(200,168,75,0.2),
-                inset 0 0 8px rgba(200,168,75,0.05);
-        }
-
-        .fbtn.date-btn.active {
+        /* Кнопка дати — активна */
+        .fbtn.date-active {
             background: rgba(200,168,75,0.14);
             border-color: var(--accent);
             color: var(--accent);
@@ -1043,20 +1010,14 @@
             border-color: var(--hornet-color);
             box-shadow: 0 2px 8px rgba(200,168,75,0.12);
         }
-        .mini-card.h .mc-value {
-            color: var(--hornet-color);
-            text-shadow: 0 0 8px rgba(200,168,75,0.3);
-        }
+        .mini-card.h .mc-value { color: var(--hornet-color); }
 
         .mini-card.s { border-top: 2px solid var(--strila-color); }
         .mini-card.s:hover {
             border-color: var(--strila-color);
             box-shadow: 0 2px 8px rgba(74,144,217,0.12);
         }
-        .mini-card.s .mc-value {
-            color: var(--strila-color);
-            text-shadow: 0 0 8px rgba(74,144,217,0.3);
-        }
+        .mini-card.s .mc-value { color: var(--strila-color); }
 
         .mini-card.h.green { border-top-color: var(--green-bright); }
         .mini-card.h.green .mc-value { color: var(--green-bright); }
@@ -1429,8 +1390,7 @@
     <div class="header-weather">
         <div class="weather-title">🌤 КИЇВ</div>
         <div class="weather-main">
-            <div class="weather-temp"
-                 id="weatherTemp">—°</div>
+            <div class="weather-temp" id="weatherTemp">—°</div>
             <div class="weather-details">
                 <div class="weather-item">
                     💨 <span id="weatherWind">—</span> м/с
@@ -1450,34 +1410,26 @@
         <div class="sector">SECTOR-H</div>
         <div class="war-day-header">
             <span class="war-day-label">ДОБА ВІЙНИ</span>
-            <span class="war-day-value"
-                  id="warDayHeader">—</span>
-            <span class="war-day-sub"
-                  id="warDayDate"></span>
+            <span class="war-day-value" id="warDayHeader">—</span>
+            <span class="war-day-sub" id="warDayDate"></span>
         </div>
     </div>
 
     <div class="header-alert">
         <div class="alert-title">🚨 ТРИВОГА · КИЇВ</div>
         <div class="alert-main">
-            <div class="alert-dot unknown"
-                 id="alertDot"></div>
+            <div class="alert-dot unknown" id="alertDot"></div>
             <div>
                 <div class="alert-city-name unknown"
                      id="alertCityName">КИЇВ</div>
                 <div class="alert-status-text unknown"
-                     id="alertStatusText">
-                    ЗАВАНТАЖЕННЯ...
-                </div>
+                     id="alertStatusText">ЗАВАНТАЖЕННЯ...</div>
             </div>
         </div>
         <div class="alert-bottom">
             <div class="alert-time" id="alertTime"></div>
-            <button class="sound-btn"
-                id="soundBtn"
-                onclick="toggleSound()">
-                🔊 ЗВУК
-            </button>
+            <button class="sound-btn" id="soundBtn"
+                onclick="toggleSound()">🔊 ЗВУК</button>
         </div>
     </div>
 </div>
@@ -1488,8 +1440,7 @@
     <!-- SYNC + REFRESH + ЗВІТ -->
     <div class="top-bars">
         <div class="sync-bar">
-            <div style="display:flex;
-                align-items:center;gap:10px;">
+            <div style="display:flex;align-items:center;gap:10px;">
                 <span>
                     <span class="sync-dot" id="syncDot"></span>
                     <span id="syncStatus">ЧИТАННЯ...</span>
@@ -1498,35 +1449,48 @@
                       id="rowCount"></span>
             </div>
             <div style="display:flex;gap:6px;">
-                <button class="sync-btn"
-                    onclick="loadData()">
+                <button class="sync-btn" onclick="loadData()">
                     ⟳ ОНОВИТИ
                 </button>
 
                 <!-- КНОПКА ЗВІТ -->
-                <div class="report-wrap">
+                <div class="drop-wrap">
                     <button class="sync-btn"
                         style="border-color:var(--green-bright);
                         color:var(--green-bright);"
-                        onclick="toggleReportMenu()">
-                        📋 ЗВІТ
+                        onclick="toggleDropMenu('reportMenu')">
+                        📋 ЗВІТ ▾
                     </button>
-
-                    <!-- МЕНЮ ЗВІТУ -->
-                    <div class="report-menu"
+                    <div class="drop-menu right"
                          id="reportMenu">
-                        <div class="report-menu-title">
+                        <div class="drop-menu-title">
                             📅 ВИБЕРИ ПЕРІОД
                         </div>
-                        <div class="report-date-list"
-                             id="reportDateList">
-                        </div>
-                        <button class="report-copy-btn"
-                            onclick="generateReport()">
+                        <div class="drop-list"
+                             id="reportDateList"></div>
+                        <button
+                            onclick="generateReport()"
+                            style="width:100%;
+                            background:rgba(200,168,75,0.1);
+                            border:1px solid var(--accent);
+                            color:var(--accent);
+                            font-family:'Share Tech Mono',monospace;
+                            font-size:10px;
+                            letter-spacing:2px;
+                            padding:7px;
+                            cursor:pointer;
+                            transition:all 0.2s;"
+                            onmouseover="this.style.background='var(--accent)';this.style.color='#000'"
+                            onmouseout="this.style.background='rgba(200,168,75,0.1)';this.style.color='var(--accent)'">
                             📋 СКОПІЮВАТИ ЗВІТ
                         </button>
-                        <div class="report-copied"
-                             id="reportCopied">
+                        <div id="reportCopied"
+                            style="display:none;
+                            text-align:center;
+                            color:var(--green-bright);
+                            font-size:9px;
+                            letter-spacing:2px;
+                            margin-top:6px;">
                             ✅ СКОПІЙОВАНО!
                         </div>
                     </div>
@@ -1545,20 +1509,35 @@
         </div>
     </div>
 
+    <!-- FILTER BAR — дати сховані в меню -->
     <div class="filter-bar">
+
+        <!-- ДАТА — випадаюче меню -->
         <div class="filter-group">
-            <span class="filter-group-label">📅 ДАТА</span>
-            <button class="fbtn active-all"
-                id="filter-date-all"
-                onclick="setDateFilter('all')">ВСІ
-            </button>
-            <div id="dateFilters"
-                style="display:flex;gap:3px;flex-wrap:wrap;">
+            <div class="drop-wrap">
+                <button class="fbtn"
+                    id="dateBtnLabel"
+                    onclick="toggleDropMenu('dateMenu')"
+                    style="display:flex;align-items:center;gap:6px;">
+                    📅 ДАТА: <span id="dateLabel"
+                        style="color:var(--accent);">
+                        ВСІ
+                    </span> ▾
+                </button>
+                <div class="drop-menu left"
+                     id="dateMenu">
+                    <div class="drop-menu-title">
+                        📅 ВИБЕРИ ДАТУ
+                    </div>
+                    <div class="drop-list"
+                         id="dateDropList"></div>
+                </div>
             </div>
         </div>
 
         <div class="filter-sep"></div>
 
+        <!-- ПІДРОЗДІЛ -->
         <div class="filter-group">
             <span class="filter-group-label">
                 🎯 ПІДРОЗДІЛ
@@ -1575,44 +1554,39 @@
             </button>
         </div>
 
+        <!-- АКТИВНІ ТЕГИ -->
         <div class="filter-active-info"
              id="filterActiveTags"></div>
     </div>
 
     <div class="error-msg" id="errorMsg"></div>
 
+    <!-- STATS -->
     <div class="stats-block">
         <div class="section-hornet" id="sectionHornet">
             <div class="section-header hornet">
                 <span class="section-icon">🚁</span>
-                <span class="section-name hornet">
-                    УДАРНІ
-                </span>
+                <span class="section-name hornet">УДАРНІ</span>
             </div>
             <div class="mini-cards hornet-cards">
                 <div class="mini-card h">
                     <div class="mc-label">ВИЛЬОТИ</div>
-                    <div class="mc-value"
-                         id="hVyloty">—</div>
-                    <div class="mc-sub"
-                         id="hVylotyKesh">К:— Р:—</div>
+                    <div class="mc-value" id="hVyloty">—</div>
+                    <div class="mc-sub" id="hVylotyKesh">К:— Р:—</div>
                 </div>
                 <div class="mini-card h green">
                     <div class="mc-label">УРАЖЕНО</div>
-                    <div class="mc-value"
-                         id="hUrazhennya">—</div>
+                    <div class="mc-value" id="hUrazhennya">—</div>
                     <div class="mc-sub">ПІДТВЕРДЖЕНО</div>
                 </div>
                 <div class="mini-card h red">
                     <div class="mc-label">ВТРАТИ</div>
-                    <div class="mc-value"
-                         id="hVtraty">—</div>
+                    <div class="mc-value" id="hVtraty">—</div>
                     <div class="mc-sub">БОРТІВ</div>
                 </div>
                 <div class="mini-card h orange">
                     <div class="mc-label">ЕФЕКТ</div>
-                    <div class="mc-value"
-                         id="hEfekt">—</div>
+                    <div class="mc-value" id="hEfekt">—</div>
                     <div class="mc-sub">УРАЖ/ВИЛЬ</div>
                 </div>
             </div>
@@ -1621,40 +1595,34 @@
         <div class="section-strila" id="sectionStrila">
             <div class="section-header strila">
                 <span class="section-icon">🛡</span>
-                <span class="section-name strila">
-                    ПЕРЕХОПЛЕННЯ
-                </span>
+                <span class="section-name strila">ПЕРЕХОПЛЕННЯ</span>
             </div>
             <div class="mini-cards strila-cards">
                 <div class="mini-card s">
                     <div class="mc-label">ЗАПУСКИ</div>
-                    <div class="mc-value"
-                         id="sVyloty">—</div>
-                    <div class="mc-sub"
-                         id="sPozNames">—</div>
+                    <div class="mc-value" id="sVyloty">—</div>
+                    <div class="mc-sub" id="sPozNames">—</div>
                 </div>
                 <div class="mini-card s green">
                     <div class="mc-label">ЗБИТО</div>
-                    <div class="mc-value"
-                         id="sZbyto">—</div>
+                    <div class="mc-value" id="sZbyto">—</div>
                     <div class="mc-sub">ВОРОЖИХ БПЛА</div>
                 </div>
                 <div class="mini-card s red">
                     <div class="mc-label">ВТРАТИ</div>
-                    <div class="mc-value"
-                         id="sVtraty">—</div>
+                    <div class="mc-value" id="sVtraty">—</div>
                     <div class="mc-sub">БОРТІВ</div>
                 </div>
                 <div class="mini-card s orange">
                     <div class="mc-label">ЕФЕКТ</div>
-                    <div class="mc-value"
-                         id="sEfekt">—</div>
+                    <div class="mc-value" id="sEfekt">—</div>
                     <div class="mc-sub">ЗБИТО/ЗАПУСКИ</div>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- MAIN -->
     <div class="main-content">
         <div class="charts-col">
             <div class="panel">
@@ -1673,21 +1641,13 @@
 
         <div class="table-panel">
             <div class="table-header-row">
-                <div class="table-title">
-                    ОПЕРАТИВНИЙ ЖУРНАЛ
-                </div>
-                <div style="display:flex;gap:8px;
-                    align-items:center;">
+                <div class="table-title">ОПЕРАТИВНИЙ ЖУРНАЛ</div>
+                <div style="display:flex;gap:8px;align-items:center;">
                     <span style="font-size:9px;
-                        color:var(--hornet-color);">
-                        ▌ УДАРНІ
-                    </span>
+                        color:var(--hornet-color);">▌ УДАРНІ</span>
                     <span style="font-size:9px;
-                        color:var(--strila-color);">
-                        ▌ ПЕРЕХОПЛЕННЯ
-                    </span>
-                    <span class="table-count"
-                          id="tableCount"></span>
+                        color:var(--strila-color);">▌ ПЕРЕХОПЛЕННЯ</span>
+                    <span class="table-count" id="tableCount"></span>
                 </div>
             </div>
             <div class="table-scroll">
@@ -1732,12 +1692,10 @@
 async function sha256(message) {
     const msgBuffer = new TextEncoder().encode(message);
     const hashBuffer = await crypto.subtle.digest(
-        'SHA-256', msgBuffer
-    );
+        'SHA-256', msgBuffer);
     const hashArray = Array.from(new Uint8Array(hashBuffer));
     return hashArray
-        .map(b => b.toString(16).padStart(2, '0'))
-        .join('');
+        .map(b => b.toString(16).padStart(2,'0')).join('');
 }
 
 /* ============================================================
@@ -1766,19 +1724,61 @@ const CONFIG = {
 /* ============================================================
    СТАН
 ============================================================ */
-let allData           = [];
-let currentDate       = 'all';
-let currentUnit       = 'all';
-let charts            = {};
-let refreshTimer      = null;
-let alertTimer        = null;
-let weatherTimer      = null;
-let countdown         = CONFIG.REFRESH_INTERVAL;
-let loginAttempts     = 0;
-let soundEnabled      = true;
-let lastAlertLevel    = null;
-let audioCtx          = null;
+let allData            = [];
+let currentDate        = 'all';
+let currentUnit        = 'all';
+let charts             = {};
+let refreshTimer       = null;
+let alertTimer         = null;
+let weatherTimer       = null;
+let countdown          = CONFIG.REFRESH_INTERVAL;
+let loginAttempts      = 0;
+let soundEnabled       = true;
+let lastAlertLevel     = null;
+let audioCtx           = null;
 let reportSelectedDate = 'all';
+
+/* ============================================================
+   DROPDOWN МЕНЮ — загальна функція
+============================================================ */
+function toggleDropMenu(menuId) {
+    const menu = document.getElementById(menuId);
+    if (!menu) return;
+
+    /* Закрити всі інші меню */
+    document.querySelectorAll('.drop-menu').forEach(m => {
+        if (m.id !== menuId) m.style.display = 'none';
+    });
+
+    const isOpen = menu.style.display === 'block';
+    menu.style.display = isOpen ? 'none' : 'block';
+
+    if (!isOpen) {
+        /* Заповнити список якщо потрібно */
+        if (menuId === 'dateMenu') buildDateDropList();
+        if (menuId === 'reportMenu') buildReportDateList();
+
+        /* Закрити при кліку поза */
+        setTimeout(() => {
+            document.addEventListener('click',
+                closeAllDropMenus);
+        }, 100);
+    }
+}
+
+function closeAllDropMenus(e) {
+    const wraps = document.querySelectorAll('.drop-wrap');
+    let inside = false;
+    wraps.forEach(w => {
+        if (w.contains(e.target)) inside = true;
+    });
+    if (!inside) {
+        document.querySelectorAll('.drop-menu')
+            .forEach(m => m.style.display = 'none');
+        document.removeEventListener(
+            'click', closeAllDropMenus);
+    }
+}
 
 /* ============================================================
    АУДІО
@@ -1870,7 +1870,6 @@ function flashScreen(color, times) {
         overlay.style.background = 'rgba(200,160,0,0.25)';
 
     document.body.appendChild(overlay);
-
     const flash = () => {
         if (count >= times * 2) {
             if (document.body.contains(overlay))
@@ -1892,14 +1891,11 @@ async function loadAlert() {
         const url = CONFIG.SHEET_CSV_URL +
             '?key=' + CONFIG.SECRET_KEY +
             '&type=alert&t=' + Date.now();
-
         const response = await fetch(url, {
-            method: 'GET', mode: 'cors', cache: 'no-store'
+            method:'GET', mode:'cors', cache:'no-store'
         });
-
         if (!response.ok)
             throw new Error(`HTTP ${response.status}`);
-
         const json = await response.json();
         if (json.error) throw new Error(json.error);
 
@@ -1919,10 +1915,8 @@ async function loadAlert() {
                 playSound('alert_clear');
             }
         }
-
         lastAlertLevel = level;
         updateAlertUI(level, status);
-
     } catch(e) {
         updateAlertUI('unknown', 'НЕМАЄ ЗВ\'ЯЗКУ');
     }
@@ -1965,14 +1959,11 @@ async function loadWeather() {
         const url = CONFIG.SHEET_CSV_URL +
             '?key=' + CONFIG.SECRET_KEY +
             '&type=weather&t=' + Date.now();
-
         const response = await fetch(url, {
-            method: 'GET', mode: 'cors', cache: 'no-store'
+            method:'GET', mode:'cors', cache:'no-store'
         });
-
         if (!response.ok)
             throw new Error(`HTTP ${response.status}`);
-
         const json = await response.json();
         if (json.error) throw new Error(json.error);
 
@@ -1991,7 +1982,6 @@ async function loadWeather() {
         if (windEl)  windEl.textContent  = json.wind;
         if (cloudEl) cloudEl.textContent = json.cloud;
         if (visEl)   visEl.textContent   = json.vis;
-
     } catch(e) {
         const el = document.getElementById('weatherTemp');
         if (el) el.textContent = '—°';
@@ -2032,7 +2022,6 @@ async function doLogin() {
         errEl.textContent = '⚠ ВВЕДІТЬ ЛОГІН ТА ПАРОЛЬ';
         return;
     }
-
     try {
         const hashPass = await sha256(pass);
         if (CONFIG.USERS[user] &&
@@ -2076,9 +2065,7 @@ async function doLogin() {
 
 function doLogout() {
     if (!confirm('ВИЙТИ З СИСТЕМИ?')) return;
-    stopAutoRefresh();
-    stopAlertTimer();
-    stopWeatherTimer();
+    stopAutoRefresh(); stopAlertTimer(); stopWeatherTimer();
     document.getElementById('dashboard').style.display = 'none';
     document.getElementById('loginScreen').style.display = 'flex';
     document.getElementById('loginUser').value = '';
@@ -2138,16 +2125,12 @@ async function loadData() {
             '?key=' + CONFIG.SECRET_KEY +
             '&type=data&t=' + Date.now() +
             '&r=' + Math.random().toString(36).substr(2,9);
-
         const response = await fetch(url, {
-            method: 'GET', mode: 'cors', cache: 'no-store'
+            method:'GET', mode:'cors', cache:'no-store'
         });
-
         if (!response.ok)
             throw new Error(`HTTP ${response.status}`);
-
         const text = await response.text();
-
         if (text.trim() === 'UNAUTHORIZED')
             throw new Error('НЕВІРНИЙ КЛЮЧ');
         if (text.trim() === 'EXPIRED')
@@ -2156,21 +2139,18 @@ async function loadData() {
             throw new Error('ТАБЛИЦЯ ПОРОЖНЯ');
         if (text.startsWith('ERROR:'))
             throw new Error(text.replace('ERROR: ',''));
-
         const data = parseCSV(text);
         if (data.length === 0)
             throw new Error('НЕМАЄ ДАНИХ');
-
         allData = data;
         const err = document.getElementById('errorMsg');
         if (err) err.style.display = 'none';
-        buildDateFilters(data);
+        buildDateDropList();
         applyFilters();
         setSyncStatus('ok', data.length);
         countdown = CONFIG.REFRESH_INTERVAL;
         const fill = document.getElementById('refreshFill');
         if (fill) fill.style.width = '0%';
-
     } catch (e) {
         setSyncStatus('error');
         const err = document.getElementById('errorMsg');
@@ -2228,67 +2208,91 @@ function isStrila(row) {
     return CONFIG.STRILA_CREWS.includes(row.ekipazh);
 }
 
-/* ============================================================
-   ЗВІТ
-============================================================ */
-function toggleReportMenu() {
-    const menu = document.getElementById('reportMenu');
-    if (!menu) return;
-
-    if (menu.style.display === 'none' || !menu.style.display) {
-        buildReportDateList();
-        menu.style.display = 'block';
-        setTimeout(() => {
-            document.addEventListener('click', closeReportMenu);
-        }, 100);
-    } else {
-        menu.style.display = 'none';
-    }
-}
-
-function closeReportMenu(e) {
-    const menu = document.getElementById('reportMenu');
-    const wrap = e.target.closest('.report-wrap');
-    if (!wrap && menu && !menu.contains(e.target)) {
-        menu.style.display = 'none';
-        document.removeEventListener('click', closeReportMenu);
-    }
-}
-
-function buildReportDateList() {
-    const container = document.getElementById('reportDateList');
-    if (!container) return;
-
-    const dates = [...new Set(
+function getDates() {
+    return [...new Set(
         allData.map(r=>r.date).filter(Boolean)
     )].sort((a,b) => {
         const pa = a.split('.').reverse().join('');
         const pb = b.split('.').reverse().join('');
         return pb.localeCompare(pa);
     });
+}
 
+/* ============================================================
+   ФІЛЬТР ДАТ — випадаюче меню
+============================================================ */
+function buildDateDropList() {
+    const container = document.getElementById('dateDropList');
+    if (!container) return;
+
+    const dates = getDates();
+    const items = [
+        { value: 'all', label: '📊 ВСІ ДАТИ' },
+        ...dates.map(d => ({ value: d, label: `📅 ${d}` }))
+    ];
+
+    container.innerHTML = items.map(item => `
+        <div class="drop-item
+            ${currentDate === item.value ? 'selected' : ''}"
+            onclick="selectDate('${item.value}')">
+            ${item.label}
+            ${currentDate === item.value
+                ? '<span style="margin-left:auto;color:var(--accent)">✓</span>'
+                : ''}
+        </div>
+    `).join('');
+}
+
+function selectDate(v) {
+    currentDate = v;
+
+    /* Оновити лейбл кнопки */
+    const label = document.getElementById('dateLabel');
+    if (label) label.textContent = v === 'all' ? 'ВСІ' : v;
+
+    /* Оновити стиль кнопки */
+    const btn = document.getElementById('dateBtnLabel');
+    if (btn) {
+        btn.classList.toggle('date-active', v !== 'all');
+    }
+
+    /* Закрити меню */
+    const menu = document.getElementById('dateMenu');
+    if (menu) menu.style.display = 'none';
+    document.removeEventListener('click', closeAllDropMenus);
+
+    updateFilterTags();
+    applyFilters();
+}
+
+/* ============================================================
+   ЗВІТ
+============================================================ */
+function buildReportDateList() {
+    const container = document.getElementById('reportDateList');
+    if (!container) return;
+
+    const dates = getDates();
     const items = [
         { value: 'all', label: '📊 ВЕСЬ ПЕРІОД' },
         ...dates.map(d => ({ value: d, label: `📅 ${d}` }))
     ];
 
     container.innerHTML = items.map(item => `
-        <label class="report-date-item
-            ${reportSelectedDate === item.value ? 'selected' : ''}">
-            <input type="radio"
-                name="reportDate"
-                value="${item.value}"
-                ${reportSelectedDate === item.value ? 'checked' : ''}
-                onchange="
-                    reportSelectedDate='${item.value}';
-                    document.querySelectorAll('.report-date-item')
-                        .forEach(el=>el.classList.remove('selected'));
-                    this.closest('.report-date-item')
-                        .classList.add('selected');
-                ">
+        <div class="drop-item
+            ${reportSelectedDate === item.value ? 'selected' : ''}"
+            onclick="selectReportDate('${item.value}')">
             ${item.label}
-        </label>
+            ${reportSelectedDate === item.value
+                ? '<span style="margin-left:auto;color:var(--accent)">✓</span>'
+                : ''}
+        </div>
     `).join('');
+}
+
+function selectReportDate(v) {
+    reportSelectedDate = v;
+    buildReportDateList();
 }
 
 function generateReport() {
@@ -2300,7 +2304,6 @@ function generateReport() {
     const period = reportSelectedDate === 'all'
         ? 'ВЕСЬ ПЕРІОД' : reportSelectedDate;
 
-    /* УДАРНІ */
     const hData   = data.filter(r => isHornet(r));
     const hTotal  = hData.length;
     const hUr     = hData.filter(r =>
@@ -2314,7 +2317,6 @@ function generateReport() {
     const hKesh   = hData.filter(r=>r.ekipazh==='КЕШ').length;
     const hRakfor = hData.filter(r=>r.ekipazh==='РАКФОР').length;
 
-    /* ПЕРЕХОПЛЕННЯ */
     const sData  = data.filter(r => isStrila(r));
     const sTotal = sData.length;
     const sZbyto = sData.filter(r =>
@@ -2326,7 +2328,6 @@ function generateReport() {
     const sEf    = sTotal > 0
         ? Math.round((sZbyto/sTotal)*100) : 0;
 
-    /* Доба */
     const now  = new Date();
     const diff = now - CONFIG.WAR_START;
     const days = Math.floor(diff/(1000*60*60*24)) + 1;
@@ -2373,8 +2374,6 @@ function generateReport() {
                 copied.style.display = 'none';
                 const menu = document.getElementById('reportMenu');
                 if (menu) menu.style.display = 'none';
-                document.removeEventListener(
-                    'click', closeReportMenu);
             }, 2000);
         }
     };
@@ -2384,8 +2383,7 @@ function generateReport() {
         .catch(() => {
             const ta = document.createElement('textarea');
             ta.value = report;
-            ta.style.cssText =
-                'position:fixed;opacity:0;top:0;left:0;';
+            ta.style.cssText = 'position:fixed;opacity:0;';
             document.body.appendChild(ta);
             ta.select();
             document.execCommand('copy');
@@ -2397,41 +2395,6 @@ function generateReport() {
 /* ============================================================
    ФІЛЬТРИ
 ============================================================ */
-function buildDateFilters(data) {
-    const dates = [...new Set(
-        data.map(r=>r.date).filter(Boolean)
-    )].sort((a,b) => {
-        const pa = a.split('.').reverse().join('');
-        const pb = b.split('.').reverse().join('');
-        return pb.localeCompare(pa);
-    });
-    const c = document.getElementById('dateFilters');
-    if (c) c.innerHTML = dates.map(d => `
-        <button class="fbtn date-btn
-            ${currentDate===d ? 'active' : ''}"
-            id="filter-date-${d}"
-            onclick="setDateFilter('${d}')">
-            ${d}
-        </button>
-    `).join('');
-}
-
-function setDateFilter(v) {
-    currentDate = v;
-    document.querySelectorAll('.date-btn')
-        .forEach(b => b.classList.remove('active'));
-    const allBtn = document.getElementById('filter-date-all');
-    if (v === 'all') {
-        if (allBtn) allBtn.classList.add('active-all');
-    } else {
-        if (allBtn) allBtn.classList.remove('active-all');
-        const b = document.getElementById(`filter-date-${v}`);
-        if (b) b.classList.add('active');
-    }
-    updateFilterTags();
-    applyFilters();
-}
-
 function setUnitFilter(v) {
     if (currentUnit === v) { currentUnit = 'all'; }
     else { currentUnit = v; }
@@ -2457,12 +2420,13 @@ function updateFilterTags() {
     const c = document.getElementById('filterActiveTags');
     if (!c) return;
     let html = '';
+
     if (currentDate !== 'all') {
         html += `
             <span class="filter-tag tag-date">
                 📅 ${currentDate}
                 <span class="tag-close"
-                    onclick="setDateFilter('all')">✕</span>
+                    onclick="selectDate('all')">✕</span>
             </span>`;
     }
     if (currentUnit === 'hornet') {
@@ -2496,10 +2460,10 @@ function updateFilterTags() {
 function resetAllFilters() {
     currentDate = 'all';
     currentUnit = 'all';
-    document.querySelectorAll('.date-btn')
-        .forEach(b => b.classList.remove('active'));
-    const allBtn = document.getElementById('filter-date-all');
-    if (allBtn) allBtn.classList.add('active-all');
+    const label = document.getElementById('dateLabel');
+    if (label) label.textContent = 'ВСІ';
+    const btn = document.getElementById('dateBtnLabel');
+    if (btn) btn.classList.remove('date-active');
     document.getElementById('filter-unit-hornet')
         .classList.remove('active');
     document.getElementById('filter-unit-strila')
