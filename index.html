@@ -64,35 +64,28 @@
 
         /* ===== LOGIN ===== */
         .login-screen {
-            position: fixed;
-            inset: 0;
+            position: fixed; inset: 0;
             background-image:
                 linear-gradient(rgba(0,0,0,0.78),rgba(0,0,0,0.78)),
                 url('https://texsell.com.ua/image/cache/catalog/prod/Tkani/Dlya%20Odyagu/NGU%20Greta/greta%20tkan%20tkanina%20ngu%20nacionalna%20gvrdiya%20ukraini%20gost%20standart%20greta%20texsell%20kupit%20opt%20kyiv%20odesa%20lviv%20viiskovy%20tkaninu%20(7)-700x700.jpg');
             background-size: cover;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
             z-index: 10000;
         }
 
         .emblem-symbol {
-            font-size: 52px;
-            color: var(--accent);
+            font-size: 52px; color: var(--accent);
             text-shadow: 0 0 20px rgba(200,168,75,0.8);
-            text-align: center;
-            display: block;
+            text-align: center; display: block;
             animation: emblemGlow 3s ease-in-out infinite;
             user-select: none;
         }
 
         .emblem-symbol-sm {
-            font-size: 22px;
-            color: var(--accent);
+            font-size: 22px; color: var(--accent);
             text-shadow: 0 0 12px rgba(200,168,75,0.6);
-            display: block;
-            user-select: none;
+            display: block; user-select: none;
         }
 
         @keyframes emblemGlow {
@@ -103,16 +96,14 @@
         .login-box {
             background: rgba(8,8,6,0.85);
             border: 1px solid var(--accent-dim);
-            padding: 30px;
-            width: 360px;
+            padding: 30px; width: 360px;
             position: relative;
             backdrop-filter: blur(16px);
             margin-top: 12px;
         }
 
         .login-box::before {
-            content: '';
-            position: absolute;
+            content: ''; position: absolute;
             top: -1px; left: -1px;
             width: 18px; height: 18px;
             border-top: 2px solid var(--accent);
@@ -120,8 +111,7 @@
         }
 
         .login-box::after {
-            content: '';
-            position: absolute;
+            content: ''; position: absolute;
             bottom: -1px; right: -1px;
             width: 18px; height: 18px;
             border-bottom: 2px solid var(--accent);
@@ -130,95 +120,71 @@
 
         .login-title {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 20px;
-            letter-spacing: 8px;
-            color: var(--accent);
-            text-align: center;
+            font-size: 20px; letter-spacing: 8px;
+            color: var(--accent); text-align: center;
             margin-bottom: 4px;
         }
 
         .login-sub {
-            font-size: 9px;
-            color: var(--text-dim);
-            letter-spacing: 3px;
-            text-align: center;
+            font-size: 9px; color: var(--text-dim);
+            letter-spacing: 3px; text-align: center;
             margin-bottom: 20px;
         }
 
         .login-field { margin-bottom: 11px; }
 
         .login-field label {
-            display: block;
-            font-size: 9px;
-            letter-spacing: 3px;
-            color: var(--text-dim);
+            display: block; font-size: 9px;
+            letter-spacing: 3px; color: var(--text-dim);
             margin-bottom: 4px;
         }
 
         .login-field input {
-            width: 100%;
-            background: rgba(0,0,0,0.5);
-            border: 1px solid var(--border);
-            color: var(--text);
+            width: 100%; background: rgba(0,0,0,0.5);
+            border: 1px solid var(--border); color: var(--text);
             font-family: 'Share Tech Mono', monospace;
-            font-size: 13px;
-            padding: 8px 12px;
-            outline: none;
-            transition: border-color 0.2s;
+            font-size: 13px; padding: 8px 12px;
+            outline: none; transition: border-color 0.2s;
             letter-spacing: 2px;
         }
 
         .login-field input:focus { border-color: var(--accent); }
 
         .login-btn {
-            width: 100%;
-            background: rgba(200,168,75,0.1);
-            border: 1px solid var(--accent);
-            color: var(--accent);
+            width: 100%; background: rgba(200,168,75,0.1);
+            border: 1px solid var(--accent); color: var(--accent);
             font-family: 'Share Tech Mono', monospace;
-            font-size: 12px;
-            letter-spacing: 4px;
-            padding: 10px;
-            cursor: pointer;
-            transition: all 0.2s;
-            margin-top: 6px;
+            font-size: 12px; letter-spacing: 4px;
+            padding: 10px; cursor: pointer;
+            transition: all 0.2s; margin-top: 6px;
         }
 
         .login-btn:hover { background: var(--accent); color: #000; }
 
         .login-error {
-            color: var(--red);
-            font-size: 10px;
-            letter-spacing: 2px;
-            text-align: center;
-            margin-top: 10px;
-            min-height: 14px;
+            color: var(--red); font-size: 10px;
+            letter-spacing: 2px; text-align: center;
+            margin-top: 10px; min-height: 14px;
         }
 
         .login-attempts {
-            font-size: 9px;
-            color: var(--text-dim);
-            text-align: center;
-            margin-top: 6px;
+            font-size: 9px; color: var(--text-dim);
+            text-align: center; margin-top: 6px;
         }
 
         /* ===== LOADING ===== */
         .loading-screen {
-            position: fixed;
-            inset: 0;
+            position: fixed; inset: 0;
             background: rgba(0,0,0,0.94);
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+            display: none; flex-direction: column;
+            align-items: center; justify-content: center;
             z-index: 9999;
         }
 
         .loading-screen.show { display: flex; }
 
         .loading-emblem {
-            font-size: 58px;
-            color: var(--accent);
+            font-size: 58px; color: var(--accent);
             margin-bottom: 18px;
             animation: loadPulse 1s infinite;
             text-shadow: 0 0 24px rgba(200,168,75,0.9);
@@ -231,10 +197,8 @@
 
         .loading-text {
             font-family: 'Rajdhani', sans-serif;
-            font-size: 20px;
-            letter-spacing: 8px;
-            color: var(--accent);
-            margin-bottom: 20px;
+            font-size: 20px; letter-spacing: 8px;
+            color: var(--accent); margin-bottom: 20px;
         }
 
         .loading-bar-wrap { width: 260px; height: 3px; background: #2a2a28; }
@@ -249,10 +213,8 @@
         @keyframes load { from { width: 0; } to { width: 100%; } }
 
         .loading-sub {
-            font-size: 10px;
-            color: var(--text-dim);
-            letter-spacing: 4px;
-            margin-top: 12px;
+            font-size: 10px; color: var(--text-dim);
+            letter-spacing: 4px; margin-top: 12px;
         }
 
         /* ===== CLASSIF BAR ===== */
@@ -260,16 +222,12 @@
             background: rgba(80,80,80,0.45);
             backdrop-filter: var(--panel-blur);
             color: rgba(180,180,180,0.7);
-            text-align: center;
-            padding: 4px 0;
-            font-size: 9px;
-            letter-spacing: 8px;
+            text-align: center; padding: 4px 0;
+            font-size: 9px; letter-spacing: 8px;
             flex-shrink: 0;
             border-bottom: 1px solid rgba(100,100,100,0.25);
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            width: 100%; display: flex;
+            align-items: center; justify-content: center;
         }
 
         /* ===== HEADER ===== */
@@ -281,17 +239,14 @@
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
             align-items: center;
-            position: relative;
-            flex-shrink: 0;
+            position: relative; flex-shrink: 0;
             min-height: 70px;
             transition: border-bottom-color 0.5s ease;
         }
 
         .header::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
+            content: ''; position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
             background-image:
                 linear-gradient(rgba(200,168,75,0.04) 1px, transparent 1px),
                 linear-gradient(90deg, rgba(200,168,75,0.04) 1px, transparent 1px);
@@ -322,33 +277,18 @@
         .header-weather { z-index:1; display:flex; flex-direction:column; gap:2px; }
         .weather-title { font-size:8px; color:var(--text-dim); letter-spacing:3px; margin-bottom:2px; }
         .weather-main { display:flex; align-items:center; gap:8px; }
-        .weather-temp {
-            font-family:'Rajdhani',sans-serif;
-            font-size:22px; font-weight:700;
-            color:var(--blue); line-height:1; transition:color 0.3s;
-        }
+        .weather-temp { font-family:'Rajdhani',sans-serif; font-size:22px; font-weight:700; color:var(--blue); line-height:1; transition:color 0.3s; }
         .weather-details { display:flex; flex-direction:column; gap:1px; }
         .weather-item { font-size:9px; color:var(--text-dim); letter-spacing:1px; display:flex; align-items:center; gap:4px; }
         .weather-item span { color:var(--text); }
 
         .header-center { text-align:center; z-index:1; }
-        .header-center h1 {
-            font-family:'Rajdhani',sans-serif;
-            font-size:20px; font-weight:700; letter-spacing:6px;
-            color:var(--accent); text-shadow:0 0 20px rgba(200,168,75,0.5); line-height:1.2;
-        }
+        .header-center h1 { font-family:'Rajdhani',sans-serif; font-size:20px; font-weight:700; letter-spacing:6px; color:var(--accent); text-shadow:0 0 20px rgba(200,168,75,0.5); line-height:1.2; }
         .header-center .sector { font-size:9px; color:var(--text-dim); letter-spacing:5px; margin-top:1px; }
 
-        .war-day-header {
-            display:inline-flex; align-items:center; gap:6px;
-            background:rgba(139,0,0,0.32); border:1px solid rgba(255,68,68,0.4);
-            padding:2px 8px; margin-top:3px;
-        }
+        .war-day-header { display:inline-flex; align-items:center; gap:6px; background:rgba(139,0,0,0.32); border:1px solid rgba(255,68,68,0.4); padding:2px 8px; margin-top:3px; }
         .war-day-label { font-size:8px; color:#ff8888; letter-spacing:2px; }
-        .war-day-value {
-            font-family:'Rajdhani',sans-serif; font-size:16px; font-weight:700;
-            color:#ff4444; text-shadow:0 0 10px rgba(255,68,68,0.6); line-height:1;
-        }
+        .war-day-value { font-family:'Rajdhani',sans-serif; font-size:16px; font-weight:700; color:#ff4444; text-shadow:0 0 10px rgba(255,68,68,0.6); line-height:1; }
         .war-day-sub { font-size:8px; color:#ff8888; }
 
         .header-alert { z-index:1; display:flex; flex-direction:column; align-items:flex-end; gap:3px; }
@@ -361,10 +301,7 @@
         .alert-dot.red { background:#ff2222; box-shadow:0 0 16px rgba(255,34,34,1); animation:dotPulse 0.5s ease-in-out infinite; }
         .alert-dot.unknown { background:#444; }
 
-        @keyframes dotPulse {
-            0%,100% { transform:scale(1); opacity:1; }
-            50%      { transform:scale(1.4); opacity:0.7; }
-        }
+        @keyframes dotPulse { 0%,100% { transform:scale(1); opacity:1; } 50% { transform:scale(1.4); opacity:0.7; } }
 
         .alert-city-name { font-family:'Rajdhani',sans-serif; font-size:14px; font-weight:700; letter-spacing:3px; transition:color 0.3s; }
         .alert-city-name.green  { color:var(--green-bright); }
@@ -381,22 +318,23 @@
         .alert-bottom { display:flex; align-items:center; gap:8px; }
         .alert-time { font-size:8px; color:var(--text-dim); letter-spacing:1px; }
 
-        .sound-btn {
-            background:transparent; border:1px solid rgba(58,58,53,0.6);
-            color:var(--text-dim); font-family:'Share Tech Mono',monospace;
-            font-size:9px; padding:1px 6px; cursor:pointer; transition:all 0.2s;
-        }
+        .sound-btn { background:transparent; border:1px solid rgba(58,58,53,0.6); color:var(--text-dim); font-family:'Share Tech Mono',monospace; font-size:9px; padding:1px 6px; cursor:pointer; transition:all 0.2s; }
         .sound-btn:hover { border-color:var(--accent); color:var(--accent); }
         .sound-btn.muted { border-color:rgba(204,51,51,0.4); color:#cc5555; }
 
         /* ===== DASHBOARD ===== */
         .dashboard {
-            flex:1; overflow:hidden; display:flex;
-            flex-direction:column; padding:5px 10px; gap:4px; min-height:0;
+            flex: 1;
+            overflow: hidden; /* залишаємо hidden для скролу таблиці */
+            display: flex;
+            flex-direction: column;
+            padding: 5px 10px;
+            gap: 4px;
+            min-height: 0;
         }
 
         /* ===== TOP BARS ===== */
-        .top-bars { display:flex; gap:5px; flex-shrink:0; }
+        .top-bars { display:flex; gap:5px; flex-shrink:0; position:relative; z-index:100; }
 
         .sync-bar {
             background:var(--panel-bg); backdrop-filter:var(--panel-blur);
@@ -405,143 +343,67 @@
             align-items:center; font-size:10px; flex:1;
         }
 
-        .sync-dot {
-            display:inline-block; width:6px; height:6px;
-            background:var(--green-bright); border-radius:50%;
-            margin-right:6px; animation:blink 1.2s infinite;
-        }
+        .sync-dot { display:inline-block; width:6px; height:6px; background:var(--green-bright); border-radius:50%; margin-right:6px; animation:blink 1.2s infinite; }
         .sync-dot.red    { background:var(--red); animation:none; }
         .sync-dot.yellow { background:var(--yellow); }
 
         @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
 
-        .sync-btn {
-            background:rgba(200,168,75,0.1); border:1px solid var(--accent);
-            color:var(--accent); padding:2px 10px;
-            font-family:'Share Tech Mono',monospace; font-size:10px;
-            letter-spacing:2px; cursor:pointer; transition:all 0.2s;
-        }
+        .sync-btn { background:rgba(200,168,75,0.1); border:1px solid var(--accent); color:var(--accent); padding:2px 10px; font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:2px; cursor:pointer; transition:all 0.2s; }
         .sync-btn:hover { background:var(--accent); color:#000; }
 
-        .refresh-bar {
-            background:var(--panel-bg); backdrop-filter:var(--panel-blur);
-            border:1px solid rgba(58,58,53,0.55); padding:4px 10px;
-            display:flex; align-items:center; gap:8px; font-size:10px; color:var(--text-dim);
-        }
-
+        .refresh-bar { background:var(--panel-bg); backdrop-filter:var(--panel-blur); border:1px solid rgba(58,58,53,0.55); padding:4px 10px; display:flex; align-items:center; gap:8px; font-size:10px; color:var(--text-dim); }
         .refresh-progress { width:90px; height:2px; background:rgba(42,42,40,0.6); overflow:hidden; }
         .refresh-fill { height:100%; background:var(--accent); transition:width 1s linear; }
 
-        /* ===== DROPDOWN ===== */
+        /* ===== DROPDOWN — FIXED позиціонування ===== */
         .drop-wrap { position:relative; display:inline-block; }
 
+        /* ✅ КЛЮЧОВЕ ВИПРАВЛЕННЯ: position:fixed */
         .drop-menu {
             display: none;
-            position: absolute;
-            top: calc(100% + 6px);
+            position: fixed; /* fixed замість absolute! */
             background: rgba(8,8,6,0.98);
             border: 1px solid var(--accent-dim);
             backdrop-filter: blur(20px);
-            min-width: 200px;
-            z-index: 99999;
+            min-width: 210px;
+            z-index: 999999; /* максимальний z-index */
             padding: 10px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.9);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.95);
         }
 
-        .drop-menu.left  { left:0; }
-        .drop-menu.right { right:0; }
+        .drop-menu::before { content:''; position:absolute; top:-1px; left:-1px; width:10px; height:10px; border-top:2px solid var(--accent); border-left:2px solid var(--accent); }
+        .drop-menu::after  { content:''; position:absolute; bottom:-1px; right:-1px; width:10px; height:10px; border-bottom:2px solid var(--accent); border-right:2px solid var(--accent); }
 
-        .drop-menu::before {
-            content:''; position:absolute; top:-1px; left:-1px;
-            width:10px; height:10px;
-            border-top:2px solid var(--accent); border-left:2px solid var(--accent);
-        }
+        .drop-menu-title { font-size:8px; color:var(--text-dim); letter-spacing:3px; margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid var(--border); }
 
-        .drop-menu::after {
-            content:''; position:absolute; bottom:-1px; right:-1px;
-            width:10px; height:10px;
-            border-bottom:2px solid var(--accent); border-right:2px solid var(--accent);
-        }
-
-        .drop-menu-title {
-            font-size:8px; color:var(--text-dim); letter-spacing:3px;
-            margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid var(--border);
-        }
-
-        .drop-list {
-            display:flex; flex-direction:column; gap:2px;
-            max-height:220px; overflow-y:auto; margin-bottom:0;
-        }
-
+        .drop-list { display:flex; flex-direction:column; gap:2px; max-height:220px; overflow-y:auto; }
         .drop-list::-webkit-scrollbar { width:3px; }
         .drop-list::-webkit-scrollbar-track { background:rgba(0,0,0,0.2); }
         .drop-list::-webkit-scrollbar-thumb { background:var(--accent-dim); border-radius:2px; }
 
-        .drop-item {
-            display:flex; align-items:center; gap:8px;
-            padding:7px 10px; cursor:pointer; border-radius:2px;
-            transition:all 0.15s; font-size:11px; color:var(--text-dim);
-            letter-spacing:1px; border:1px solid transparent; user-select:none;
-        }
+        .drop-item { display:flex; align-items:center; gap:8px; padding:7px 10px; cursor:pointer; border-radius:2px; transition:all 0.15s; font-size:11px; color:var(--text-dim); letter-spacing:1px; border:1px solid transparent; user-select:none; }
+        .drop-item:hover { background:rgba(200,168,75,0.12); color:var(--text-bright); border-color:rgba(200,168,75,0.3); }
+        .drop-item.selected { color:var(--accent); background:rgba(200,168,75,0.1); border-color:rgba(200,168,75,0.4); }
 
-        .drop-item:hover {
-            background:rgba(200,168,75,0.12);
-            color:var(--text-bright);
-            border-color:rgba(200,168,75,0.3);
-        }
-
-        .drop-item.selected {
-            color:var(--accent);
-            background:rgba(200,168,75,0.1);
-            border-color:rgba(200,168,75,0.4);
-        }
-
-        .drop-copy-btn {
-            width:100%; background:rgba(200,168,75,0.1);
-            border:1px solid var(--accent); color:var(--accent);
-            font-family:'Share Tech Mono',monospace; font-size:10px;
-            letter-spacing:2px; padding:7px; cursor:pointer;
-            transition:all 0.2s; margin-top:8px;
-        }
+        .drop-copy-btn { width:100%; background:rgba(200,168,75,0.1); border:1px solid var(--accent); color:var(--accent); font-family:'Share Tech Mono',monospace; font-size:10px; letter-spacing:2px; padding:7px; cursor:pointer; transition:all 0.2s; margin-top:8px; }
         .drop-copy-btn:hover { background:var(--accent); color:#000; }
 
-        .drop-copied {
-            display:none; text-align:center; color:var(--green-bright);
-            font-size:9px; letter-spacing:2px; margin-top:6px;
-        }
+        .drop-copied { display:none; text-align:center; color:var(--green-bright); font-size:9px; letter-spacing:2px; margin-top:6px; }
 
         /* ===== FILTER BAR ===== */
-        .filter-bar {
-            background:var(--panel-bg); backdrop-filter:var(--panel-blur);
-            border:1px solid rgba(58,58,53,0.55); padding:5px 10px;
-            display:flex; align-items:center; gap:6px; flex-wrap:wrap; flex-shrink:0;
-        }
+        .filter-bar { background:var(--panel-bg); backdrop-filter:var(--panel-blur); border:1px solid rgba(58,58,53,0.55); padding:5px 10px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; flex-shrink:0; position:relative; z-index:100; }
 
         .filter-group { display:flex; align-items:center; gap:4px; }
         .filter-group-label { font-size:8px; letter-spacing:2px; color:var(--text-dim); white-space:nowrap; }
         .filter-sep { width:1px; height:18px; background:rgba(58,58,53,0.8); margin:0 4px; }
 
-        .fbtn {
-            position:relative; background:rgba(0,0,0,0.35);
-            border:1px solid rgba(58,58,53,0.7); color:var(--text-dim);
-            padding:3px 10px; font-family:'Share Tech Mono',monospace;
-            font-size:10px; cursor:pointer; transition:all 0.25s ease;
-            white-space:nowrap; overflow:hidden; letter-spacing:1px;
-        }
-
-        .fbtn::before {
-            content:''; position:absolute; top:0; left:-100%;
-            width:60%; height:100%;
-            background:linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
-            transition:left 0.4s ease;
-        }
+        .fbtn { position:relative; background:rgba(0,0,0,0.35); border:1px solid rgba(58,58,53,0.7); color:var(--text-dim); padding:3px 10px; font-family:'Share Tech Mono',monospace; font-size:10px; cursor:pointer; transition:all 0.25s ease; white-space:nowrap; overflow:hidden; letter-spacing:1px; }
+        .fbtn::before { content:''; position:absolute; top:0; left:-100%; width:60%; height:100%; background:linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent); transition:left 0.4s ease; }
         .fbtn:hover::before { left:150%; }
         .fbtn:hover { color:var(--text-bright); border-color:rgba(200,168,75,0.4); background:rgba(200,168,75,0.06); }
 
-        .fbtn.date-active {
-            background:rgba(200,168,75,0.14); border-color:var(--accent);
-            color:var(--accent); box-shadow:0 0 10px rgba(200,168,75,0.2);
-        }
+        .fbtn.date-active { background:rgba(200,168,75,0.14); border-color:var(--accent); color:var(--accent); box-shadow:0 0 10px rgba(200,168,75,0.2); }
 
         .fbtn.btn-hornet { border-color:rgba(200,168,75,0.3); color:rgba(200,168,75,0.7); }
         .fbtn.btn-hornet:hover { border-color:var(--hornet-color); color:var(--hornet-color); background:rgba(200,168,75,0.1); }
@@ -553,14 +415,8 @@
 
         .filter-active-info { margin-left:auto; display:flex; align-items:center; gap:6px; }
 
-        .filter-tag {
-            display:inline-flex; align-items:center; gap:4px;
-            padding:2px 8px; font-size:9px; letter-spacing:1px;
-            border-radius:2px; animation:tagAppear 0.3s ease;
-        }
-
+        .filter-tag { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; font-size:9px; letter-spacing:1px; border-radius:2px; animation:tagAppear 0.3s ease; }
         @keyframes tagAppear { from { opacity:0; transform:scale(0.8); } to { opacity:1; transform:scale(1); } }
-
         .filter-tag.tag-date { background:rgba(200,168,75,0.12); border:1px solid rgba(200,168,75,0.4); color:var(--accent); }
         .filter-tag.tag-hornet { background:rgba(200,168,75,0.12); border:1px solid rgba(200,168,75,0.4); color:var(--hornet-color); }
         .filter-tag.tag-strila { background:rgba(74,144,217,0.12); border:1px solid rgba(74,144,217,0.4); color:var(--strila-color); }
@@ -570,25 +426,11 @@
         /* ===== STATS BLOCK ===== */
         .stats-block { display:grid; grid-template-columns:1fr 1fr; gap:4px; flex-shrink:0; }
 
-        .section-hornet {
-            background:var(--hornet-bg); backdrop-filter:var(--panel-blur);
-            border:1px solid var(--hornet-border); border-left:3px solid var(--hornet-color);
-            padding:5px 8px; position:relative; overflow:hidden; transition:all 0.3s ease;
-        }
-        .section-hornet::after {
-            content:''; position:absolute; top:0; left:0; right:0; height:1px;
-            background:linear-gradient(90deg, transparent, rgba(200,168,75,0.6), transparent);
-        }
+        .section-hornet { background:var(--hornet-bg); backdrop-filter:var(--panel-blur); border:1px solid var(--hornet-border); border-left:3px solid var(--hornet-color); padding:5px 8px; position:relative; overflow:hidden; transition:all 0.3s ease; }
+        .section-hornet::after { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg, transparent, rgba(200,168,75,0.6), transparent); }
 
-        .section-strila {
-            background:var(--strila-bg); backdrop-filter:var(--panel-blur);
-            border:1px solid var(--strila-border); border-left:3px solid var(--strila-color);
-            padding:5px 8px; position:relative; overflow:hidden; transition:all 0.3s ease;
-        }
-        .section-strila::after {
-            content:''; position:absolute; top:0; left:0; right:0; height:1px;
-            background:linear-gradient(90deg, transparent, rgba(74,144,217,0.6), transparent);
-        }
+        .section-strila { background:var(--strila-bg); backdrop-filter:var(--panel-blur); border:1px solid var(--strila-border); border-left:3px solid var(--strila-color); padding:5px 8px; position:relative; overflow:hidden; transition:all 0.3s ease; }
+        .section-strila::after { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg, transparent, rgba(74,144,217,0.6), transparent); }
 
         .section-hornet.section-active { background:rgba(200,168,75,0.12); border-color:rgba(200,168,75,0.6); box-shadow:0 0 20px rgba(200,168,75,0.15); }
         .section-strila.section-active { background:rgba(74,144,217,0.12); border-color:rgba(74,144,217,0.6); box-shadow:0 0 20px rgba(74,144,217,0.15); }
@@ -632,29 +474,17 @@
         .main-content { display:grid; grid-template-columns:1fr 2fr; gap:4px; flex:1; min-height:0; }
         .charts-col { display:flex; flex-direction:column; gap:4px; min-height:0; }
 
-        .panel {
-            background:var(--panel-bg); backdrop-filter:var(--panel-blur);
-            border:1px solid rgba(58,58,53,0.5); padding:7px; position:relative;
-            overflow:hidden; flex:1; min-height:0; display:flex; flex-direction:column; transition:all 0.2s;
-        }
+        .panel { background:var(--panel-bg); backdrop-filter:var(--panel-blur); border:1px solid rgba(58,58,53,0.5); padding:7px; position:relative; overflow:hidden; flex:1; min-height:0; display:flex; flex-direction:column; transition:all 0.2s; }
         .panel:hover { background:rgba(10,10,8,0.56); border-color:rgba(200,168,75,0.3); }
         .panel::before { content:''; position:absolute; top:-1px; left:-1px; width:8px; height:8px; border-top:2px solid var(--accent); border-left:2px solid var(--accent); }
         .panel::after  { content:''; position:absolute; bottom:-1px; right:-1px; width:8px; height:8px; border-bottom:2px solid var(--accent); border-right:2px solid var(--accent); }
 
-        .panel-title {
-            font-family:'Rajdhani',sans-serif; font-size:9px; letter-spacing:3px;
-            color:var(--accent); margin-bottom:4px; padding-bottom:3px;
-            border-bottom:1px solid rgba(58,58,53,0.5); display:flex; align-items:center; gap:4px; flex-shrink:0;
-        }
+        .panel-title { font-family:'Rajdhani',sans-serif; font-size:9px; letter-spacing:3px; color:var(--accent); margin-bottom:4px; padding-bottom:3px; border-bottom:1px solid rgba(58,58,53,0.5); display:flex; align-items:center; gap:4px; flex-shrink:0; }
         .panel-title::before { content:'▮'; font-size:6px; color:var(--accent-dim); }
         .panel canvas { flex:1; min-height:0 !important; }
 
         /* ===== TABLE ===== */
-        .table-panel {
-            background:var(--panel-bg); backdrop-filter:var(--panel-blur);
-            border:1px solid rgba(58,58,53,0.5); padding:7px; position:relative;
-            display:flex; flex-direction:column; min-height:0;
-        }
+        .table-panel { background:var(--panel-bg); backdrop-filter:var(--panel-blur); border:1px solid rgba(58,58,53,0.5); padding:7px; position:relative; display:flex; flex-direction:column; min-height:0; }
         .table-panel::before { content:''; position:absolute; top:-1px; left:-1px; width:8px; height:8px; border-top:2px solid var(--accent); border-left:2px solid var(--accent); }
         .table-panel::after  { content:''; position:absolute; bottom:-1px; right:-1px; width:8px; height:8px; border-bottom:2px solid var(--accent); border-right:2px solid var(--accent); }
 
@@ -691,12 +521,7 @@
 
         /* ===== FOOTER ===== */
         .footer { background:rgba(6,6,4,0.8); backdrop-filter:var(--panel-blur); border-top:2px solid rgba(139,0,0,0.65); padding:4px; text-align:center; flex-shrink:0; }
-        .footer-text {
-            font-family:'Rajdhani',sans-serif; font-size:13px; font-weight:700;
-            letter-spacing:10px; color:#ff4444;
-            text-shadow:0 0 16px rgba(255,68,68,0.6), 0 0 32px rgba(255,68,68,0.3);
-            animation:warPulse 3s ease-in-out infinite;
-        }
+        .footer-text { font-family:'Rajdhani',sans-serif; font-size:13px; font-weight:700; letter-spacing:10px; color:#ff4444; text-shadow:0 0 16px rgba(255,68,68,0.6), 0 0 32px rgba(255,68,68,0.3); animation:warPulse 3s ease-in-out infinite; }
         @keyframes warPulse {
             0%,100% { text-shadow:0 0 16px rgba(255,68,68,0.6), 0 0 32px rgba(255,68,68,0.3); }
             50%      { text-shadow:0 0 28px rgba(255,68,68,0.9), 0 0 50px rgba(255,68,68,0.5); }
@@ -713,15 +538,11 @@
         <div class="login-sub">АВТОРИЗАЦІЯ · ОБМЕЖЕНИЙ ДОСТУП</div>
         <div class="login-field">
             <label>ПОЗИВНИЙ / ЛОГІН</label>
-            <input type="text" id="loginUser"
-                placeholder="введіть позивний"
-                autocomplete="off" spellcheck="false">
+            <input type="text" id="loginUser" placeholder="введіть позивний" autocomplete="off" spellcheck="false">
         </div>
         <div class="login-field">
             <label>ПАРОЛЬ ДОСТУПУ</label>
-            <input type="password" id="loginPass"
-                placeholder="••••••••"
-                onkeydown="if(event.key==='Enter') doLogin()">
+            <input type="password" id="loginPass" placeholder="••••••••" onkeydown="if(event.key==='Enter') doLogin()">
         </div>
         <button class="login-btn" onclick="doLogin()">▶ УВІЙТИ В СИСТЕМУ</button>
         <div class="login-error"    id="loginError"></div>
@@ -803,12 +624,10 @@
                         onclick="openMenu('reportMenu','reportWrap')">
                         📋 ЗВІТ ▾
                     </button>
-                    <div class="drop-menu right" id="reportMenu">
+                    <div class="drop-menu" id="reportMenu">
                         <div class="drop-menu-title">📅 ВИБЕРИ ПЕРІОД</div>
                         <div class="drop-list" id="reportDateList"></div>
-                        <button class="drop-copy-btn" onclick="generateReport()">
-                            📋 СКОПІЮВАТИ ЗВІТ
-                        </button>
+                        <button class="drop-copy-btn" onclick="generateReport()">📋 СКОПІЮВАТИ ЗВІТ</button>
                         <div class="drop-copied" id="reportCopied">✅ СКОПІЙОВАНО!</div>
                     </div>
                 </div>
@@ -832,7 +651,7 @@
                     style="display:flex;align-items:center;gap:6px;min-width:150px;">
                     📅 ДАТА: <span id="dateLabel" style="color:var(--accent);">ВСІ</span> ▾
                 </button>
-                <div class="drop-menu left" id="dateMenu">
+                <div class="drop-menu" id="dateMenu">
                     <div class="drop-menu-title">📅 ВИБЕРИ ДАТУ</div>
                     <div class="drop-list" id="dateDropList"></div>
                 </div>
@@ -844,10 +663,8 @@
         <!-- ПІДРОЗДІЛ -->
         <div class="filter-group">
             <span class="filter-group-label">🎯 ПІДРОЗДІЛ</span>
-            <button class="fbtn btn-hornet" id="filter-unit-hornet"
-                onclick="setUnitFilter('hornet')">🚁 УДАРНІ</button>
-            <button class="fbtn btn-strila" id="filter-unit-strila"
-                onclick="setUnitFilter('strila')">🛡 ПЕРЕХОПЛЮВАЧІ</button>
+            <button class="fbtn btn-hornet" id="filter-unit-hornet" onclick="setUnitFilter('hornet')">🚁 УДАРНІ</button>
+            <button class="fbtn btn-strila" id="filter-unit-strila" onclick="setUnitFilter('strila')">🛡 ПЕРЕХОПЛЮВАЧІ</button>
         </div>
 
         <div class="filter-active-info" id="filterActiveTags"></div>
@@ -952,11 +769,7 @@
                         </tr>
                     </thead>
                     <tbody id="missionsTable">
-                        <tr>
-                            <td colspan="8" style="text-align:center;color:var(--text-dim);padding:20px;">
-                                ЗАВАНТАЖЕННЯ...
-                            </td>
-                        </tr>
+                        <tr><td colspan="8" style="text-align:center;color:var(--text-dim);padding:20px;">ЗАВАНТАЖЕННЯ...</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -1019,15 +832,14 @@ let soundEnabled       = true;
 let lastAlertLevel     = null;
 let audioCtx           = null;
 let reportSelectedDate = 'all';
-let activeMenuId       = null;
 
 /* ============================================================
-   DROPDOWN МЕНЮ — ВИПРАВЛЕНА ВЕРСІЯ
+   ✅ DROPDOWN — FIXED позиціонування (виправлення overflow)
 ============================================================ */
 function openMenu(menuId, wrapId) {
     const menu = document.getElementById(menuId);
     const wrap = document.getElementById(wrapId);
-    if (!menu) return;
+    if (!menu || !wrap) return;
 
     const isOpen = menu.style.display === 'block';
 
@@ -1035,18 +847,31 @@ function openMenu(menuId, wrapId) {
     closeAllMenus();
 
     if (!isOpen) {
-        /* Заповнити дані */
-        if (menuId === 'dateMenu') {
-            renderDateList();
-        } else if (menuId === 'reportMenu') {
-            renderReportList();
-        }
+        /* Заповнити список */
+        if (menuId === 'dateMenu') renderDateList();
+        else if (menuId === 'reportMenu') renderReportList();
+
+        /* ✅ Позиціонуємо через getBoundingClientRect */
+        const rect = wrap.getBoundingClientRect();
+        menu.style.top  = (rect.bottom + 4) + 'px';
+        menu.style.left = rect.left + 'px';
+        menu.style.right = 'auto';
 
         /* Показати */
         menu.style.display = 'block';
-        activeMenuId = menuId;
 
-        /* Закрити при кліку поза */
+        /* Перевірка чи не виходить за правий край */
+        const menuRect = menu.getBoundingClientRect();
+        if (menuRect.right > window.innerWidth - 10) {
+            menu.style.left = 'auto';
+            menu.style.right = (window.innerWidth - rect.right) + 'px';
+        }
+
+        /* Перевірка чи не виходить за нижній край */
+        if (menuRect.bottom > window.innerHeight - 10) {
+            menu.style.top = (rect.top - menuRect.height - 4) + 'px';
+        }
+
         setTimeout(() => {
             document.addEventListener('mousedown', onOutsideClick);
         }, 10);
@@ -1056,7 +881,6 @@ function openMenu(menuId, wrapId) {
 function closeAllMenus() {
     document.querySelectorAll('.drop-menu')
         .forEach(m => m.style.display = 'none');
-    activeMenuId = null;
     document.removeEventListener('mousedown', onOutsideClick);
 }
 
@@ -1098,8 +922,7 @@ function renderDateList() {
 
     el.innerHTML = items.map(item => {
         const sel = currentDate === item.v;
-        return `<div class="drop-item ${sel ? 'selected' : ''}"
-            onclick="selectDate('${item.v}')">
+        return `<div class="drop-item ${sel ? 'selected' : ''}" onclick="selectDate('${item.v}')">
             ${item.label}
             ${sel ? '<span style="margin-left:auto;color:var(--accent)">✓</span>' : ''}
         </div>`;
@@ -1138,8 +961,7 @@ function renderReportList() {
 
     el.innerHTML = items.map(item => {
         const sel = reportSelectedDate === item.v;
-        return `<div class="drop-item ${sel ? 'selected' : ''}"
-            onclick="selectReportDate('${item.v}')">
+        return `<div class="drop-item ${sel ? 'selected' : ''}" onclick="selectReportDate('${item.v}')">
             ${item.label}
             ${sel ? '<span style="margin-left:auto;color:var(--accent)">✓</span>' : ''}
         </div>`;
@@ -1160,8 +982,7 @@ function generateReport() {
         data = data.filter(r => r.date === reportSelectedDate);
     }
 
-    const period = reportSelectedDate === 'all'
-        ? 'ВЕСЬ ПЕРІОД' : reportSelectedDate;
+    const period = reportSelectedDate === 'all' ? 'ВЕСЬ ПЕРІОД' : reportSelectedDate;
 
     const hData   = data.filter(r => isHornet(r));
     const hTotal  = hData.length;
@@ -1217,10 +1038,7 @@ function generateReport() {
         const el = document.getElementById('reportCopied');
         if (el) {
             el.style.display = 'block';
-            setTimeout(() => {
-                el.style.display = 'none';
-                closeAllMenus();
-            }, 2000);
+            setTimeout(() => { el.style.display = 'none'; closeAllMenus(); }, 2000);
         }
     };
 
@@ -1242,9 +1060,7 @@ function generateReport() {
    АУДІО
 ============================================================ */
 function initAudio() {
-    if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 }
 
 function playSound(type) {
@@ -1265,16 +1081,14 @@ function playSound(type) {
                 osc.stop(ctx.currentTime + delay + 0.3);
             });
         } else if (type === 'alert_yellow') {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
+            const osc = ctx.createOscillator(); const gain = ctx.createGain();
             osc.connect(gain); gain.connect(ctx.destination);
             osc.frequency.value = 660;
             gain.gain.setValueAtTime(0.2, ctx.currentTime);
             gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.4);
             osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.4);
         } else if (type === 'alert_clear') {
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
+            const osc = ctx.createOscillator(); const gain = ctx.createGain();
             osc.connect(gain); gain.connect(ctx.destination);
             osc.frequency.setValueAtTime(880, ctx.currentTime);
             osc.frequency.linearRampToValueAtTime(440, ctx.currentTime + 0.5);
@@ -1288,10 +1102,7 @@ function playSound(type) {
 function toggleSound() {
     soundEnabled = !soundEnabled;
     const btn = document.getElementById('soundBtn');
-    if (btn) {
-        btn.textContent = soundEnabled ? '🔊 ЗВУК' : '🔇 ТИХО';
-        btn.classList.toggle('muted', !soundEnabled);
-    }
+    if (btn) { btn.textContent = soundEnabled ? '🔊 ЗВУК' : '🔇 ТИХО'; btn.classList.toggle('muted', !soundEnabled); }
 }
 
 /* ============================================================
@@ -1306,10 +1117,7 @@ function flashScreen(color, times) {
     else if (color === 'yellow') overlay.style.background = 'rgba(200,160,0,0.25)';
     document.body.appendChild(overlay);
     const flash = () => {
-        if (count >= times * 2) {
-            if (document.body.contains(overlay)) document.body.removeChild(overlay);
-            return;
-        }
+        if (count >= times * 2) { if (document.body.contains(overlay)) document.body.removeChild(overlay); return; }
         overlay.style.opacity = count % 2 === 0 ? '1' : '0';
         count++;
         setTimeout(flash, 200);
@@ -1322,16 +1130,13 @@ function flashScreen(color, times) {
 ============================================================ */
 async function loadAlert() {
     try {
-        const url = CONFIG.SHEET_CSV_URL +
-            '?key=' + CONFIG.SECRET_KEY + '&type=alert&t=' + Date.now();
+        const url = CONFIG.SHEET_CSV_URL + '?key=' + CONFIG.SECRET_KEY + '&type=alert&t=' + Date.now();
         const response = await fetch(url, { method:'GET', mode:'cors', cache:'no-store' });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const json = await response.json();
         if (json.error) throw new Error(json.error);
-
         const level  = json.level  || 'unknown';
         const status = json.status || '—';
-
         if (lastAlertLevel !== null && lastAlertLevel !== level) {
             if (level === 'red')         { flashScreen('red', 5);    playSound('alert_red'); }
             else if (level === 'yellow') { flashScreen('yellow', 3); playSound('alert_yellow'); }
@@ -1339,9 +1144,7 @@ async function loadAlert() {
         }
         lastAlertLevel = level;
         updateAlertUI(level, status);
-    } catch(e) {
-        updateAlertUI('unknown', 'НЕМАЄ ЗВ\'ЯЗКУ');
-    }
+    } catch(e) { updateAlertUI('unknown', 'НЕМАЄ ЗВ\'ЯЗКУ'); }
 }
 
 function updateAlertUI(level, statusText) {
@@ -1350,14 +1153,10 @@ function updateAlertUI(level, statusText) {
     const status = document.getElementById('alertStatusText');
     const time   = document.getElementById('alertTime');
     const header = document.getElementById('mainHeader');
-
     if (dot)    dot.className    = `alert-dot ${level}`;
     if (name)   name.className   = `alert-city-name ${level}`;
     if (status) { status.className = `alert-status-text ${level}`; status.textContent = statusText; }
-    if (time) {
-        const t = new Date().toLocaleTimeString('uk-UA', { hour:'2-digit', minute:'2-digit' });
-        time.textContent = `оновл: ${t}`;
-    }
+    if (time) { const t = new Date().toLocaleTimeString('uk-UA', { hour:'2-digit', minute:'2-digit' }); time.textContent = `оновл: ${t}`; }
     if (header) {
         header.classList.remove('header-alert-red', 'header-alert-yellow');
         if (level === 'red')    header.classList.add('header-alert-red');
@@ -1370,30 +1169,20 @@ function updateAlertUI(level, statusText) {
 ============================================================ */
 async function loadWeather() {
     try {
-        const url = CONFIG.SHEET_CSV_URL +
-            '?key=' + CONFIG.SECRET_KEY + '&type=weather&t=' + Date.now();
+        const url = CONFIG.SHEET_CSV_URL + '?key=' + CONFIG.SECRET_KEY + '&type=weather&t=' + Date.now();
         const response = await fetch(url, { method:'GET', mode:'cors', cache:'no-store' });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const json = await response.json();
         if (json.error) throw new Error(json.error);
-
         const tempEl  = document.getElementById('weatherTemp');
         const windEl  = document.getElementById('weatherWind');
         const cloudEl = document.getElementById('weatherCloud');
         const visEl   = document.getElementById('weatherVis');
-
-        if (tempEl) {
-            const t = json.temp;
-            tempEl.textContent = (t > 0 ? '+' : '') + t + '°';
-            tempEl.style.color = t <= 0 ? '#88ccff' : t >= 25 ? '#ffaa44' : 'var(--blue)';
-        }
+        if (tempEl) { const t = json.temp; tempEl.textContent = (t > 0 ? '+' : '') + t + '°'; tempEl.style.color = t <= 0 ? '#88ccff' : t >= 25 ? '#ffaa44' : 'var(--blue)'; }
         if (windEl)  windEl.textContent  = json.wind;
         if (cloudEl) cloudEl.textContent = json.cloud;
         if (visEl)   visEl.textContent   = json.vis;
-    } catch(e) {
-        const el = document.getElementById('weatherTemp');
-        if (el) el.textContent = '—°';
-    }
+    } catch(e) { const el = document.getElementById('weatherTemp'); if (el) el.textContent = '—°'; }
 }
 
 /* ============================================================
@@ -1418,36 +1207,27 @@ async function doLogin() {
     const pass  = document.getElementById('loginPass').value.trim();
     const errEl = document.getElementById('loginError');
     const attEl = document.getElementById('loginAttempts');
-
     if (loginAttempts >= CONFIG.MAX_ATTEMPTS) { errEl.textContent = '⛔ ДОСТУП ЗАБЛОКОВАНО'; return; }
     if (!user || !pass) { errEl.textContent = '⚠ ВВЕДІТЬ ЛОГІН ТА ПАРОЛЬ'; return; }
-
     try {
         const hashPass = await sha256(pass);
         if (CONFIG.USERS[user] && CONFIG.USERS[user] === hashPass) {
-            loginAttempts = 0;
-            errEl.textContent = ''; attEl.textContent = '';
+            loginAttempts = 0; errEl.textContent = ''; attEl.textContent = '';
             document.getElementById('loginScreen').style.display = 'none';
             document.getElementById('loadingScreen').classList.add('show');
             setTimeout(() => {
                 document.getElementById('loadingScreen').classList.remove('show');
                 document.getElementById('dashboard').style.display = 'flex';
-                loadData();
-                startAutoRefresh();
-                loadWeather();
-                loadAlert();
-                startAlertTimer();
-                startWeatherTimer();
+                loadData(); startAutoRefresh();
+                loadWeather(); loadAlert();
+                startAlertTimer(); startWeatherTimer();
             }, 2000);
         } else {
             loginAttempts++;
             const left = CONFIG.MAX_ATTEMPTS - loginAttempts;
             errEl.textContent = '⚠ НЕВІРНИЙ ЛОГІН АБО ПАРОЛЬ';
-            if (loginAttempts >= CONFIG.MAX_ATTEMPTS) {
-                errEl.textContent = '⛔ ДОСТУП ЗАБЛОКОВАНО'; attEl.textContent = '';
-            } else {
-                attEl.textContent = `ЗАЛИШИЛОСЬ СПРОБ: ${left}`;
-            }
+            if (loginAttempts >= CONFIG.MAX_ATTEMPTS) { errEl.textContent = '⛔ ДОСТУП ЗАБЛОКОВАНО'; attEl.textContent = ''; }
+            else { attEl.textContent = `ЗАЛИШИЛОСЬ СПРОБ: ${left}`; }
             document.getElementById('loginPass').value = '';
             document.getElementById('loginPass').focus();
         }
@@ -1469,23 +1249,13 @@ function doLogout() {
 /* ============================================================
    ТАЙМЕРИ
 ============================================================ */
-function startAlertTimer() {
-    stopAlertTimer();
-    alertTimer = setInterval(loadAlert, CONFIG.ALERT_INTERVAL * 1000);
-}
-function stopAlertTimer() {
-    if (alertTimer) { clearInterval(alertTimer); alertTimer = null; }
-}
-function startWeatherTimer() {
-    stopWeatherTimer();
-    weatherTimer = setInterval(loadWeather, CONFIG.WEATHER_INTERVAL * 1000);
-}
-function stopWeatherTimer() {
-    if (weatherTimer) { clearInterval(weatherTimer); weatherTimer = null; }
-}
+function startAlertTimer() { stopAlertTimer(); alertTimer = setInterval(loadAlert, CONFIG.ALERT_INTERVAL * 1000); }
+function stopAlertTimer()  { if (alertTimer)  { clearInterval(alertTimer);  alertTimer  = null; } }
+function startWeatherTimer() { stopWeatherTimer(); weatherTimer = setInterval(loadWeather, CONFIG.WEATHER_INTERVAL * 1000); }
+function stopWeatherTimer()  { if (weatherTimer) { clearInterval(weatherTimer); weatherTimer = null; } }
+
 function startAutoRefresh() {
-    countdown = CONFIG.REFRESH_INTERVAL;
-    stopAutoRefresh();
+    countdown = CONFIG.REFRESH_INTERVAL; stopAutoRefresh();
     refreshTimer = setInterval(() => {
         countdown--;
         const pct = ((CONFIG.REFRESH_INTERVAL - countdown) / CONFIG.REFRESH_INTERVAL) * 100;
@@ -1496,9 +1266,7 @@ function startAutoRefresh() {
         if (countdown <= 0) { countdown = CONFIG.REFRESH_INTERVAL; loadData(); }
     }, 1000);
 }
-function stopAutoRefresh() {
-    if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; }
-}
+function stopAutoRefresh() { if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; } }
 
 /* ============================================================
    ЗАВАНТАЖЕННЯ ДАНИХ
@@ -1507,8 +1275,7 @@ async function loadData() {
     try {
         setSyncStatus('loading');
         const url = CONFIG.SHEET_CSV_URL +
-            '?key=' + CONFIG.SECRET_KEY +
-            '&type=data&t=' + Date.now() +
+            '?key=' + CONFIG.SECRET_KEY + '&type=data&t=' + Date.now() +
             '&r=' + Math.random().toString(36).substr(2,9);
         const response = await fetch(url, { method:'GET', mode:'cors', cache:'no-store' });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -1554,8 +1321,7 @@ function parseCSV(text) {
 }
 
 function parseCSVLine(line, sep) {
-    const res = [];
-    let cur = '', inQ = false;
+    const res = []; let cur = '', inQ = false;
     for (let i = 0; i < line.length; i++) {
         const c = line[i];
         if (c==='"') { inQ=!inQ; }
@@ -1576,13 +1342,10 @@ function isStrila(row) { return CONFIG.STRILA_CREWS.includes(row.ekipazh); }
    ФІЛЬТРИ
 ============================================================ */
 function setUnitFilter(v) {
-    if (currentUnit === v) { currentUnit = 'all'; }
-    else { currentUnit = v; }
+    if (currentUnit === v) { currentUnit = 'all'; } else { currentUnit = v; }
     document.getElementById('filter-unit-hornet').classList.toggle('active', currentUnit==='hornet');
     document.getElementById('filter-unit-strila').classList.toggle('active', currentUnit==='strila');
-    updateSectionHighlight();
-    updateFilterTags();
-    applyFilters();
+    updateSectionHighlight(); updateFilterTags(); applyFilters();
 }
 
 function updateSectionHighlight() {
@@ -1596,18 +1359,10 @@ function updateFilterTags() {
     const c = document.getElementById('filterActiveTags');
     if (!c) return;
     let html = '';
-    if (currentDate !== 'all') {
-        html += `<span class="filter-tag tag-date">📅 ${currentDate}<span class="tag-close" onclick="selectDate('all')">✕</span></span>`;
-    }
-    if (currentUnit === 'hornet') {
-        html += `<span class="filter-tag tag-hornet">🚁 УДАРНІ<span class="tag-close" onclick="setUnitFilter('hornet')">✕</span></span>`;
-    }
-    if (currentUnit === 'strila') {
-        html += `<span class="filter-tag tag-strila">🛡 ПЕРЕХОПЛЮВАЧІ<span class="tag-close" onclick="setUnitFilter('strila')">✕</span></span>`;
-    }
-    if (html) {
-        html += `<button class="fbtn" style="font-size:9px;padding:2px 8px;color:var(--red);border-color:#cc333355;" onclick="resetAllFilters()">✕ СКИНУТИ</button>`;
-    }
+    if (currentDate !== 'all') html += `<span class="filter-tag tag-date">📅 ${currentDate}<span class="tag-close" onclick="selectDate('all')">✕</span></span>`;
+    if (currentUnit === 'hornet') html += `<span class="filter-tag tag-hornet">🚁 УДАРНІ<span class="tag-close" onclick="setUnitFilter('hornet')">✕</span></span>`;
+    if (currentUnit === 'strila') html += `<span class="filter-tag tag-strila">🛡 ПЕРЕХОПЛЮВАЧІ<span class="tag-close" onclick="setUnitFilter('strila')">✕</span></span>`;
+    if (html) html += `<button class="fbtn" style="font-size:9px;padding:2px 8px;color:var(--red);border-color:#cc333355;" onclick="resetAllFilters()">✕ СКИНУТИ</button>`;
     c.innerHTML = html;
 }
 
@@ -1619,9 +1374,7 @@ function resetAllFilters() {
     if (btn) btn.classList.remove('date-active');
     document.getElementById('filter-unit-hornet').classList.remove('active');
     document.getElementById('filter-unit-strila').classList.remove('active');
-    updateSectionHighlight();
-    updateFilterTags();
-    applyFilters();
+    updateSectionHighlight(); updateFilterTags(); applyFilters();
 }
 
 function applyFilters() {
@@ -1629,12 +1382,8 @@ function applyFilters() {
     if (currentDate !== 'all') f = f.filter(r => r.date === currentDate);
     if (currentUnit === 'hornet') f = f.filter(r => isHornet(r));
     else if (currentUnit === 'strila') f = f.filter(r => isStrila(r));
-
     const rc = document.getElementById('rowCount');
-    if (rc) rc.textContent = f.length < allData.length
-        ? `ПОКАЗАНО: ${f.length} / ${allData.length}`
-        : `ЗАПИСІВ: ${allData.length}`;
-
+    if (rc) rc.textContent = f.length < allData.length ? `ПОКАЗАНО: ${f.length} / ${allData.length}` : `ЗАПИСІВ: ${allData.length}`;
     updateDashboard(f);
 }
 
@@ -1645,18 +1394,13 @@ function setSyncStatus(state) {
     const dot    = document.getElementById('syncDot');
     const status = document.getElementById('syncStatus');
     const last   = document.getElementById('lastSync');
-    if (state === 'loading') {
-        if (dot) dot.className = 'sync-dot yellow';
-        if (status) status.textContent = 'ЗАВАНТАЖЕННЯ...';
-    } else if (state === 'ok') {
+    if (state === 'loading') { if (dot) dot.className = 'sync-dot yellow'; if (status) status.textContent = 'ЗАВАНТАЖЕННЯ...'; }
+    else if (state === 'ok') {
         if (dot) dot.className = 'sync-dot';
         if (status) status.textContent = 'СИНХРОНІЗОВАНО 🔒';
         const t = new Date().toLocaleTimeString('uk-UA', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
         if (last) last.textContent = `СИНХ: ${t}`;
-    } else {
-        if (dot) dot.className = 'sync-dot red';
-        if (status) status.textContent = 'ПОМИЛКА';
-    }
+    } else { if (dot) dot.className = 'sync-dot red'; if (status) status.textContent = 'ПОМИЛКА'; }
 }
 
 /* ============================================================
@@ -1674,14 +1418,9 @@ function updateDashboard(data) {
     const hKesh   = hData.filter(r => r.ekipazh==='КЕШ').length;
     const hRakfor = hData.filter(r => r.ekipazh==='РАКФОР').length;
 
-    animateNumber('hVyloty', hTotal);
-    animateNumber('hUrazhennya', hUr);
-    animateNumber('hVtraty', hVt);
-
-    const hEfEl = document.getElementById('hEfekt');
-    if (hEfEl) hEfEl.textContent = `${hEf}%`;
-    const hKvEl = document.getElementById('hVylotyKesh');
-    if (hKvEl) hKvEl.textContent = `К:${hKesh} Р:${hRakfor}`;
+    animateNumber('hVyloty', hTotal); animateNumber('hUrazhennya', hUr); animateNumber('hVtraty', hVt);
+    const hEfEl = document.getElementById('hEfekt'); if (hEfEl) hEfEl.textContent = `${hEf}%`;
+    const hKvEl = document.getElementById('hVylotyKesh'); if (hKvEl) hKvEl.textContent = `К:${hKesh} Р:${hRakfor}`;
 
     const sData  = base.filter(r => isStrila(r));
     const sTotal = sData.length;
@@ -1690,31 +1429,17 @@ function updateDashboard(data) {
     const sEf    = sTotal > 0 ? Math.round((sZbyto/sTotal)*100) : 0;
     const sPoz   = [...new Set(sData.map(r=>r.pozytsia).filter(Boolean))];
 
-    animateNumber('sVyloty', sTotal);
-    animateNumber('sZbyto', sZbyto);
-    animateNumber('sVtraty', sVt);
+    animateNumber('sVyloty', sTotal); animateNumber('sZbyto', sZbyto); animateNumber('sVtraty', sVt);
+    const sEfEl = document.getElementById('sEfekt'); if (sEfEl) sEfEl.textContent = `${sEf}%`;
+    const sPnEl = document.getElementById('sPozNames'); if (sPnEl) sPnEl.textContent = sPoz.join(' · ') || '—';
 
-    const sEfEl = document.getElementById('sEfekt');
-    if (sEfEl) sEfEl.textContent = `${sEf}%`;
-    const sPnEl = document.getElementById('sPozNames');
-    if (sPnEl) sPnEl.textContent = sPoz.join(' · ') || '—';
-
-    renderTable(data);
-    renderTargetsChart(data);
-    renderResultsChart(data);
-    renderPositionsChart(data);
+    renderTable(data); renderTargetsChart(data); renderResultsChart(data); renderPositionsChart(data);
 }
 
 function animateNumber(id, target) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    let cur = 0;
-    const step = Math.max(1, Math.ceil(target/20));
-    const t = setInterval(() => {
-        cur = Math.min(cur+step, target);
-        el.textContent = cur;
-        if (cur >= target) clearInterval(t);
-    }, 40);
+    const el = document.getElementById(id); if (!el) return;
+    let cur = 0; const step = Math.max(1, Math.ceil(target/20));
+    const t = setInterval(() => { cur = Math.min(cur+step, target); el.textContent = cur; if (cur >= target) clearInterval(t); }, 40);
 }
 
 /* ============================================================
@@ -1725,11 +1450,7 @@ function renderTable(data) {
     const count = document.getElementById('tableCount');
     if (count) count.textContent = `ЗАПИСІВ: ${data.length}`;
     if (!tbody) return;
-
-    if (data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--text-dim);padding:20px;">ДАНИХ НЕМАЄ</td></tr>`;
-        return;
-    }
+    if (data.length === 0) { tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--text-dim);padding:20px;">ДАНИХ НЕМАЄ</td></tr>`; return; }
 
     const sorted = [...data].sort((a,b) => {
         const pa=(a.date||'').split('.').reverse().join('');
@@ -1745,7 +1466,6 @@ function renderTable(data) {
         if (row.ekipazh === 'КЕШ')   crewColor = '#c8a84b';
         if (row.ekipazh === 'РАКФОР') crewColor = '#6ab04c';
         if (strila)                   crewColor = '#4a90d9';
-
         return `
         <tr class="${rowClass}">
             <td style="color:var(--text-dim);font-size:9px;">${String(i+1).padStart(2,'0')}</td>
@@ -1812,26 +1532,18 @@ function renderPositionsChart(data) {
     const hornet={}, strila={}, ur={};
     data.forEach(r => {
         if (!r.pozytsia) return;
-        if (isHornet(r)) {
-            hornet[r.pozytsia] = (hornet[r.pozytsia]||0)+1;
-            if ((r.rezultat||'').toLowerCase().includes('уражено'))
-                ur[r.pozytsia] = (ur[r.pozytsia]||0)+1;
-        }
+        if (isHornet(r)) { hornet[r.pozytsia] = (hornet[r.pozytsia]||0)+1; if ((r.rezultat||'').toLowerCase().includes('уражено')) ur[r.pozytsia] = (ur[r.pozytsia]||0)+1; }
         if (isStrila(r)) strila[r.pozytsia] = (strila[r.pozytsia]||0)+1;
     });
-
     const labels = [...new Set([...Object.keys(hornet), ...Object.keys(strila)])];
     if (charts.positions) charts.positions.destroy();
     charts.positions = new Chart(document.getElementById('positionsChart'), {
         type:'bar',
-        data:{
-            labels,
-            datasets:[
-                { label:'🚁 УДАРНІ',     data:labels.map(l=>hornet[l]||0), backgroundColor:'rgba(200,168,75,0.55)', borderColor:'#c8a84b', borderWidth:1 },
-                { label:'✅ УРАЖЕННЯ',   data:labels.map(l=>ur[l]||0),     backgroundColor:'rgba(106,176,76,0.55)', borderColor:'#6ab04c', borderWidth:1 },
-                { label:'🛡 ПЕРЕХОПЛЕННЯ', data:labels.map(l=>strila[l]||0), backgroundColor:'rgba(74,144,217,0.55)', borderColor:'#4a90d9', borderWidth:1 }
-            ]
-        },
+        data:{ labels, datasets:[
+            { label:'🚁 УДАРНІ',       data:labels.map(l=>hornet[l]||0), backgroundColor:'rgba(200,168,75,0.55)', borderColor:'#c8a84b', borderWidth:1 },
+            { label:'✅ УРАЖЕННЯ',     data:labels.map(l=>ur[l]||0),     backgroundColor:'rgba(106,176,76,0.55)', borderColor:'#6ab04c', borderWidth:1 },
+            { label:'🛡 ПЕРЕХОПЛЕННЯ', data:labels.map(l=>strila[l]||0), backgroundColor:'rgba(74,144,217,0.55)', borderColor:'#4a90d9', borderWidth:1 }
+        ]},
         options:{ ...BASE_OPTS, plugins:{ legend:{ labels:{ color:'#6b6b5a', font:{size:8}, boxWidth:8 } } } }
     });
 }
